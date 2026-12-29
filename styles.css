@@ -224,10 +224,12 @@ html[dir="rtl"] .amount-input { text-align: right; }
 .amount-input--sm { font-size: 22px; }
 
 .quick { display: flex; gap: 8px; flex-wrap: wrap; }
+#convPairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
 
 .quick-chip {
   flex: 1;
   min-width: 64px;
+  white-space: nowrap;
   padding: 9px 10px;
   border-radius: 11px;
   border: 1px solid var(--line);
@@ -543,3 +545,176 @@ html[dir="rtl"] .amount-input { text-align: right; }
 /* the field itself shows the focus ring; the inner input stays clean */
 .amount-input:focus,
 .amount-input:focus-visible { outline: none; }
+
+/* ---------- view switch ---------- */
+
+.switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.switch-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color .18s, background .18s;
+}
+.switch-btn:hover { color: var(--text-2); }
+.switch-btn.is-on {
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+
+/* ---------- converter ---------- */
+
+.convert { display: flex; flex-direction: column; gap: 14px; }
+
+.conv-block { position: relative; display: flex; flex-direction: column; gap: 10px; }
+
+.conv-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.conv-field:focus-within { border-color: var(--gold-line); box-shadow: 0 0 0 4px var(--gold-soft), var(--shadow); }
+.conv-field--out { background: linear-gradient(180deg, var(--gold-soft), transparent 70%), var(--surface); border-color: var(--gold-line); }
+
+.conv-field .amount-input { flex: 1; font-size: 30px; }
+.conv-result {
+  flex: 1;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ccy-select {
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  cursor: pointer;
+  max-width: 46%;
+}
+.ccy-select:hover { border-color: var(--gold-line); color: var(--text); }
+.ccy-select option { background: var(--surface); color: var(--text); }
+
+.swap-btn {
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 50%;
+  transform: translate(50%, -50%);
+  z-index: 2;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color .18s, color .18s, transform .18s;
+}
+html[dir="ltr"] .swap-btn { transform: translate(-50%, -50%); }
+.swap-btn svg { width: 19px; height: 19px; }
+.swap-btn:hover { border-color: var(--gold-line); color: var(--gold); }
+.swap-btn:active { scale: .94; }
+
+.conv-rate {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.conv-note { margin: 0; font-size: 11.5px; color: var(--faint); line-height: 1.6; text-align: center; }
+.conv-src { margin: 0; font-size: 11px; color: var(--faint); text-align: center; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; align-items: center; }
+.conv-src .ltr { direction: ltr; unicode-bidi: isolate; }
+
+.mini-table {
+  display: flex; flex-direction: column;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+.mini-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+}
+.mini-row + .mini-row { border-block-start: 1px solid var(--line-soft); }
+.mini-row .k { color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 7px; }
+.mini-row .k b { color: var(--text-2); font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+.mini-row .v { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.mini-row .v { display: inline-flex; align-items: baseline; gap: 5px; direction: ltr; }
+.mini-row .v small { font-weight: 500; color: var(--faint); font-size: 11px; }
+.mini-head { font-size: 11.5px; color: var(--faint); padding: 9px 14px; border-block-end: 1px solid var(--line-soft); background: var(--surface-2); }
+.conv-src a { color: var(--muted); }
+
+/* ---------- share ---------- */
+
+.share-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%;
+  margin-block-start: 2px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  font-family: var(--font);
+  font-size: 14px; font-weight: 500;
+  cursor: pointer;
+  transition: border-color .18s, color .18s;
+}
+.share-btn svg { width: 17px; height: 17px; }
+.share-btn:hover { border-color: var(--gold-line); color: var(--text); }
+
+/* ---------- install ---------- */
+
+.install {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-line);
+  background: var(--gold-soft);
+}
+.install-txt { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.install-txt b { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.install-txt span { font-size: 11.5px; color: var(--muted); }
+.btn--sm { width: auto; padding: 9px 16px; font-size: 13px; }
+.icon-btn--xs { width: 30px; height: 30px; font-size: 18px; border: 0; background: transparent; color: var(--muted); }
+
+@media (min-width: 900px) {
+  .convert { max-width: 560px; margin-inline: auto; }
+  .conv-field .amount-input, .conv-result { font-size: 34px; }
+}

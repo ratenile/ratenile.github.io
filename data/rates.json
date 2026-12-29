@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "corridor": "AED-EGP",
-  "generated_at": "2026-12-29T10:04:56.117Z",
-  "build_ms": 41275,
+  "generated_at": "2026-12-29T10:22:50.707Z",
+  "build_ms": 39837,
   "market": {
-    "rate": 14.6692,
+    "rate": 14.661,
     "source": "Wise mid-market",
     "source_url": "https://wise.com/gb/currency-converter/aed-to-egp-rate",
-    "at": "2026-12-29T10:04:05.016Z",
+    "at": "2026-12-29T10:22:05.032Z",
     "stale": false,
     "history": [
       {
@@ -235,8 +235,8 @@
         "v": 14.661
       },
       {
-        "t": 1798538645016,
-        "v": 14.6692
+        "t": 1798539725032,
+        "v": 14.661
       }
     ]
   },
@@ -250,8 +250,8 @@
         "cash"
       ],
       "source_url": "https://alansariexchange.com/send-money-to-egypt-from-the-uae/",
-      "source_ts": "2026-12-29T10:04:22.835Z",
-      "fetched_at": "2026-12-29T10:04:22.835Z",
+      "source_ts": "2026-12-29T10:22:18.260Z",
+      "fetched_at": "2026-12-29T10:22:18.260Z",
       "status": "live",
       "strikes": 0
     },
@@ -265,9 +265,9 @@
       ],
       "source_url": "https://www.alfardanexchange.com/en/",
       "source_ts": "2026-12-29T10:04:30.309Z",
-      "fetched_at": "2026-12-29T10:04:30.309Z",
-      "status": "live",
-      "strikes": 0
+      "fetched_at": "2026-12-29T10:22:24.725Z",
+      "status": "stale",
+      "strikes": 1
     },
     {
       "id": "lulu",
@@ -279,9 +279,9 @@
       ],
       "source_url": "https://luluexchange.com/currency-converter/aed-to-egp/",
       "source_ts": null,
-      "fetched_at": "2026-12-29T10:04:56.014Z",
+      "fetched_at": "2026-12-29T10:22:50.038Z",
       "status": "unavailable",
-      "strikes": 2
+      "strikes": 3
     }
   ]
 }

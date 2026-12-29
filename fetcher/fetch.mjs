@@ -20,10 +20,11 @@ import * as alansari from './providers/alansari.mjs';
 import * as alfardan from './providers/alfardan.mjs';
 import * as lulu from './providers/lulu.mjs';
 import * as wise from './providers/wise.mjs';
+import * as fx from './providers/fx.mjs';
 
 const OUT = (() => {
   const i = process.argv.indexOf('--out');
-  return i > -1 ? process.argv[i + 1] : path.resolve('../app/data/rates.json');
+  return i > -1 ? process.argv[i + 1] : path.resolve('../data/rates.json');
 })();
 const HEADED = process.argv.includes('--headed');
 const PROVIDERS = [alansari, alfardan, lulu];
@@ -120,6 +121,17 @@ async function main() {
     }
   }
   await browser.close();
+
+  // ---- reference FX table (separate small file, fetched lazily by the app) ----
+  const FX_OUT = OUT.replace(/rates\.json$/, 'fx.json');
+  try {
+    const table = await fx.fetchFx();
+    await fs.mkdir(path.dirname(FX_OUT), { recursive: true });
+    await fs.writeFile(FX_OUT, JSON.stringify({ schema: 1, ...table }) + '\n');
+    console.log(`wrote ${FX_OUT} (${Object.keys(table.rates).length} currencies)`);
+  } catch (e) {
+    console.error('fx failed:', e.message);
+  }
 
   const data = {
     schema: 1,

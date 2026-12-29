@@ -40,7 +40,12 @@
     </div>
   </header>
 
-  <main class="grid">
+  <div class="switch" role="tablist" aria-label="الوضع">
+    <button class="switch-btn is-on" id="tabRemit" role="tab" aria-selected="true" aria-controls="viewRemit" data-view="remit" data-i18n="tab.remit">لمصر</button>
+    <button class="switch-btn" id="tabConvert" role="tab" aria-selected="false" aria-controls="viewConvert" data-view="convert" data-i18n="tab.convert">تحويل عملات</button>
+  </div>
+
+  <main class="grid" id="viewRemit">
 
     <section class="panel panel--ask" aria-labelledby="askLabel">
       <h1 class="ask-label" id="askLabel" data-i18n="ask.label">كم عايز تبعت لمصر؟</h1>
@@ -97,12 +102,55 @@
         </div>
       </section>
 
+      <button class="share-btn" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8.2 7.8M12 4l3.8 3.8M5 13v5.5c0 .8.7 1.5 1.5 1.5h11c.8 0 1.5-.7 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="share.cta">شارك النتيجة</span>
+      </button>
+
       <div class="foot-note">
         <p class="disclaimer" data-i18n="res.disclaimer">الأسعار استرشادية وبتتغير خلال اليوم. أكّد السعر في فرع أو تطبيق المزوّد قبل ما تبعت.</p>
         <a class="link-quiet" href="sources.html" data-i18n="res.sources">مصادر الأسعار وطريقة حسابها</a>
       </div>
     </section>
   </main>
+
+  <section class="convert" id="viewConvert" hidden aria-labelledby="convTitle">
+    <h1 class="ask-label" id="convTitle" data-i18n="conv.title">حوّل أي عملة</h1>
+
+    <div class="conv-block">
+      <div class="conv-field">
+        <input id="convAmount" class="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,000" aria-label="المبلغ">
+        <select id="convFrom" class="ccy-select" aria-label="من عملة"></select>
+      </div>
+
+      <button class="swap-btn" id="convSwap" type="button" aria-label="اعكس العملتين">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13m0 0-3.2-3.2M7 17l3.2-3.2M17 20V7m0 0 3.2 3.2M17 7l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="conv-field conv-field--out">
+        <output id="convResult" class="conv-result num">—</output>
+        <select id="convTo" class="ccy-select" aria-label="إلى عملة"></select>
+      </div>
+    </div>
+
+    <p class="conv-rate" id="convRate" dir="ltr"></p>
+
+    <div class="quick" id="convPairs" role="group" aria-label="أزواج سريعة"></div>
+
+    <p class="conv-note" id="convNote" data-i18n="conv.note">سعر مرجعي بين البنوك، بيتحدّث مرة في اليوم. مش سعر بيع أو شراء.</p>
+    <p class="conv-src" id="convSrc"></p>
+
+    <div class="mini-table" id="convTable" aria-label="أسعار سريعة"></div>
+  </section>
+
+  <div class="install" id="installBar" hidden>
+    <div class="install-txt">
+      <b data-i18n="install.title">خلّيه على شاشتك</b>
+      <span data-i18n="install.sub">يفتح زي التطبيق، من غير متجر.</span>
+    </div>
+    <button class="btn btn--primary btn--sm" id="installBtn" type="button" data-i18n="install.cta">تثبيت</button>
+    <button class="icon-btn icon-btn--xs" id="installClose" type="button" aria-label="إغلاق">×</button>
+  </div>
 
   <footer class="footer">
     <span data-i18n="foot.rights">تحويل · مقارنة أسعار تحويل الأموال</span>

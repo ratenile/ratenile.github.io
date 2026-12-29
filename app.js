@@ -47,6 +47,19 @@ const I18N = {
     'alert.denied': 'الإشعارات مقفولة من إعدادات المتصفح.',
     'alert.bad': 'اكتب سعر صحيح، مثلاً 14.80',
     'alert.cleared': 'تم إلغاء التنبيه',
+    'tab.remit': 'لمصر',
+    'tab.convert': 'تحويل عملات',
+    'conv.title': 'حوّل أي عملة',
+    'conv.note': 'سعر مرجعي بين البنوك، بيتحدّث مرة في اليوم. مش سعر بيع أو شراء.',
+    'conv.one': '1 {a} = {r} {b}',
+    'conv.loading': 'بنجيب أسعار العملات…',
+    'conv.fail': 'مش قادرين نجيب أسعار العملات دلوقتي.',
+    'share.cta': 'شارك النتيجة',
+    'share.title': 'أسعار التحويل لمصر',
+    'share.copied': 'تم النسخ',
+    'install.title': 'خلّيه على شاشتك',
+    'install.sub': 'يفتح زي التطبيق، من غير متجر.',
+    'install.cta': 'تثبيت',
     'ago.now': 'الآن',
     'ago.min': 'قبل {n} دقيقة',
     'ago.hour': 'قبل {n} ساعة',
@@ -90,6 +103,19 @@ const I18N = {
     'alert.denied': 'Notifications are blocked in your browser.',
     'alert.bad': 'Enter a valid rate, e.g. 14.80',
     'alert.cleared': 'Alert removed',
+    'tab.remit': 'To Egypt',
+    'tab.convert': 'Converter',
+    'conv.title': 'Convert any currency',
+    'conv.note': 'Mid-market reference rate, updated once a day. Not a buy or sell price.',
+    'conv.one': '1 {a} = {r} {b}',
+    'conv.loading': 'Fetching currency rates…',
+    'conv.fail': 'Could not load currency rates right now.',
+    'share.cta': 'Share the result',
+    'share.title': 'Remittance rates to Egypt',
+    'share.copied': 'Copied',
+    'install.title': 'Keep it on your home screen',
+    'install.sub': 'Opens like an app, no store needed.',
+    'install.cta': 'Install',
     'ago.now': 'now',
     'ago.min': '{n} min ago',
     'ago.hour': '{n} h ago',
@@ -158,6 +184,7 @@ function applyLang() {
     if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
   });
   render();
+  if (conv.fx) { fillSelects(); convertNow(); }
 }
 
 const t = (k, vars = {}) => {
@@ -496,6 +523,228 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.remove(), 4200);
 }
 
+/* ---------------- views ---------------- */
+
+function switchView(view) {
+  const isConv = view === 'convert';
+  $('#viewRemit').hidden = isConv;
+  $('#viewConvert').hidden = !isConv;
+  $('#tabRemit').classList.toggle('is-on', !isConv);
+  $('#tabConvert').classList.toggle('is-on', isConv);
+  $('#tabRemit').setAttribute('aria-selected', String(!isConv));
+  $('#tabConvert').setAttribute('aria-selected', String(isConv));
+  try { localStorage.setItem('thw.view', view); } catch {}
+  if (isConv) { loadFx(); }
+  else { render(); }
+}
+
+/* ---------------- converter ---------------- */
+
+const FX_URL = './data/fx.json';
+const LS_FX = 'thw.fx.v1';
+const CURATED = ['AED', 'EGP', 'USD', 'SAR', 'KWD', 'QAR', 'GBP', 'EUR', 'INR', 'PKR', 'PHP', 'BDT', 'TRY', 'CAD', 'AUD', 'OMR', 'BHD', 'JOD'];
+const conv = { from: 'AED', to: 'EGP', amount: 1000, fx: null, loading: false };
+
+function currencyName(code) {
+  try {
+    const dn = new Intl.DisplayNames([state.lang === 'ar' ? 'ar' : 'en'], { type: 'currency' });
+    const n = dn.of(code);
+    return n && n !== code ? n : code;
+  } catch { return code; }
+}
+
+function fillSelects() {
+  if (!conv.fx) return;
+  const codes = Object.keys(conv.fx.rates).filter((c) => /^[A-Z]{3}$/.test(c));
+  const ordered = [...CURATED.filter((c) => codes.includes(c)), ...codes.filter((c) => !CURATED.includes(c)).sort()];
+  for (const [el, sel] of [[$('#convFrom'), conv.from], [$('#convTo'), conv.to]]) {
+    el.innerHTML = '';
+    for (const c of ordered) {
+      const o = document.createElement('option');
+      o.value = c;
+      o.textContent = state.lang === 'ar' ? `${c} · ${currencyName(c)}` : `${c} — ${currencyName(c)}`;
+      if (c === sel) o.selected = true;
+      el.append(o);
+    }
+  }
+}
+
+async function loadFx() {
+  if (conv.fx || conv.loading) { if (conv.fx) { fillSelects(); convertNow(); } return; }
+  conv.loading = true;
+  $('#convRate').textContent = t('conv.loading');
+  try {
+    const res = await fetch(`${FX_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('http ' + res.status);
+    conv.fx = await res.json();
+    try { localStorage.setItem(LS_FX, JSON.stringify(conv.fx)); } catch {}
+  } catch {
+    try { conv.fx = JSON.parse(localStorage.getItem(LS_FX) || 'null'); } catch {}
+    if (!conv.fx) { $('#convRate').textContent = t('conv.fail'); conv.loading = false; return; }
+  }
+  conv.loading = false;
+  fillSelects();
+  convertNow();
+}
+
+function convertNow() {
+  if (!conv.fx || !conv.fx.rates) return;
+  const r = conv.fx.rates;
+  const rf = r[conv.from], rt = r[conv.to];
+  if (!rf || !rt) return;
+  const unit = rt / rf;
+  const value = conv.amount * unit;
+  const digits = value >= 1000 ? 2 : value >= 1 ? 2 : 4;
+  const nf = new Intl.NumberFormat('en-US', { minimumFractionDigits: digits === 4 ? 4 : 2, maximumFractionDigits: digits === 4 ? 4 : 2 });
+  $('#convResult').textContent = nf.format(value);
+  $('#convRate').textContent = t('conv.one', {
+    a: conv.from,
+    b: conv.to,
+    r: new Intl.NumberFormat('en-US', { maximumFractionDigits: unit < 1 ? 6 : 4 }).format(unit),
+  });
+  const when = conv.fx.updated_at ? `${clockOf(conv.fx.updated_at)} · ${agoOf(conv.fx.updated_at)}` : '';
+  const src = $('#convSrc');
+  src.innerHTML = '';
+  const t1 = document.createElement('span');
+  t1.textContent = (state.lang === 'ar' ? 'آخر تحديث ' : 'updated ') + when;
+  const a = document.createElement('a');
+  a.href = conv.fx.attribution_url || '#';
+  a.target = '_blank';
+  a.rel = 'noopener nofollow';
+  a.textContent = (state.lang === 'ar' ? 'المصدر: ' : 'source: ') + (conv.fx.source || '');
+  src.append(t1, document.createTextNode('·'), a);
+  renderPairs();
+  renderMiniTable();
+}
+
+const MINI = [['USD', 'EGP'], ['EUR', 'EGP'], ['GBP', 'EGP'], ['SAR', 'EGP'], ['KWD', 'EGP'], ['QAR', 'EGP']];
+
+function renderMiniTable() {
+  const box = $('#convTable');
+  if (!conv.fx || !box) return;
+  const r = conv.fx.rates;
+  box.innerHTML = '';
+  const head = document.createElement('div');
+  head.className = 'mini-head';
+  head.textContent = state.lang === 'ar' ? 'أسعار سريعة مقابل الجنيه المصري' : 'Quick rates against EGP';
+  box.append(head);
+  for (const [a, b] of MINI) {
+    if (!r[a] || !r[b]) continue;
+    const unit = r[b] / r[a];
+    const row = document.createElement('div');
+    row.className = 'mini-row';
+    const k = document.createElement('span');
+    k.className = 'k';
+    const code = document.createElement('b');
+    code.textContent = `1 ${a}`;
+    k.append(code, document.createTextNode(currencyName(a)));
+    const v = document.createElement('span');
+    v.className = 'v';
+    v.textContent = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(unit);
+    const small = document.createElement('small');
+    small.textContent = b;
+    v.append(small);
+    row.append(k, v);
+    box.append(row);
+  }
+}
+
+function renderPairs() {
+  const box = $('#convPairs');
+  box.innerHTML = '';
+  const pairs = [['AED', 'EGP'], ['USD', 'EGP'], ['SAR', 'EGP'], ['EGP', 'AED'], ['KWD', 'EGP']];
+  for (const [a, b] of pairs) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quick-chip';
+    btn.textContent = `${a} → ${b}`;
+    btn.dir = 'ltr';
+    btn.setAttribute('aria-pressed', String(a === conv.from && b === conv.to));
+    btn.addEventListener('click', () => {
+      conv.from = a; conv.to = b;
+      fillSelects(); convertNow();
+    });
+    box.append(btn);
+  }
+}
+
+function wireConverter() {
+  const input = $('#convAmount');
+  input.addEventListener('input', (e) => {
+    const n = parseFloat(String(e.target.value).replace(/[^\d.]/g, '') || '0');
+    conv.amount = isFinite(n) ? n : 0;
+    convertNow();
+  });
+  input.addEventListener('blur', () => { input.value = conv.amount ? nf0.format(conv.amount) : ''; });
+  $('#convFrom').addEventListener('change', (e) => { conv.from = e.target.value; convertNow(); });
+  $('#convTo').addEventListener('change', (e) => { conv.to = e.target.value; convertNow(); });
+  $('#convSwap').addEventListener('click', () => {
+    const a = conv.from; conv.from = conv.to; conv.to = a;
+    fillSelects(); convertNow();
+  });
+}
+
+/* ---------------- share ---------------- */
+
+async function shareResult() {
+  const { rows } = providersRanked();
+  const lines = [];
+  const convView = !$('#viewConvert').hidden;
+  if (convView && conv.fx) {
+    const r = conv.fx.rates;
+    const unit = (r[conv.to] || 0) / (r[conv.from] || 1);
+    lines.push(`${nf0.format(conv.amount)} ${conv.from} = ${nf2.format(conv.amount * unit)} ${conv.to}`);
+    lines.push(`1 ${conv.from} = ${new Intl.NumberFormat('en-US', { maximumFractionDigits: 6 }).format(unit)} ${conv.to}`);
+    lines.push(t('conv.note'));
+  } else {
+    lines.push(`${t('res.title')}: ${nf0.format(state.amount)} ${state.lang === 'ar' ? 'درهم' : 'AED'}`);
+    for (const p of rows.slice(0, 4)) {
+      lines.push(`• ${p.name}: ${fmtAmount(p.amount)} ${state.lang === 'ar' ? 'جنيه' : 'EGP'} — ${t('res.rate', { r: nf4.format(p.rate) })}`);
+    }
+    lines.push(t('res.disclaimer'));
+  }
+  lines.push('https://nilefx.github.io/egp-rates/');
+  const text = lines.join('\n');
+
+  if (navigator.share) {
+    try { await navigator.share({ title: t('share.title'), text }); return; } catch { /* fall through to copy */ }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(t('share.copied'));
+  } catch {
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  }
+}
+
+/* ---------------- install (PWA) ---------------- */
+
+let deferredPrompt = null;
+
+function wireInstall() {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem('thw.installDismissed') === '1'; } catch {}
+    if (!dismissed) $('#installBar').hidden = false;
+  });
+  $('#installBtn').addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch {}
+    deferredPrompt = null;
+    $('#installBar').hidden = true;
+  });
+  $('#installClose').addEventListener('click', () => {
+    $('#installBar').hidden = true;
+    try { localStorage.setItem('thw.installDismissed', '1'); } catch {}
+  });
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+}
+
 /* ---------------- wire up ---------------- */
 
 function init() {
@@ -547,8 +796,17 @@ function init() {
   $('#sheetWrap').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeSheet(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
 
+  $('#tabRemit').addEventListener('click', () => switchView('remit'));
+  $('#tabConvert').addEventListener('click', () => switchView('convert'));
+  wireConverter();
+  $('#shareBtn').addEventListener('click', shareResult);
+  wireInstall();
+
   applyLang();
   loadRates();
+  let savedView = 'remit';
+  try { savedView = localStorage.getItem('thw.view') || 'remit'; } catch {}
+  if (savedView === 'convert') switchView('convert');
   setInterval(loadRates, POLL_MS);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadRates(); });
 }
