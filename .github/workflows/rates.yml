@@ -34,9 +34,15 @@ jobs:
         working-directory: fetcher
         run: npm ci
 
-      - name: Install chromium
-        working-directory: fetcher
-        run: npx playwright install --with-deps chromium
+      # The runner image already ships Google Chrome; playwright-core drives it,
+      # so nothing is downloaded here. Keeps the job to ~30s and avoids the
+      # browser-download step that failed on this runner.
+      - name: Locate Chrome
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || echo /opt/google/chrome/chrome)"
+          test -x "$CHROME" || { echo "no chrome binary found"; exit 1; }
+          echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
+          echo "using $CHROME"
 
       - name: Fetch rates
         working-directory: fetcher
