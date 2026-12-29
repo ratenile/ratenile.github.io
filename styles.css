@@ -271,7 +271,9 @@ svg.chart{width:100%;height:190px;display:block;overflow:visible}
   padding:11px 10px;border-radius:14px;cursor:pointer;font-family:inherit}
 .crow:hover{background:#EFECE2}
 .crow.on{background:#EFECE2}
-.crow .nm{flex:1;font-size:14px;font-weight:600;color:var(--ink)}
+.crow .nm{flex:1;display:flex;flex-direction:column;gap:2px}
+.crow .cur-name{font-size:14px;font-weight:600;color:var(--ink)}
+.crow .cur-country{font-size:11.5px;color:var(--muted);font-weight:500}
 .crow .cur{font-size:12px;font-weight:700;color:#6C7269;direction:ltr;background:#fff;border:1px solid var(--line);
   border-radius:8px;padding:3px 8px}
 .crow .tick{width:16px;color:var(--gold-deep);font-weight:700;font-size:14px}

@@ -178,25 +178,31 @@ function renderCorridorTable(cur) {
     .filter((p) => p.rate && isFinite(p.rate))
     .map((p) => {
       const fee = isFinite(p.fee_aed) ? p.fee_aed : 0;
-      return { ...p, fee, receive: Math.max(0, amount - fee) * p.rate };
+      const comparable = p.fee_status === 'confirmed';
+      return { ...p, fee, comparable, receive: Math.max(0, amount - fee) * p.rate };
     })
-    .sort((a, b) => b.receive - a.receive);
+    .sort((a, b) => {
+      if (a.comparable !== b.comparable) return a.comparable ? -1 : 1;
+      return b.receive - a.receive;
+    });
   if (!rows.length) { body.innerHTML = ''; return; }
-  const top = rows[0];
+  const top = rows.find((p) => p.comparable) || null;
   body.innerHTML = rows.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
     const pays = (p.payout || []).map((k) => PAYOUT_SHORT[k] || k).join(' · ');
+    const tag = p === top ? '<span class="badge">الأفضل</span>'
+      : (p.comparable ? '' : '<span class="badge grey">استرشادي</span>');
     return `
-      <a class="tr${p === top ? ' best' : ''}" href="${p.source_url || '#'}" target="_blank" rel="noopener">
+      <a class="tr${p === top ? ' best' : (p.comparable ? '' : ' ind')}" href="${p.source_url || '#'}" target="_blank" rel="noopener">
         <div class="who">
           <div class="av">${ICON[n.icon] || ICON.ex}</div>
           <div>
-            <div class="nm">${n.ar}${p === top ? '<span class="badge">الأفضل</span>' : ''}</div>
+            <div class="nm">${n.ar}${tag}</div>
             <div class="tg">${pays || n.tag} · ${clockOf(p.source_ts)}</div>
           </div>
         </div>
         <div class="num">${nfRate.format(p.rate)}</div>
-        <div class="num sm">${p.fee > 0 ? nf0.format(p.fee) : '0'}</div>
+        <div class="num sm">${p.comparable ? (p.fee > 0 ? nf0.format(p.fee) : '0') : '<span class="fx">غير معلنة</span>'}</div>
         <div class="num">${nfMoney.format(p.receive)}</div>
       </a>`;
   }).join('');
@@ -392,7 +398,9 @@ const COUNTRIES = {
   ZAR: ['جنوب أفريقيا', '🇿🇦', 'ZA'], BRL: ['البرازيل', '🇧🇷', 'BR'], MXN: ['المكسيك', '🇲🇽', 'MX'], RUB: ['روسيا', '🇷🇺', 'RU'],
   THB: ['تايلاند', '🇹🇭', 'TH'], MYR: ['ماليزيا', '🇲🇾', 'MY'], SGD: ['سنغافورة', '🇸🇬', 'SG'], HKD: ['هونج كونج', '🇭🇰', 'HK'],
 };
-const countryName = (c) => (COUNTRIES[c] || [c, '🌍'])[0];
+const curNameAr = (c) => (typeof CUR_AR !== 'undefined' && CUR_AR[c]) || c;
+const countryName = (c) => (typeof CUR_COUNTRY_AR !== 'undefined' && CUR_COUNTRY_AR[c])
+  || (COUNTRIES[c] || [c, '🌍'])[0];
 const countryFlag = (c) => (COUNTRIES[c] || [c, '🌍'])[1];
 
 function paintDest() {
@@ -484,15 +492,22 @@ function openPicker() {
   const sheet = $('#countrySheet');
   const list = $('#countryList');
   if (!sheet || !list) return;
+  const norm = (t) => (t || '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىي]/g, 'ي')
+    .replace(/[\u064B-\u0652]/g, '').trim();
+  const coll = new Intl.Collator('ar', { sensitivity: 'base' });
   const codes = pickerCodes().sort((a, b) => {
     if (a === 'EGP') return -1;
     if (b === 'EGP') return 1;
-    return countryName(a).localeCompare(countryName(b), 'ar');
+    return coll.compare(norm(countryName(a)), norm(countryName(b)));
   });
   list.innerHTML = codes.map((c) => `
     <button class="crow${c === state.target ? ' on' : ''}" type="button" data-cur="${c}">
       ${flagHtml(c)}
-      <span class="nm">${countryName(c)}</span>
+      <span class="nm">
+        <span class="cur-name">${curNameAr(c)}</span>
+        <span class="cur-country">${countryName(c)}</span>
+      </span>
       <span class="cur">${c}</span>
       <span class="tick">${c === state.target ? '✓' : ''}</span>
     </button>`).join('');

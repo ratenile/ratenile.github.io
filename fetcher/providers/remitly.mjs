@@ -38,8 +38,19 @@ function facts(html) {
   };
 }
 
-export async function fetchRate() {
-  const res = await fetch(url, {
+/* Sanity window per corridor (destination units per AED). */
+const SANE = {
+  EGP: [5, 60], INR: [5, 60], PKR: [20, 200], PHP: [5, 40], BDT: [10, 80],
+  SAR: [0.5, 2], LKR: [20, 200], NPR: [10, 80],
+};
+
+export const CORRIDORS = ['EGP', 'INR', 'PKR', 'PHP', 'BDT', 'SAR', 'LKR', 'NPR'];
+
+export async function fetchRate(page, corridor = 'EGP') {
+  const pageUrl = corridor === 'EGP'
+    ? url
+    : `https://www.remitly.com/ae/en/currency-converter/aed-to-${corridor.toLowerCase()}-rate`;
+  const res = await fetch(pageUrl, {
     headers: { 'user-agent': UA, 'accept-language': 'en-AE,en;q=0.9' },
     signal: AbortSignal.timeout(30000),
   });
@@ -54,7 +65,8 @@ export async function fetchRate() {
     // A range means the page is quoting several amounts; refuse rather than pick one.
     throw new Error(`everyday rate is a range (${lo}–${hi}), not a single number`);
   }
-  if (lo < 5 || lo > 60) throw new Error(`implausible AED→EGP rate ${lo}`);
+  const [slo, shi] = SANE[corridor] || [0.0001, 1000000];
+  if (lo < slo || lo > shi) throw new Error(`implausible AED→${corridor} rate ${lo}`);
 
   const promo = f.effectiveLow ? parseFloat(f.effectiveLow) : null;
 
@@ -64,7 +76,7 @@ export async function fetchRate() {
     fee_from: f.feesLow ?? null,
     note_ar: 'الرسوم بتتغير حسب طريقة الدفع',
     payout,
-    source_url: url,
+    source_url: pageUrl,
     source_ts: new Date().toISOString(),
   };
 }

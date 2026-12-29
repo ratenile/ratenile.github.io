@@ -1,14 +1,12 @@
-import { chromium } from 'playwright-core';
-const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
-const ctx = await b.newContext({ userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', locale:'en-AE', viewport:{width:1280,height:900} });
-const p = await ctx.newPage();
-const js=[];
-p.on('response', async r=>{ const ct=(r.headers()['content-type']||'').toLowerCase(); if(ct.includes('json')){ try{const t=await r.text(); if(/EGP|exchangeRate/i.test(t)&&t.length<4000) js.push({u:r.url().slice(0,120),b:t.slice(0,260)});}catch{} } });
-await p.goto('https://www.remitly.com/ae/en/money-transfer/send-money-to-egypt', { waitUntil:'domcontentloaded', timeout:40000 });
-await p.waitForTimeout(6000);
-const inputs = await p.evaluate(()=>[...document.querySelectorAll('input')].map(i=>({name:i.name,id:i.id,ph:i.placeholder,type:i.type})).slice(0,8));
-console.log('inputs:', JSON.stringify(inputs));
-const txt = await p.evaluate(()=>document.body.innerText).catch(()=>'');
-console.log('EGP lines:', txt.split('\n').filter(l=>/EGP|rate/i.test(l)).slice(0,6).join(' || ').slice(0,400));
-console.log('json:', js.slice(0,5).map(j=>j.u+' => '+j.b.replace(/\s+/g,' ').slice(0,150)).join('\n'));
-await b.close();
+const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const curs=['inr','pkr','php','bdt','sar','lkr','npr'];
+for (const c of curs) {
+  const url=`https://www.remitly.com/ae/en/currency-converter/aed-to-${c}-rate`;
+  try {
+    const r = await fetch(url,{headers:{'user-agent':UA,'accept-language':'en-AE,en;q=0.9'},signal:AbortSignal.timeout(20000)});
+    const html = await r.text();
+    const block=(html.match(/"merchandisingFacts"\s*:\s*\{([^}]*)\}/)||[])[1]||'';
+    const g=(k)=>{const m=block.match(new RegExp(`"${k}"\\s*:\\s*"([^"]+)"`));return m?m[1]:null;};
+    console.log(c.toUpperCase(), r.status, 'everyday', g('everydayRateAsLowAs'), '->', g('everydayRateAsHighAs'), 'promo', g('effectiveRateAsLowAs'), 'fee', g('feesAsLowAs'));
+  } catch(e) { console.log(c.toUpperCase(),'ERR',e.message.slice(0,50)); }
+}

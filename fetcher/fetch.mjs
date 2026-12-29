@@ -197,21 +197,39 @@ async function main() {
       const r = await withTimeout(botim.fetchRate(null, cur), 30000, `botim-${cur}`);
       const hist = ((last && last.providers && last.providers[0] && last.providers[0].history) || []).slice(-(HISTORY_CAP - 1));
       hist.push({ t: Date.now(), r: r.rate });
-      corridors[cur] = {
-        currency: cur,
-        generated_at: nowIso(),
-        providers: [{
-          id: 'botim',
-          rate: r.rate,
-          fee_aed: typeof r._fee === 'number' ? r._fee : null,
-          payout: r.payout,
-          source_url: r.source_url,
-          source_ts: r.source_ts,
-          note_ar: r.note_ar,
+      const provs = [{
+        id: 'botim',
+        rate: r.rate,
+        fee_aed: typeof r._fee === 'number' ? r._fee : null,
+        fee_status: 'confirmed',
+        payout: r.payout,
+        source_url: r.source_url,
+        source_ts: r.source_ts,
+        note_ar: r.note_ar,
+        status: 'live',
+        history: hist,
+      }];
+      // Remitly publishes a converter page per corridor with the same block.
+      try {
+        await sleep(1200 + Math.random() * 900);
+        const rm = await withTimeout(remitly.fetchRate(null, cur), 30000, `remitly-${cur}`);
+        provs.push({
+          id: 'remitly',
+          rate: rm.rate,
+          promo_rate: rm.promo_rate ?? null,
+          fee_aed: (FEES.remitly && FEES.remitly.fee_aed) ?? 6,
+          fee_status: 'variable',
+          payout: rm.payout,
+          source_url: rm.source_url,
+          source_ts: rm.source_ts,
+          note_ar: rm.note_ar,
           status: 'live',
-          history: hist,
-        }],
-      };
+        });
+        console.log(`ok   corridor ${cur} remitly ${rm.rate}`);
+      } catch (e) {
+        console.error(`fail corridor ${cur} remitly: ${e.message}`);
+      }
+      corridors[cur] = { currency: cur, generated_at: nowIso(), providers: provs };
       console.log(`ok   corridor ${cur} ${r.rate}`);
     } catch (e) {
       console.error(`fail corridor ${cur}: ${e.message}`);
