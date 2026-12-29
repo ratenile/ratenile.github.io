@@ -806,7 +806,7 @@ function fxList() {
 function fxFillSelect(el, value) {
   if (!el) return;
   const list = fxList();
-  el.innerHTML = list.map((c) => `<option value="${c}">${curName(c)} · ${c}</option>`).join('');
+  el.innerHTML = list.map((c) => `<option value="${c}">${c} · ${curName(c)}</option>`).join('');
   el.value = value;
 }
 
