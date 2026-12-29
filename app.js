@@ -779,7 +779,7 @@ function bind() {
     const hash = (location.hash || '').replace('#', '');
     const savedTab = localStorage.getItem(LS_TAB);
     if (['conv', 'cur', 'cmp', 'chart', 'alert'].includes(hash)) setTab(hash);
-    else if (savedTab) setTab(savedTab);
+    else setTab('cur');
   } catch {}
   bind();
   loadData().then((ok) => {

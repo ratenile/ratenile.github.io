@@ -126,8 +126,8 @@
 </section>
 
 <div class="tabs" role="tablist" aria-label="أقسام التطبيق">
-  <button class="on" type="button" data-tab="conv">المحول</button>
-  <button type="button" data-tab="cur"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3.2-3.2M20 16H7l3.2 3.2"/></svg> العملات</button>
+  <button class="on" type="button" data-tab="cur"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3.2-3.2M20 16H7l3.2 3.2"/></svg> العملات</button>
+  <button type="button" data-tab="conv">المحول</button>
   <button type="button" data-tab="cmp">المقارنة</button>
   <button type="button" data-tab="chart">الرسم</button>
   <button type="button" data-tab="alert">التنبيهات</button>
@@ -135,7 +135,7 @@
 </div>
 
 <!-- ============ المحول ============ -->
-<section class="panel on" id="p-conv" role="tabpanel">
+<section class="panel" id="p-conv" role="tabpanel">
   <h2>أفضل عرض دلوقتي</h2>
   <p class="lead" id="convLead">الترتيب بالسعر الأعلى، ورسوم كل مزوّد بتلاقيها في صفحته.</p>
   <div class="facts" id="bestFacts"></div>
@@ -145,7 +145,7 @@
 </section>
 
 <!-- ============ تحويل أي عملة لأي عملة ============ -->
-<section class="panel" id="p-cur" role="tabpanel">
+<section class="panel on" id="p-cur" role="tabpanel">
   <h2>حوّل أي عملة لأي عملة</h2>
   <p class="lead">سعر السوق بين البنوك، بيتحدّث من المصدر نفسه. ده سعر مرجعي، مش عرض من مزوّد.</p>
 
@@ -349,7 +349,7 @@
 <script src="./currencies.js?v=3"></script>
 <script src="./i18n.js?v=8"></script>
 <script src="./install.js?v=1"></script>
-<script src="./app.js?v=9"></script>
+<script src="./app.js?v=10"></script>
 <script>
 /* Keep the app fresh: check for a new service worker on every open, and reload
    once when a new one takes over so nobody keeps seeing an old build. */
