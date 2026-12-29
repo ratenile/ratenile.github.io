@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core';
 const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
 const base='http://127.0.0.1:8765/';
-for (const [lang,name] of [['tl','app-tl-mobile']]) {
+for (const [lang,name] of [['tl','app-tl-mobile'],['bn','app-bn-mobile']]) {
   const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:2, locale:'ar-AE' });
   const p = await ctx.newPage();
   const errs=[]; p.on('pageerror',e=>errs.push('PAGEERROR '+e.message));
