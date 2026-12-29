@@ -162,6 +162,28 @@ function renderConverter() {
     $('#ratePill').innerHTML = '<span>الأسعار بتتحدّث دلوقتي</span>';
     $('#feeText').innerHTML = 'مفيش عرض متاح دلوقتي — <span>بنحاول تاني تلقائيًا خلال اليوم</span>';
     $('#feeChip').textContent = '—';
+    const rn0 = $('#recvNote'); if (rn0) rn0.style.display = 'none';
+    return;
+  }
+
+  /* Every quote we hold is stale: show no "today's rate" at all. The table
+     still lists the old rows, each flagged with its reading time. */
+  if (best.stale) {
+    const T0 = window.rnI18n;
+    const tt0 = (k) => (T0 && T0.t ? T0.t(k) : k);
+    const lastTs = list.filter((p) => p.rate && p.source_ts)
+      .map((p) => p.source_ts).sort().slice(-1)[0];
+    $('#receive').textContent = '—';
+    $('#ratePill').innerHTML = `<span>${tt0('مفيش سعر حديث دلوقتي')}${lastTs ? ` · ${tt0('آخر قراءة')} ${clockOf(lastTs)}` : ''}</span>`;
+    $('#feeText').textContent = 'الأسعار قديمة — بنحاول نجيب سعر جديد تلقائيًا';
+    const chip0 = $('#feeChip');
+    if (chip0) { chip0.textContent = ''; chip0.style.display = 'none'; }
+    const f0 = $('#bestFacts');
+    if (f0) f0.innerHTML = [
+      [tt0('المصدر'), nameOf(best.id)],
+      [tt0('آخر تحديث'), clockOf(best.source_ts)],
+    ].map(([k, v]) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+    const rn1 = $('#recvNote'); if (rn1) rn1.style.display = 'none';
     return;
   }
 
@@ -176,6 +198,17 @@ function renderConverter() {
   $('#feeText').innerHTML = `${head} <span>· ${nameOf(best.id)}</span>`;
   const chipEl = $('#feeChip');
   if (chipEl) { chipEl.textContent = ''; chipEl.style.display = 'none'; }
+
+  /* The figure above is amount x rate, before any provider fee, so it says so
+     right under the number instead of passing for a guaranteed payout. */
+  const rnNote = $('#recvNote');
+  if (rnNote) {
+    const Tn = window.rnI18n;
+    const tn = (k) => (Tn && Tn.t ? Tn.t(k) : k);
+    const pay = (best.payout || []).map(payoutLabel)[0];
+    rnNote.style.display = '';
+    rnNote.textContent = tn('استرشادي · قبل رسوم المزوّد') + (pay ? ' · ' + pay : '');
+  }
 
   const facts = $('#bestFacts');
   if (facts) {
