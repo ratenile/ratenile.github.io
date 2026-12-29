@@ -16,7 +16,14 @@ export const payout = ['bank', 'cash', 'app'];
 
 const ENDPOINT = 'https://api.payby.com/cgs/api/remittance/v1/unauth/query-rate';
 
-export async function fetchRate() {
+/* Corridors BOTIM publishes from the UAE (verified 2026-12-29). */
+export const CORRIDORS = {
+  EGP: ['EG', 'EGP'], INR: ['IN', 'INR'], PKR: ['PK', 'PKR'], PHP: ['PH', 'PHP'],
+  BDT: ['BD', 'BDT'], SAR: ['SA', 'SAR'], LKR: ['LK', 'LKR'], NPR: ['NP', 'NPR'], IDR: ['ID', 'IDR'],
+};
+
+export async function fetchRate(page, corridor = 'EGP') {
+  const [country, currency] = CORRIDORS[corridor] || CORRIDORS.EGP;
   const res = await fetch(ENDPOINT, {
     method: 'POST',
     headers: {
@@ -28,7 +35,7 @@ export async function fetchRate() {
       'user-agent':
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     },
-    body: JSON.stringify({ receivingCountry: 'EG', receivingCurrency: 'EGP' }),
+    body: JSON.stringify({ receivingCountry: country, receivingCurrency: currency }),
     signal: AbortSignal.timeout(25000),
   });
   if (!res.ok) throw new Error(`botim HTTP ${res.status}`);
@@ -37,7 +44,7 @@ export async function fetchRate() {
 
   const x = j?.body?.exchangeRate;
   if (!x) throw new Error('botim: no exchangeRate in response');
-  if (x.toCountryCode && x.toCountryCode !== 'EG') throw new Error(`botim: wrong corridor ${x.toCountryCode}`);
+  if (x.toCountryCode && x.toCountryCode !== country) throw new Error(`botim: wrong corridor ${x.toCountryCode}`);
   if (x.fromCurrencyCode && x.fromCurrencyCode !== 'AED') throw new Error(`botim: wrong source ${x.fromCurrencyCode}`);
 
   const rate = parseFloat(x.exchangeRate);
