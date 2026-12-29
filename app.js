@@ -74,23 +74,18 @@ function ranked(amount = state.amount) {
     .filter((p) => p.rate && isFinite(p.rate))
     .map((p) => {
       const fee = isFinite(p.fee_aed) ? p.fee_aed : 0;
-      const receive = Math.max(0, amount - fee) * p.rate;
-      const stale = isStale(p);
-      // A row only competes for "best" when we can compare it like for like:
-      // a live quote with a fee we actually read from the provider.
-      const comparable = feeKnown(p) && !stale;
-      return { ...p, fee, receive, stale, comparable };
+      return { ...p, fee, receive: Math.max(0, amount - fee) * p.rate, stale: isStale(p) };
     });
+  // Ranking is by the published rate, the number people see. A stale quote is
+  // shown but never ranks above a live one.
   list.sort((a, b) => {
-    if (a.comparable !== b.comparable) return a.comparable ? -1 : 1;
-    return b.receive - a.receive;
+    if (a.stale !== b.stale) return a.stale ? 1 : -1;
+    return b.rate - a.rate;
   });
   return list;
 }
 
-const comparableOf = (list) => list.find((p) => p.comparable) || null;
-
-const bestOf = (list) => comparableOf(list) || list[0] || null;
+const bestOf = (list) => list.find((p) => !p.stale) || list[0] || null;
 
 /* ---------------- render: converter ---------------- */
 function renderConverter() {
@@ -106,7 +101,8 @@ function renderConverter() {
       $('#receive').innerHTML = `${nfMoney.format(amount * r)} <small>${state.target}</small>`;
       $('#ratePill').innerHTML = `<span>سعر السوق: 1 درهم = <b>${nfRate.format(r)}</b> ${state.target}</span>`;
       $('#feeText').innerHTML = `عروض المزوّدين بتتقرا للمصري بس — <span>باقي العملات سعر سوق</span>`;
-      $('#feeChip').textContent = 'سعر سوق';
+      const chipEl2 = $('#feeChip');
+      if (chipEl2) { chipEl2.textContent = 'سعر سوق'; chipEl2.style.display = ''; }
       const f = $('#bestFacts');
       if (f) {
         f.innerHTML = [
@@ -128,21 +124,20 @@ function renderConverter() {
     return;
   }
 
-  $('#receive').innerHTML = `${nfMoney.format(best.receive)} <small>جنيه</small>`;
+  $('#receive').innerHTML = `${nfMoney.format(amount * best.rate)} <small>جنيه</small>`;
   $('#ratePill').innerHTML =
     `<span>أفضل سعر: 1 درهم = <b>${nfRate.format(best.rate)}</b> جنيه</span>` +
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 12.6v-.2"/></svg>`;
-  $('#feeText').innerHTML = !best.comparable
-    ? `أعلى سعر متاح دلوقتي <span>· ${NAMES[best.id]?.ar || best.id}</span>`
-    : `أفضل عرض النهارده <span>· ${NAMES[best.id]?.ar || best.id}</span>`;
-  $('#feeChip').textContent = 'شامل الرسوم';
+  $('#feeText').innerHTML = `أعلى سعر النهارده <span>· ${NAMES[best.id]?.ar || best.id}</span>`;
+  const chipEl = $('#feeChip');
+  if (chipEl) { chipEl.textContent = ''; chipEl.style.display = 'none'; }
 
   const facts = $('#bestFacts');
   if (facts) {
     const r = state.fx?.rates?.[state.target];
     const bits = state.target === 'EGP' ? [
-      ['اللي هيوصلك', `${nfMoney.format(best.receive)} جنيه`],
-      ['السعر', `${nfRate.format(best.rate)}`],
+      ['السعر', `${nfRate.format(best.rate)} جنيه للدرهم`],
+      ['المصدر', NAMES[best.id]?.ar || best.id],
       ['آخر تحديث', clockOf(best.source_ts)],
       ['بيتحدّث', 'كل ربع ساعة'],
     ] : [
@@ -172,23 +167,19 @@ function renderCorridorTable(cur) {
   const amount = state.amount;
   const rows = c.providers
     .filter((p) => p.rate && isFinite(p.rate))
-    .map((p) => {
-      const fee = isFinite(p.fee_aed) ? p.fee_aed : 0;
-      const comparable = p.fee_status === 'confirmed';
-      return { ...p, fee, comparable, receive: Math.max(0, amount - fee) * p.rate };
-    })
+    .map((p) => ({ ...p, stale: isStale(p) }))
     .sort((a, b) => {
-      if (a.comparable !== b.comparable) return a.comparable ? -1 : 1;
-      return b.receive - a.receive;
+      if (a.stale !== b.stale) return a.stale ? 1 : -1;
+      return b.rate - a.rate;
     });
   if (!rows.length) { body.innerHTML = ''; return; }
-  const top = rows.find((p) => p.comparable) || null;
+  const top = rows.find((p) => !p.stale) || null;
   body.innerHTML = rows.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
     const pays = (p.payout || []).map((k) => PAYOUT_SHORT[k] || k).join(' · ');
     const tag = p === top ? '<span class="badge">الأفضل</span>' : '';
     return `
-      <a class="tr${p === top ? ' best' : (p.comparable ? '' : ' ind')}" href="${p.source_url || '#'}" target="_blank" rel="noopener">
+      <a class="tr${p === top ? ' best' : (p.stale ? ' down' : '')}" href="${p.source_url || '#'}" target="_blank" rel="noopener">
         <div class="who">
           <div class="av">${ICON[n.icon] || ICON.ex}</div>
           <div>
@@ -197,7 +188,6 @@ function renderCorridorTable(cur) {
           </div>
         </div>
         <div class="num">${nfRate.format(p.rate)}</div>
-        <div class="num">${nfMoney.format(p.receive)}</div>
       </a>`;
   }).join('');
   const note = $('#cmpNote');
@@ -217,11 +207,45 @@ function renderTable() {
     body.innerHTML = '<div class="tr"><div style="grid-column:1/-1;font-size:12px;color:#7C8079">الأسعار بتتحدّث دلوقتي — ارجع بعد دقيقة.</div></div>';
     return;
   }
-  const top = comparableOf(list);
+  const top = bestOf(list);
   body.innerHTML = list.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
     const pays = (p.payout || []).map((k) => PAYOUT_SHORT[k] || k).join(' · ');
-    const cls = p === top ? ' best' : (p.comparable ? '' : ' ind');
+    const tag = p === top ? '<span class="badge">الأفضل</span>' : '';
+    return `
+      <a class="tr${p === top ? ' best' : (p.stale ? ' down' : '')}" href="./provider.html?id=${encodeURIComponent(p.id)}">
+        <div class="who">
+          <div class="av">${ICON[n.icon] || ICON.ex}</div>
+          <div>
+            <div class="nm">${n.ar}${tag}</div>
+            <div class="tg">${clockOf(p.source_ts)}${p.stale ? ' · قديم' : ''}${pays ? ' · ' + pays : ''}</div>
+          </div>
+        </div>
+        <div class="num">${nfRate.format(p.rate)}</div>
+      </a>`;
+  }).join('');
+  const note = $('#cmpNote');
+  if (note) {
+    note.textContent = rows.length < 3
+      ? `المسار ده عليه ${rows.length === 1 ? 'مزوّد واحد' : rows.length + ' مزوّدين'} بس بنقدر نقرا سعرهم. بنضيف الباقي واحد واحد لما نلاقي مصدر نقدر نتأكد منه.`
+      : '';
+  }
+}
+
+function renderTable() {
+  const body = $('#tableBody');
+  if (!body) return;
+  if (state.target !== 'EGP') { renderCorridorTable(state.target); return; }
+  const list = ranked();
+  if (!list.length) {
+    body.innerHTML = '<div class="tr"><div style="grid-column:1/-1;font-size:12px;color:#7C8079">الأسعار بتتحدّث دلوقتي — ارجع بعد دقيقة.</div></div>';
+    return;
+  }
+  const top = bestOf(list);
+  body.innerHTML = list.map((p) => {
+    const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
+    const pays = (p.payout || []).map((k) => PAYOUT_SHORT[k] || k).join(' · ');
+    const cls = p === top ? ' best' : '';
     const tag = (p === top && !p.stale) ? '<span class="badge">الأفضل</span>' : '';
     return `
       <a class="tr${cls}${p.stale ? ' down' : ''}" href="./provider.html?id=${encodeURIComponent(p.id)}">
@@ -233,13 +257,12 @@ function renderTable() {
           </div>
         </div>
         <div class="num">${nfRate.format(p.rate)}</div>
-        <div class="num">${nfMoney.format(p.receive)}</div>
       </a>`;
   }).join('');
   const note = $('#cmpNote');
   if (note) {
     const missing = (state.data?.providers || []).filter((p) => !p.rate);
-    const bits = ['الترتيب باللي هيوصلك فعلاً، والرسوم محسوبة جوه الرقم. اضغط على أي مزوّد تشوف تفاصيله.'];
+    const bits = ['الترتيب بالسعر الأعلى. الرسوم بتختلف من مزوّد للتاني وبتلاقيها في صفحة كل مزوّد.'];
     if (missing.length) bits.push(`${missing.map((p) => NAMES[p.id]?.ar || p.id).join(' و ')} مش لاقيين سعرهم دلوقتي، فمش بنحطهم.`);
     note.textContent = bits.join(' ');
   }
@@ -529,7 +552,7 @@ function paintCorridorNote() {
     note.hidden = true; table.hidden = false;
   } else {
     note.hidden = false; table.hidden = true;
-    note.innerHTML = `المقارنة بالرسوم لسه لمصر بس. بنقرا صفحات مزوّدين مصريين واحد واحد، ولسه محدناش مسار ${countryName(state.target)} من مصدر بنثق فيه — عشان كده مش بنعرض أرقام هنا. <br>اللي فوق سعر سوق مرجعي، مش عرض من مزوّد.`;
+    note.innerHTML = `لسه محدناش مسار ${countryName(state.target)} من صفحة مزوّد بنثق فيه — عشان كده مش بنعرض عروض هنا. <br>اللي فوق سعر سوق مرجعي بين البنوك، مش عرض من مزوّد.`;
   }
 }
 

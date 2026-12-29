@@ -11,6 +11,7 @@
    Usage: node fetch.mjs [--out path] [--headed]
 */
 
+import { publishedFee } from './fees-published.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 const pwPkg = process.env.PW_PACKAGE || 'playwright-core';
@@ -124,15 +125,17 @@ async function main() {
     try {
       const r = await withTimeout(prov.fetchRate(page), PROVIDER_TIMEOUT_MS, prov.id);
       const hist = (p && Array.isArray(p.history) ? p.history.slice(-(HISTORY_CAP - 1)) : []);
+      const pub = publishedFee(prov.id, prov.currency || 'EGP', 1000);
       hist.push({ t: Date.now(), r: r.rate });
       results.push({
         id: prov.id,
         history: hist,
         rate: r.rate,
         cash_rate: r.cash_rate ?? null,
-        fee_aed: typeof r._fee === 'number' ? r._fee : ((FEES[prov.id] && FEES[prov.id].fee_aed) ?? 0),
-        fee_note: (FEES[prov.id] && FEES[prov.id].fee_note) ?? null,
-        fee_status: typeof r._fee === 'number' ? 'confirmed' : ((FEES[prov.id] && FEES[prov.id].fee_status) ?? 'unknown'),
+        fee_aed: typeof r._fee === 'number' ? r._fee : (pub ? pub.fee : ((FEES[prov.id] && FEES[prov.id].fee_aed) ?? 0)),
+        fee_note: typeof r._fee === 'number' ? ((FEES[prov.id] && FEES[prov.id].fee_note) ?? null) : (pub ? pub.note : ((FEES[prov.id] && FEES[prov.id].fee_note) ?? null)),
+        fee_source_url: pub ? pub.source_url : null,
+        fee_status: typeof r._fee === 'number' ? 'confirmed' : (pub ? 'confirmed' : ((FEES[prov.id] && FEES[prov.id].fee_status) ?? 'unknown')),
         promo_rate: r.promo_rate ?? null,
         note_ar: r.note_ar ?? null,
         payout: r.payout || prov.payout,

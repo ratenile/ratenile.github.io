@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RateNile — أسعار تحويل الفلوس من الإمارات لمصر</title>
-<meta name="description" content="مقارنة أسعار تحويل الأموال من الإمارات إلى مصر. سعر كل مزوّد من صفحته الرسمية كل ربع ساعة، مرتّب باللي هيوصلك بعد الرسوم.">
+<meta name="description" content="مقارنة أسعار تحويل الأموال من الإمارات إلى مصر. سعر كل مزوّد من صفحته الرسمية كل ربع ساعة، مرتّب بالسعر الأعلى.">
 <meta name="theme-color" content="#0B0C0E">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
     </div>
 
     <h1 class="title">أسعار تحويل الفلوس لمصر،<br><em>من غير ما تلف</em> على الصرافات</h1>
-    <p class="sub">بنقرا سعر كل مزوّد من صفحته بنفسه، كل ربع ساعة، وبنرتّبهم باللي هيوصلك فعلاً بعد الرسوم.</p>
+    <p class="sub">بنقرا سعر كل مزوّد من صفحته بنفسه، كل ربع ساعة، وبنرتّبهم بالسعر الأعلى.</p>
 
     <div class="modes" role="tablist" aria-label="نوع العملية">
       <button class="on" type="button" data-mode="send">ابعت</button>
@@ -73,7 +73,7 @@
     <div class="row">
       <button class="flag flagbtn" id="payFlag" type="button" aria-label="غيّر الدولة"><span class="em">🇪🇬</span></button>
       <div>
-        <div class="lbl">هيوصلك</div>
+        <div class="lbl">السعر</div>
         <div class="cur" id="destCur">EGP</div>
       </div>
       <div class="out" id="receive">—</div>
@@ -101,7 +101,7 @@
 <!-- ============ المحول ============ -->
 <section class="panel on" id="p-conv" role="tabpanel">
   <h2>أفضل عرض دلوقتي</h2>
-  <p class="lead" id="convLead">الترتيب باللي هيوصلك بعد الرسوم، مش بالسعر المكتوب.</p>
+  <p class="lead" id="convLead">الترتيب بالسعر الأعلى، ورسوم كل مزوّد بتلاقيها في صفحته.</p>
   <div class="facts" id="bestFacts"></div>
   <div style="margin-top:14px">
     <button class="cta ghost" type="button" data-jump="cmp">قارن الأربعة كلهم</button>
@@ -111,13 +111,12 @@
 <!-- ============ المقارنة ============ -->
 <section class="panel" id="p-cmp" role="tabpanel">
   <h2>مين بيدّي أكتر النهارده</h2>
-  <p class="lead">الرسوم مخصومة قبل الحساب. اضغط على أي مزوّد تشوف تفاصيله وتاريخه.</p>
+  <p class="lead">الأسعار من صفحات المزوّدين نفسهم. اضغط على أي مزوّد تشوف تفاصيله وتاريخه.</p>
   <div class="corrnote" id="corrNote" hidden></div>
   <div class="tbl" id="cmpTable">
     <div class="thead">
       <div>المزوّد</div>
       <div style="text-align:end">السعر</div>
-      <div style="text-align:end">هيوصلك</div>
     </div>
     <div id="tableBody"></div>
   </div>
@@ -194,7 +193,7 @@
 
   <div class="linkgrid">
     <a href="./sources.html">مصادر الأسعار<i>كل مزوّد وبنقرا منه إيه</i></a>
-    <a href="#cmp" data-jump="cmp">مين بيدّي أكتر النهارده<i>الترتيب بعد الرسوم</i></a>
+    <a href="#cmp" data-jump="cmp">مين بيدّي أكتر النهارده<i>الترتيب بالسعر</i></a>
     <a href="#alert" data-jump="alert">نبّهني لما السعر يوصل<i>تنبيه على الجهاز</i></a>
   </div>
 
@@ -207,11 +206,11 @@
     </details>
     <details>
       <summary>إزاي بترتّبوا العروض؟</summary>
-      <p>باللي هيوصلك فعلاً بعد الرسوم: (المبلغ − الرسوم) × السعر. عشان كده ممكن مزوّد سعره المعلن أعلى يطلع في المكان التاني، لو رسومه بتاكل الفرق. واللي سعره قديم أو رسومه مش معلنة بيتعرض لكن ما بياخدش لقب «الأفضل».</p>
+      <p>بالسعر الأعلى اللي بنقراه من صفحة المزوّد نفسه. الرسوم مش بتاعتنا وبتختلف من مزوّد للتاني، فمش بنحطها في الترتيب — بنعرضها في صفحة كل مزوّد لو منشورة. واللي سعره قديم بيتعرض تحت ومش بياخد لقب «الأفضل».</p>
     </details>
     <details>
       <summary>الرسوم دي مضمونة؟</summary>
-      <p>الرسوم بنقراها من مصدر المزوّد نفسه لو منشورة. لو مش منشورة، أو بتختلف حسب طريقة الدفع، ما بنحسبهاش صفر — بنعرض المزوّد استرشادي وبنكتب «رسوم غير معلنة»، وما بيدخلش ترتيب «الأفضل». والـ 1,000 درهم في الجدول شاملين الرسوم: بنخصم الرسوم الأول وبعدين نضرب في السعر.</p>
+      <p>الرسوم بنقراها من صفحة المزوّد نفسه لو منشورة، وبنكتبها في صفحته بالتفصيل. لو مش منشورة أو بتختلف حسب طريقة الدفع، بنقول كده صريح بدل ما نحسبها صفر. الترتيب في الجدول بالسعر، والرسوم بتشوفها قبل ما تبعت من صفحة المزوّد.</p>
     </details>
     <details>
       <summary>ليه صرّافة معروفة مش موجودة في الجدول؟</summary>
