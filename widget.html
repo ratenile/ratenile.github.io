@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateNile — سعر النهارده</title>
+<style>
+  :root{--ink:#0B0C0E;--paper:#F4F1E8;--gold:#E8B84B;--muted:#8A9086;--line:#E4DFD2}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;background:transparent}
+  .w{height:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(11,12,14,.06)}
+  .top{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;margin-inline-end:5px;vertical-align:1px}
+  .mid{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:6px}
+  .rate{font-size:24px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+  .who{font-size:12px;font-weight:700;color:var(--ink)}
+  .cur{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .foot{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:8px}
+  .foot a{color:var(--ink);font-weight:700;text-decoration:none}
+  .foot a:hover{color:#8A6A1E}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><span><span class="dot"></span>RateNile · أعلى سعر دلوقتي</span><span id="ago">—</span></div>
+  <div class="mid">
+    <div>
+      <div class="who" id="who">—</div>
+      <div class="cur" id="cur">—</div>
+    </div>
+    <div class="rate" id="rate">—</div>
+  </div>
+  <div class="foot">
+    <span>سعر استرشادي · أكّد مع المزوّد</span>
+    <a id="link" href="https://ratenile.github.io/" target="_blank" rel="noopener">قارن كل العروض ←</a>
+  </div>
+</div>
+<script>
+const p = new URLSearchParams(location.search);
+const cur = (p.get('cur') || 'EGP').toUpperCase();
+const NAMES = { botim: 'بوتيم', remitly: 'Remitly', alansari: 'الأنصاري', emiratesislamic: 'بنك الإمارات الإسلامي', alfardan: 'الفردان', lulu: 'لولو' };
+const CURNAME = { EGP: 'جنيه مصري', INR: 'روبية هندية', PKR: 'روبية باكستانية', PHP: 'بيسو', BDT: 'تاكا', LKR: 'روبية سريلانكية', NPR: 'روبية نيبالية', IDR: 'روبية إندونيسية', SAR: 'ريال سعودي' };
+const NF = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
+document.getElementById('cur').textContent = 'الدرهم = ' + (CURNAME[cur] || cur);
+
+async function tick() {
+  try {
+    const r = await fetch('https://ratenile.github.io/data/rates.json?t=' + Date.now());
+    const d = await r.json();
+    const list = cur === 'EGP' ? (d.providers || []) : ((d.corridors?.[cur]?.providers) || []);
+    const rows = list.filter((x) => x.rate && x.status !== 'stale').sort((a, b) => b.rate - a.rate);
+    if (!rows.length) throw new Error('empty');
+    const top = rows[0];
+    document.getElementById('who').textContent = NAMES[top.id] || top.id;
+    document.getElementById('rate').textContent = NF.format(top.rate);
+    const ts = Date.parse(top.source_ts || d.generated_at);
+    const mins = Math.max(0, Math.round((Date.now() - ts) / 60000));
+    document.getElementById('ago').textContent = mins < 1 ? 'دلوقتي' : `من ${mins} دقيقة`;
+    document.getElementById('link').href = `https://ratenile.github.io/?cur=${cur}`;
+  } catch (e) {
+    document.getElementById('who').textContent = 'مش لاقيين السعر دلوقتي';
+  }
+}
+tick();
+setInterval(tick, 300000);
+</script>
+</body>
+</html>
