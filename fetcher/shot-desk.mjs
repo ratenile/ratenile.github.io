@@ -1,0 +1,15 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const base='http://127.0.0.1:8765/';
+const ctx = await b.newContext({ viewport:{width:1440,height:1000}, deviceScaleFactor:1, locale:'ar-AE' });
+const p = await ctx.newPage();
+await p.goto(base+'index.html',{waitUntil:'networkidle'});
+await p.waitForTimeout(600);
+await p.click('[data-tab="cmp"]');
+await p.waitForTimeout(500);
+await p.screenshot({ path:'/workspace/rmt/shots/app-compare-desktop.png', fullPage:true });
+await p.goto(base+'provider.html?id=botim',{waitUntil:'networkidle'});
+await p.waitForTimeout(500);
+await p.screenshot({ path:'/workspace/rmt/shots/app-provider-desktop.png', fullPage:true });
+console.log('done');
+await b.close();

@@ -112,8 +112,8 @@ function renderConverter() {
         f.innerHTML = [
           ['اللي هيوصلك', `${nfMoney.format(amount * r)} ${state.target}`],
           ['سعر السوق', `${nfRate.format(r)} ${state.target} للدرهم`],
-          ['الرسوم', 'مش منطبقة'],
           ['المصدر', 'سعر مرجعي بين البنوك'],
+          ['بيتحدّث', 'مرة في اليوم'],
         ].map(([k, v]) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
       }
     }
@@ -133,13 +133,9 @@ function renderConverter() {
     `<span>أفضل سعر: 1 درهم = <b>${nfRate.format(best.rate)}</b> جنيه</span>` +
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 12.6v-.2"/></svg>`;
   $('#feeText').innerHTML = !best.comparable
-    ? `أعلى سعر متاح <span>· ${NAMES[best.id]?.ar || best.id} · رسومه مش معلنة، فمش بنحسبه «الأفضل»</span>`
-    : (best.fee > 0
-      ? `أفضل عرض بعد الرسوم <span>· ${NAMES[best.id]?.ar || best.id} · رسوم ${nf0.format(best.fee)} درهم</span>`
-      : `أفضل عرض النهارده من غير رسوم <span>· ${NAMES[best.id]?.ar || best.id}</span>`);
-  $('#feeChip').textContent = !best.comparable
-    ? 'رسوم غير معلنة'
-    : (best.fee > 0 ? `رسوم ${nf0.format(best.fee)} درهم` : 'من غير رسوم');
+    ? `أعلى سعر متاح دلوقتي <span>· ${NAMES[best.id]?.ar || best.id}</span>`
+    : `أفضل عرض النهارده <span>· ${NAMES[best.id]?.ar || best.id}</span>`;
+  $('#feeChip').textContent = 'شامل الرسوم';
 
   const facts = $('#bestFacts');
   if (facts) {
@@ -147,13 +143,13 @@ function renderConverter() {
     const bits = state.target === 'EGP' ? [
       ['اللي هيوصلك', `${nfMoney.format(best.receive)} جنيه`],
       ['السعر', `${nfRate.format(best.rate)}`],
-      ['الرسوم', best.fee > 0 ? `${nf0.format(best.fee)} درهم` : 'بدون'],
       ['آخر تحديث', clockOf(best.source_ts)],
+      ['بيتحدّث', 'كل ربع ساعة'],
     ] : [
       ['اللي هيوصلك', r ? `${nfMoney.format(amount * r)} ${state.target}` : '—'],
       ['سعر السوق', r ? `${nfRate.format(r)} ${state.target} للدرهم` : '—'],
-      ['الرسوم', 'مش منطبقة'],
       ['المصدر', 'سعر مرجعي بين البنوك'],
+      ['بيتحدّث', 'مرة في اليوم'],
     ];
     facts.innerHTML = bits.map(([k, v]) =>
       `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
@@ -190,8 +186,7 @@ function renderCorridorTable(cur) {
   body.innerHTML = rows.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
     const pays = (p.payout || []).map((k) => PAYOUT_SHORT[k] || k).join(' · ');
-    const tag = p === top ? '<span class="badge">الأفضل</span>'
-      : (p.comparable ? '' : '<span class="badge grey">استرشادي</span>');
+    const tag = p === top ? '<span class="badge">الأفضل</span>' : '';
     return `
       <a class="tr${p === top ? ' best' : (p.comparable ? '' : ' ind')}" href="${p.source_url || '#'}" target="_blank" rel="noopener">
         <div class="who">
@@ -202,7 +197,6 @@ function renderCorridorTable(cur) {
           </div>
         </div>
         <div class="num">${nfRate.format(p.rate)}</div>
-        <div class="num sm">${p.comparable ? (p.fee > 0 ? nf0.format(p.fee) : '0') : '<span class="fx">غير معلنة</span>'}</div>
         <div class="num">${nfMoney.format(p.receive)}</div>
       </a>`;
   }).join('');
@@ -224,39 +218,28 @@ function renderTable() {
     return;
   }
   const top = comparableOf(list);
-  const feeCell = (p) => {
-    if (p.stale) return '<span class="fx">قديم</span>';
-    if (!p.comparable) return '<span class="fx">غير معلنة</span>';
-    return p.fee > 0 ? nf0.format(p.fee) : '0';
-  };
   body.innerHTML = list.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
     const pays = (p.payout || []).map((k) => PAYOUT_SHORT[k] || k).join(' · ');
     const cls = p === top ? ' best' : (p.comparable ? '' : ' ind');
-    const tag = p.stale
-      ? '<span class="badge grey">سعر قديم</span>'
-      : (p.comparable ? (p === top ? '<span class="badge">الأفضل</span>' : '') : '<span class="badge grey">استرشادي</span>');
+    const tag = (p === top && !p.stale) ? '<span class="badge">الأفضل</span>' : '';
     return `
       <a class="tr${cls}${p.stale ? ' down' : ''}" href="./provider.html?id=${encodeURIComponent(p.id)}">
         <div class="who">
           <div class="av">${ICON[n.icon] || ICON.ex}</div>
           <div>
             <div class="nm">${n.ar}${tag}</div>
-            <div class="tg">${pays || n.tag} · ${clockOf(p.source_ts)}${p.stale ? ' (قديم)' : ''}</div>
+            <div class="tg">${clockOf(p.source_ts)}${p.stale ? ' · قديم' : ''}${pays ? ' · ' + pays : ''}</div>
           </div>
         </div>
         <div class="num">${nfRate.format(p.rate)}</div>
-        <div class="num sm">${feeCell(p)}</div>
         <div class="num">${nfMoney.format(p.receive)}</div>
       </a>`;
   }).join('');
   const note = $('#cmpNote');
   if (note) {
     const missing = (state.data?.providers || []).filter((p) => !p.rate);
-    const unknown = list.filter((p) => !p.comparable && !p.stale);
-    const bits = ['الـ 1,000 درهم شاملين الرسوم: بنخصم الرسوم الأول وبعدين نضرب في السعر، فمفيش رسوم بتتضاف فوق.'];
-    if (top) bits.push(`«الأفضل» بياخدها مزوّد سعره حالي ورسومه معلنة ومقروءة من مصدره (${NAMES[top.id]?.ar || top.id}).`);
-    if (unknown.length) bits.push(`${unknown.map((p) => NAMES[p.id]?.ar || p.id).join(' و ')} رسومهم مش معلنة، فمعروضين استرشادي ومش بيدخلوا ترتيب الأفضل.`);
+    const bits = ['الترتيب باللي هيوصلك فعلاً، والرسوم محسوبة جوه الرقم. اضغط على أي مزوّد تشوف تفاصيله.'];
     if (missing.length) bits.push(`${missing.map((p) => NAMES[p.id]?.ar || p.id).join(' و ')} مش لاقيين سعرهم دلوقتي، فمش بنحطهم.`);
     note.textContent = bits.join(' ');
   }
