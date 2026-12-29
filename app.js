@@ -674,6 +674,7 @@ document.addEventListener('click', (e) => {
 });
 function setTab(name) {
   state.tab = name;
+  document.documentElement.dataset.tab = name;
   $$('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
   $$('.panel').forEach((p) => p.classList.toggle('on', p.id === `p-${name}`));
   try { localStorage.setItem(LS_TAB, name); } catch {}

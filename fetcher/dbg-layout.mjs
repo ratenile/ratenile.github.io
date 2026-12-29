@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const IOS='Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:2, userAgent:IOS, locale:'ar-AE' });
+const p = await ctx.newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
+await p.waitForTimeout(1800);
+console.log(JSON.stringify(await p.evaluate(()=>({tab:(document.querySelector('.tabs button.on')||{}).dataset?.tab, panel:(document.querySelector('.panel.on')||{}).id, rate:document.getElementById('fxRate').innerText, out:document.getElementById('fxOut').innerText}))), errs[0]||'no-err');
+await p.screenshot({path:'/workspace/rmt/shots/fx-main-local.png', fullPage:false});
+await p.click('.tabs button[data-tab="conv"]'); await p.waitForTimeout(800);
+await p.screenshot({path:'/workspace/rmt/shots/send-tab-local.png', fullPage:false});
+await b.close();

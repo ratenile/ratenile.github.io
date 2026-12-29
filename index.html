@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RateNile">
 <link rel="stylesheet" href="./fonts/plex-local.css">
-<link rel="stylesheet" href="./styles.css?v=9">
+<link rel="stylesheet" href="./styles.css?v=11">
 </head>
 <body>
 
@@ -44,6 +44,44 @@
   </div>
 </header>
 
+
+
+<section class="install" id="installCard" hidden>
+  <div class="install-top">
+    <div class="install-ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+    </div>
+    <div class="install-tx">
+      <b>خلّي RateNile على شاشتك الرئيسية</b>
+      <span>بتفتح زي التطبيق، من غير شريط المتصفح.</span>
+    </div>
+    <button class="install-x" id="installX" type="button" aria-label="إخفاء">✕</button>
+  </div>
+  <p class="install-inapp" id="installInApp" hidden>انت فاتح اللينك من جوه تطبيق تاني. اضغط الأزرار التلاتة فوق واختار «افتح في المتصفح» الأول.</p>
+  <button class="install-btn" id="installGo" type="button">أضف للشاشة الرئيسية</button>
+  <ol class="install-steps" id="stepsIOS" hidden>
+    <li>اضغط زر المشاركة اللي تحت في النص.</li>
+    <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
+    <li>اضغط «إضافة».</li>
+  </ol>
+  <ol class="install-steps" id="stepsOther" hidden>
+    <li>افتح قائمة المتصفح من فوق.</li>
+    <li>اختار «أضف إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li>
+    <li>أكّد.</li>
+  </ol>
+</section>
+
+<div class="tabs" role="tablist" aria-label="أقسام التطبيق">
+  <button class="on" type="button" data-tab="cur"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3.2-3.2M20 16H7l3.2 3.2"/></svg> العملات</button>
+  <button type="button" data-tab="conv">المحول</button>
+  <button type="button" data-tab="cmp">المقارنة</button>
+  <button type="button" data-tab="chart">الرسم</button>
+  <button type="button" data-tab="alert">التنبيهات</button>
+  <button type="button" data-tab="help">الدعم</button>
+</div>
+
+<!-- ============ المحول ============ -->
+<section class="panel" id="p-conv" role="tabpanel">
 <div class="sheet">
   <div class="conv">
     <div class="fee-line" id="feeLine">
@@ -100,42 +138,6 @@
   </div>
 </div>
 
-<section class="install" id="installCard" hidden>
-  <div class="install-top">
-    <div class="install-ic" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
-    </div>
-    <div class="install-tx">
-      <b>خلّي RateNile على شاشتك الرئيسية</b>
-      <span>بتفتح زي التطبيق، من غير شريط المتصفح.</span>
-    </div>
-    <button class="install-x" id="installX" type="button" aria-label="إخفاء">✕</button>
-  </div>
-  <p class="install-inapp" id="installInApp" hidden>انت فاتح اللينك من جوه تطبيق تاني. اضغط الأزرار التلاتة فوق واختار «افتح في المتصفح» الأول.</p>
-  <button class="install-btn" id="installGo" type="button">أضف للشاشة الرئيسية</button>
-  <ol class="install-steps" id="stepsIOS" hidden>
-    <li>اضغط زر المشاركة اللي تحت في النص.</li>
-    <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
-    <li>اضغط «إضافة».</li>
-  </ol>
-  <ol class="install-steps" id="stepsOther" hidden>
-    <li>افتح قائمة المتصفح من فوق.</li>
-    <li>اختار «أضف إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li>
-    <li>أكّد.</li>
-  </ol>
-</section>
-
-<div class="tabs" role="tablist" aria-label="أقسام التطبيق">
-  <button class="on" type="button" data-tab="cur"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3.2-3.2M20 16H7l3.2 3.2"/></svg> العملات</button>
-  <button type="button" data-tab="conv">المحول</button>
-  <button type="button" data-tab="cmp">المقارنة</button>
-  <button type="button" data-tab="chart">الرسم</button>
-  <button type="button" data-tab="alert">التنبيهات</button>
-  <button type="button" data-tab="help">الدعم</button>
-</div>
-
-<!-- ============ المحول ============ -->
-<section class="panel" id="p-conv" role="tabpanel">
   <h2>أفضل عرض دلوقتي</h2>
   <p class="lead" id="convLead">الترتيب بالسعر الأعلى، ورسوم كل مزوّد بتلاقيها في صفحته.</p>
   <div class="facts" id="bestFacts"></div>
@@ -349,7 +351,7 @@
 <script src="./currencies.js?v=3"></script>
 <script src="./i18n.js?v=8"></script>
 <script src="./install.js?v=1"></script>
-<script src="./app.js?v=10"></script>
+<script src="./app.js?v=12"></script>
 <script>
 /* Keep the app fresh: check for a new service worker on every open, and reload
    once when a new one takes over so nobody keeps seeing an old build. */
