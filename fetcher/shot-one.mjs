@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const base = process.env.SHOT_BASE || 'http://127.0.0.1:8765/';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:2, locale:'ar-AE' });
+const p = await ctx.newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto(base+'index.html',{waitUntil:'networkidle'});
+await p.waitForTimeout(900);
+await p.click('#destRow');
+await p.waitForTimeout(600);
+await p.screenshot({ path:'/workspace/rmt/shots/live-picker.png', fullPage:false });
+console.log('rows:', await p.locator('.crow').count(), 'errors:', errs.slice(0,2));
+await b.close();
