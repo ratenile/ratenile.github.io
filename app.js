@@ -126,7 +126,7 @@ function renderConverter() {
         ['السعر', `${nfRate.format(bestP.rate)} ${cur} للدرهم`],
         ['المصدر', nameOf(bestP.id)],
         ['آخر تحديث', clockOf(bestP.source_ts)],
-        ['بيتحدّث', 'كل ربع ساعة'],
+        ['بيتحدّث', 'تلقائيًا خلال اليوم'],
       ].map(([k, v]) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
       return;
     }
@@ -153,7 +153,7 @@ function renderConverter() {
   if (!best) {
     $('#receive').textContent = '—';
     $('#ratePill').innerHTML = '<span>الأسعار بتتحدّث دلوقتي</span>';
-    $('#feeText').innerHTML = 'مفيش عرض متاح دلوقتي — <span>بنحاول تاني كل ربع ساعة</span>';
+    $('#feeText').innerHTML = 'مفيش عرض متاح دلوقتي — <span>بنحاول تاني تلقائيًا خلال اليوم</span>';
     $('#feeChip').textContent = '—';
     return;
   }
@@ -177,7 +177,7 @@ function renderConverter() {
       ['السعر', `${nfRate.format(best.rate)} جنيه للدرهم`],
       ['المصدر', NAMES[best.id]?.ar || best.id],
       ['آخر تحديث', clockOf(best.source_ts)],
-      ['بيتحدّث', 'كل ربع ساعة'],
+      ['بيتحدّث', 'تلقائيًا خلال اليوم'],
     ] : [
       ['اللي هيوصلك', r ? `${nfMoney.format(amount * r)} ${state.target}` : '—'],
       ['سعر السوق', r ? `${nfRate.format(r)} ${state.target} للدرهم` : '—'],
@@ -346,7 +346,7 @@ function drawChart() {
   $('#chartVal').textContent = best.length ? nfRate.format(best[best.length - 1].r) : '—';
 
   if (market.length < 3) {
-    box.innerHTML = '<div class="chart-empty">الرسمة بتتجمّع. بنسجّل نقطة كل ربع ساعة، وبتبدأ ترسم لوحدها بعد شوية قراءات.</div>';
+    box.innerHTML = '<div class="chart-empty">الرسمة بتتجمّع. بنسجّل نقطة تلقائيًا خلال اليوم، وبتبدأ ترسم لوحدها بعد شوية قراءات.</div>';
     return;
   }
   const W = 560, H = 190, PAD = 6;

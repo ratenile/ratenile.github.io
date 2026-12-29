@@ -67,7 +67,7 @@
         <div class="thead" style="grid-template-columns:1.7fr .9fr"><div>المزوّد</div><div style="text-align:end">السعر</div></div>
         <div id="rows"><div class="tr" style="grid-template-columns:1fr"><div style="font-size:12px;color:#7C8079">بنقرا الأسعار…</div></div></div>
       </div>
-      <p class="bp" id="rateNote">اللي فوق أسعار الأفراد المعلنة على صفحات المزوّدين نفسهم، وبتتحدّث كل ربع ساعة. أسعار الشركات مش منشورة علنًا من حد فيهم، وبتتحدد بعرض — اطلبه تحت وإحنا بنحاول نجيبه.</p>
+      <p class="bp" id="rateNote">اللي فوق أسعار الأفراد المعلنة على صفحات المزوّدين نفسهم، وبتتحدّث تلقائيًا خلال اليوم. أسعار الشركات مش منشورة علنًا من حد فيهم، وبتتحدد بعرض — اطلبه تحت وإحنا بنحاول نجيبه.</p>
     </div>
   </section>
 
@@ -203,7 +203,7 @@ function renderRows() {
     }
     return;
   }
-  if (note) note.textContent = 'اللي فوق أسعار الأفراد المعلنة على صفحات المزوّدين نفسهم، وبتتحدّث كل ربع ساعة. أسعار الشركات مش منشورة علنًا من حد فيهم، وبتتحدد بعرض — اطلبه تحت وإحنا بنحاول نجيبه.';
+  if (note) note.textContent = 'اللي فوق أسعار الأفراد المعلنة على صفحات المزوّدين نفسهم، وبتتحدّث تلقائيًا خلال اليوم. أسعار الشركات مش منشورة علنًا من حد فيهم، وبتتحدد بعرض — اطلبه تحت وإحنا بنحاول نجيبه.';
   const amount = num(amtEl);
   box.innerHTML = rows.map((p, i) => `
     <div class="tr" style="grid-template-columns:1.7fr .9fr">
