@@ -1,0 +1,22 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const base='http://127.0.0.1:8765/';
+const shot = async (url,w,h,dpr,name,actions) => {
+  const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor:dpr, locale:'ar-AE' });
+  const p = await ctx.newPage();
+  const errs=[]; p.on('pageerror',e=>errs.push('PAGEERROR '+e.message));
+  p.on('console',m=>{ if(m.type()==='error') errs.push('CONSOLE '+m.text()); });
+  await p.goto(base+url,{waitUntil:'networkidle'});
+  await p.waitForTimeout(700);
+  if (actions) await actions(p);
+  await p.screenshot({ path:`/workspace/rmt/shots/${name}.png`, fullPage:true });
+  console.log(name, errs.length?errs.slice(0,3):'clean');
+  await ctx.close();
+};
+await shot('index.html',390,844,2,'app-home-mobile');
+await shot('index.html',1440,900,1,'app-home-desktop');
+await shot('index.html',390,844,2,'app-compare-mobile', async(p)=>{ await p.click('[data-tab="cmp"]'); await p.waitForTimeout(400); });
+await shot('index.html',390,844,2,'app-chart-mobile', async(p)=>{ await p.click('[data-tab="chart"]'); await p.waitForTimeout(600); });
+await shot('index.html',390,844,2,'app-alert-mobile', async(p)=>{ await p.click('[data-tab="alert"]'); await p.waitForTimeout(400); });
+await shot('provider.html?id=remitly',390,844,2,'app-provider-mobile');
+await b.close();

@@ -22,13 +22,26 @@ import * as lulu from './providers/lulu.mjs';
 import * as emiratesislamic from './providers/emiratesislamic.mjs';
 import * as wise from './providers/wise.mjs';
 import * as fx from './providers/fx.mjs';
+import * as remitly from './providers/remitly.mjs';
 
 const OUT = (() => {
   const i = process.argv.indexOf('--out');
   return i > -1 ? process.argv[i + 1] : path.resolve('../data/rates.json');
 })();
 const HEADED = process.argv.includes('--headed');
-const PROVIDERS = [alansari, alfardan, emiratesislamic, lulu];
+const PROVIDERS = [alansari, alfardan, emiratesislamic, remitly, lulu];
+
+/* Fee per transfer in AED. Exchange houses publish no sending fee for a counter
+   transfer, so theirs is 0. Remitly's page lists two ARE→EGY express fee entries
+   (0 and 6 AED, one per payment method) without saying which is which, so we
+   carry the higher one: never promise a payout the customer may not get. */
+const FEES = {
+  alansari: { fee_aed: 0, fee_note: null },
+  alfardan: { fee_aed: 0, fee_note: null },
+  emiratesislamic: { fee_aed: 0, fee_note: null },
+  remitly: { fee_aed: 6, fee_note: 'أو 0 حسب طريقة الدفع' },
+  lulu: { fee_aed: 0, fee_note: null },
+};
 const MAX_STRIKES = 3;
 // 15-minute cadence → 4 points/hour; keep ~a week of history per provider.
 const HISTORY_CAP = 672;
@@ -115,6 +128,10 @@ async function main() {
         history: hist,
         rate: r.rate,
         cash_rate: r.cash_rate ?? null,
+        fee_aed: (FEES[prov.id] && FEES[prov.id].fee_aed) ?? 0,
+        fee_note: (FEES[prov.id] && FEES[prov.id].fee_note) ?? null,
+        promo_rate: r.promo_rate ?? null,
+        note_ar: r.note_ar ?? null,
         payout: r.payout || prov.payout,
         source_url: r.source_url || prov.url,
         source_ts: r.source_ts || nowIso(),

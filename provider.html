@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateNile — تفاصيل المزوّد</title>
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./fonts/plex-local.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="phero">
+  <div class="wrap">
+    <a class="back" href="./index.html#cmp">← رجوع للمقارنة</a>
+    <div class="pname" id="pName">…</div>
+    <div class="pmeta" id="pMeta">بنقرا السعر…</div>
+    <div class="pbig"><b id="pRate">—</b><span id="pRateUnit">جنيه لكل درهم</span></div>
+    <div class="payout" id="pPayout"></div>
+  </div>
+</header>
+
+<section class="section">
+  <h2>لو بعت 1,000 درهم</h2>
+  <div class="tbl">
+    <div class="kv"><div class="k">السعر المعلن</div><div class="v" id="kRate">—</div></div>
+    <div class="kv"><div class="k">الرسوم</div><div class="v" id="kFee">—</div></div>
+    <div class="kv"><div class="k">هيوصلك</div><div class="v" id="kPayout">—</div></div>
+    <div class="kv"><div class="k">آخر قراءة من صفحتهم</div><div class="v" id="kTs">—</div></div>
+    <div class="kv"><div class="k">الحالة</div><div class="v" id="kStatus">—</div></div>
+  </div>
+  <p class="note" id="feeNote" style="margin-top:10px"></p>
+</section>
+
+<section class="section">
+  <h2>سعره بيتحرك إزاي</h2>
+  <div class="chartcard">
+    <div class="head">
+      <div>
+        <div class="t">سعر المزوّد</div>
+        <div class="legend"><span><i style="background:#E8B65A"></i>سعره</span></div>
+      </div>
+      <div class="v" id="cVal">—</div>
+    </div>
+    <div id="cBox"></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>إحنا بنقراه إزاي</h2>
+  <p class="note" id="howNote">
+    بنفتح صفحة المزوّد بنفسه كل ربع ساعة، بنقرا السعر اللي هو معلنه، وبنحط وقته جنبه.
+    لو صفحته وقعت، بنحتفظ بآخر سعر حقيقي ونعلّمه إنه قديم، وبعد تلات مرات فشل بنشيله بدل ما نخترع رقم.
+  </p>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+    <a class="cta" id="pLink" href="#" target="_blank" rel="noopener" style="max-width:280px">افتح صفحة المزوّد</a>
+    <a class="cta ghost" href="./index.html" style="max-width:200px">قارن تاني</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="links">
+    <a href="./index.html">المقارنة</a>
+    <a href="./sources.html">مصادر الأسعار</a>
+    <a href="mailto:Ratenile@outlook.com">كلّمنا</a>
+  </div>
+  <div>الأسعار استرشادية · أكّد السعر مع المزوّد قبل ما تبعت.</div>
+</footer>
+
+<script src="./provider.js"></script>
+</body>
+</html>

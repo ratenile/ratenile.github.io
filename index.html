@@ -1,189 +1,175 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="auto">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0A0E13">
-<title>RateNile — أسعار التحويل لمصر</title>
-<meta name="description" content="RateNile — قارن سعر تحويل الدرهم للجنيه المصري عند مكاتب الصرافة، وحوّل أي عملة. أسعار حقيقية بوقتها، من غير تسجيل.">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="fonts/plex-local.css">
-<link rel="stylesheet" href="styles.css">
+<title>RateNile — أسعار تحويل الفلوس من الإمارات لمصر</title>
+<meta name="description" content="مقارنة أسعار تحويل الأموال من الإمارات إلى مصر. سعر كل مزوّد من صفحته الرسمية كل ربع ساعة، مرتّب باللي هيوصلك بعد الرسوم.">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./brand/ratenile-icon-1024.png">
+<link rel="stylesheet" href="./fonts/plex-local.css">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<div class="page">
 
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="RateNile">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
-        <path d="M10.5 13.2c1.1-2.1 3.3-3.5 5.8-3.5 2.1 0 4 .9 5.3 2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M20.2 8.6l1.6 3.6-3.9.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M21.5 18.8c-1.1 2.1-3.3 3.5-5.8 3.5-2.1 0-4-.9-5.3-2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M11.8 23.4l-1.6-3.6 3.9-.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="brand-name" data-i18n="app.name">RateNile</span>
-    </a>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./index.html"><i></i>RateNile</a>
+      <div class="right">
+        <a class="pill" href="./link.html">نزّل التطبيق</a>
+        <a class="pill" href="./sources.html" style="background:transparent;color:#fff;border:1px solid #2A2C30">مصادر</a>
+      </div>
+    </nav>
 
-    <div class="topbar-actions">
-      <button class="icon-btn" id="alertBtn" type="button" aria-label="تنبيه السعر" title="تنبيه السعر">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.2l-1.4 2.9c-.3.6.2 1.4.9 1.4h12c.7 0 1.2-.8.9-1.4L17.5 12.2V9A5.5 5.5 0 0 0 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19.2a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <span class="alert-dot" id="alertDot" hidden></span>
-      </button>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-      </button>
-      <button class="pill-btn" id="langBtn" type="button" aria-label="تغيير اللغة">EN</button>
+    <div class="seg">
+      <button class="on" type="button">أفراد</button>
+      <button type="button" disabled title="قريبًا">شركات</button>
     </div>
-  </header>
 
-  <div class="switch" role="tablist" aria-label="الوضع">
-    <button class="switch-btn is-on" id="tabRemit" role="tab" aria-selected="true" aria-controls="viewRemit" data-view="remit" data-i18n="tab.remit">لمصر</button>
-    <button class="switch-btn" id="tabConvert" role="tab" aria-selected="false" aria-controls="viewConvert" data-view="convert" data-i18n="tab.convert">تحويل عملات</button>
+    <h1 class="title">أسعار تحويل الفلوس لمصر،<br><em>من غير ما تلف</em> على الصرافات</h1>
+    <p class="sub">بنقرا سعر كل مزوّد من صفحته بنفسه، كل ربع ساعة، وبنرتّبهم باللي هيوصلك فعلاً بعد الرسوم.</p>
+
+    <div class="modes" role="tablist" aria-label="نوع العملية">
+      <button class="on" type="button" data-mode="send">ابعت</button>
+      <button type="button" data-mode="conv">حوّل</button>
+    </div>
   </div>
+</header>
 
-  <main class="grid" id="viewRemit">
+<div class="sheet">
+  <div class="conv">
+    <div class="fee-line" id="feeLine">
+      <span class="ok"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 4.7 9 10 3.5"/></svg></span>
+      <span id="feeText">بنقرا الأسعار…</span>
+    </div>
 
-    <section class="panel panel--ask" aria-labelledby="askLabel">
-      <h1 class="ask-label" id="askLabel" data-i18n="ask.label">كم عايز تبعت لمصر؟</h1>
-
-      <div class="amount-field" id="amountField">
-        <span class="amount-ccy" data-i18n="ask.ccy">درهم</span>
-        <input id="amount" class="amount-input" type="text" inputmode="decimal" autocomplete="off"
-               spellcheck="false" value="1,000" aria-label="المبلغ بالدرهم">
-      </div>
-
-      <div class="quick" role="group" aria-label="مبالغ سريعة">
-        <button type="button" class="quick-chip" data-amount="500">500</button>
-        <button type="button" class="quick-chip" data-amount="1000">1,000</button>
-        <button type="button" class="quick-chip" data-amount="2000">2,000</button>
-        <button type="button" class="quick-chip" data-amount="5000">5,000</button>
-      </div>
-
-      <div class="market-card">
-        <div class="market-row">
-          <span class="market-label" data-i18n="market.label">سعر السوق</span>
-          <span class="market-value num" id="marketRate">—</span>
-        </div>
-        <p class="market-note" data-i18n="market.note">السعر اللي بتشتريه البنوك من بعض — مش عرض ليك.</p>
-      </div>
-
-      <p class="stamp-line">
-        <span class="live-dot" id="liveDot"></span>
-        <span id="globalStamp" data-i18n="stamp.loading">بنجيب الأسعار…</span>
-      </p>
-    </section>
-
-    <section class="panel panel--results" aria-labelledby="resLabel">
-      <div class="results-head">
-        <h2 id="resLabel" data-i18n="res.title">هيوصل لأهلك</h2>
-        <span class="results-sub" id="resSub" data-i18n="res.sub">الأعلى الأول</span>
-      </div>
-
-      <ol class="cards" id="cards" aria-live="polite">
-        <li class="card card--skeleton" aria-hidden="true"></li>
-        <li class="card card--skeleton" aria-hidden="true"></li>
-      </ol>
-
-      <p class="pending" id="pending" hidden></p>
-
-      <section class="trend" id="trend" hidden aria-labelledby="trendTitle">
-        <div class="trend-head">
-          <div class="trend-switch" role="tablist" aria-label="الرسم">
-            <button class="trend-tab is-on" id="trendMarket" role="tab" aria-selected="true" data-i18n="trend.market">سعر السوق</button>
-            <button class="trend-tab" id="trendBest" role="tab" aria-selected="false" data-i18n="trend.best">أفضل عرض</button>
-          </div>
-          <span class="trend-now num" id="trendNow"></span>
-        </div>
-        <div class="trend-chart" id="trendChart" role="img" aria-label="سعر السوق آخر 7 أيام"></div>
-        <div class="trend-foot">
-          <span id="trendLow" class="num"></span>
-          <span id="trendHigh" class="num"></span>
-        </div>
-      </section>
-
-      <button class="share-btn" id="shareBtn" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8.2 7.8M12 4l3.8 3.8M5 13v5.5c0 .8.7 1.5 1.5 1.5h11c.8 0 1.5-.7 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-i18n="share.cta">شارك النتيجة</span>
-      </button>
-
-      <div class="foot-note">
-        <p class="disclaimer" data-i18n="res.disclaimer">الأسعار استرشادية وبتتغير خلال اليوم. أكّد السعر في فرع أو تطبيق المزوّد قبل ما تبعت.</p>
-        <a class="link-quiet" href="sources.html" data-i18n="res.sources">مصادر الأسعار وطريقة حسابها</a>
-      </div>
-    </section>
-  </main>
-
-  <section class="convert" id="viewConvert" hidden aria-labelledby="convTitle">
-    <h1 class="ask-label" id="convTitle" data-i18n="conv.title">حوّل أي عملة</h1>
-
-    <div class="conv-block">
-      <div class="conv-field">
-        <input id="convAmount" class="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,000" aria-label="المبلغ">
-        <select id="convFrom" class="ccy-select" aria-label="من عملة"></select>
-      </div>
-
-      <button class="swap-btn" id="convSwap" type="button" aria-label="اعكس العملتين">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13m0 0-3.2-3.2M7 17l3.2-3.2M17 20V7m0 0 3.2 3.2M17 7l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-
-      <div class="conv-field conv-field--out">
-        <output id="convResult" class="conv-result num">—</output>
-        <select id="convTo" class="ccy-select" aria-label="إلى عملة"></select>
+    <div class="row">
+      <div class="top">
+        <div class="flag eg"></div>
+        <div class="dest" id="destLabel">بتبعت لمصر</div>
       </div>
     </div>
 
-    <p class="conv-rate" id="convRate" dir="ltr"></p>
-
-    <div class="quick" id="convPairs" role="group" aria-label="أزواج سريعة"></div>
-
-    <p class="conv-note" id="convNote" data-i18n="conv.note">سعر مرجعي بين البنوك، بيتحدّث مرة في اليوم. مش سعر بيع أو شراء.</p>
-    <p class="conv-src" id="convSrc"></p>
-
-    <div class="mini-table" id="convTable" aria-label="أسعار سريعة"></div>
-  </section>
-
-  <div class="install" id="installBar" hidden>
-    <div class="install-txt">
-      <b data-i18n="install.title">خلّيه على شاشتك</b>
-      <span data-i18n="install.sub">يفتح زي التطبيق، من غير متجر.</span>
+    <div class="row">
+      <div class="flag ae"></div>
+      <div>
+        <div class="lbl">بتبعت</div>
+        <div class="cur">AED</div>
+      </div>
+      <input id="amount" value="1,000" inputmode="numeric" aria-label="المبلغ بالدرهم">
     </div>
-    <button class="btn btn--primary btn--sm" id="installBtn" type="button" data-i18n="install.cta">تثبيت</button>
-    <button class="icon-btn icon-btn--xs" id="installClose" type="button" aria-label="إغلاق">×</button>
+
+    <div class="ratepill" id="ratePill">
+      <span>بنحسب…</span>
+    </div>
+
+    <div class="row">
+      <div class="flag eg"></div>
+      <div>
+        <div class="lbl">هيوصلك</div>
+        <div class="cur"><select id="target" aria-label="العملة">
+            <option value="EGP" selected>EGP</option>
+          </select></div>
+      </div>
+      <div class="out" id="receive">—</div>
+    </div>
+
+    <div class="total">
+      <div class="k">الإجمالي</div>
+      <div class="chip" id="feeChip">من غير رسوم</div>
+      <div class="v" id="totalOut">1,000.00</div>
+    </div>
+
+    <button class="cta" id="goCompare" type="button">شوف كل العروض</button>
+    <div class="cta-note">إحنا مقارنة، مش بنحوّل فلوس. بنوديك على صفحة المزوّد نفسه.</div>
   </div>
-
-  <footer class="footer">
-    <div class="footer-brand">RateNile</div>
-    <div class="footer-links">
-      <a class="mail" href="mailto:Ratenile@outlook.com" dir="ltr">Ratenile@outlook.com</a>
-    </div>
-  </footer>
 </div>
 
-<!-- rate alert sheet -->
-<div class="sheet-wrap" id="sheetWrap" hidden>
-  <div class="sheet-backdrop" data-close-sheet></div>
-  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet-grab" aria-hidden="true"></div>
-    <h2 class="sheet-title" id="sheetTitle" data-i18n="alert.title">نبّهني لما السعر يعلى</h2>
-    <p class="sheet-sub" data-i18n="alert.sub">هنبعتلك إشعار أول ما ١ درهم يوصل للسعر اللي تختاره.</p>
-
-    <label class="field-label" for="alertRate" data-i18n="alert.label">نبّهني عند</label>
-    <div class="amount-field amount-field--sm">
-      <span class="amount-ccy">جنيه / درهم</span>
-      <input id="alertRate" class="amount-input amount-input--sm" type="text" inputmode="decimal" value="" aria-label="سعر التنبيه">
-    </div>
-    <p class="field-hint" id="alertHint"></p>
-
-    <button class="btn btn--primary" id="alertSave" type="button" data-i18n="alert.save">فعّل التنبيه</button>
-    <button class="btn btn--ghost" id="alertClear" type="button" data-i18n="alert.clear" hidden>إلغاء التنبيه</button>
-    <p class="sheet-note" id="alertNote" data-i18n="alert.note">على الويب التنبيه بيشتغل والتطبيق مفتوح. نسخة الأندرويد بتوصلك إشعار حتى لو التطبيق مقفول.</p>
-  </section>
+<div class="tabs" role="tablist" aria-label="أقسام التطبيق">
+  <button class="on" type="button" data-tab="conv">المحول</button>
+  <button type="button" data-tab="cmp">مقارنة التحويلات</button>
+  <button type="button" data-tab="chart">الرسم البياني</button>
+  <button type="button" data-tab="alert">التنبيهات</button>
 </div>
 
-<script src="app.js" defer></script>
+<!-- ============ المحول ============ -->
+<section class="panel on" id="p-conv" role="tabpanel">
+  <h2>أفضل عرض دلوقتي</h2>
+  <p class="lead" id="convLead">الترتيب باللي هيوصلك بعد الرسوم، مش بالسعر المكتوب.</p>
+  <div class="facts" id="bestFacts"></div>
+  <div style="margin-top:14px">
+    <button class="cta ghost" type="button" data-jump="cmp">قارن الأربعة كلهم</button>
+  </div>
+</section>
+
+<!-- ============ المقارنة ============ -->
+<section class="panel" id="p-cmp" role="tabpanel">
+  <h2>مين بيدّي أكتر النهارده</h2>
+  <p class="lead">الرسوم مخصومة قبل الحساب. اضغط على أي مزوّد تشوف تفاصيله وتاريخه.</p>
+  <div class="tbl">
+    <div class="thead">
+      <div>المزوّد</div>
+      <div style="text-align:end">السعر</div>
+      <div style="text-align:end">الرسوم</div>
+      <div style="text-align:end">هيوصلك</div>
+    </div>
+    <div id="tableBody"></div>
+  </div>
+  <p class="note" style="margin-top:12px" id="cmpNote"></p>
+</section>
+
+<!-- ============ الرسم ============ -->
+<section class="panel" id="p-chart" role="tabpanel">
+  <h2>السعر بيتحرك إزاي</h2>
+  <p class="lead">خط السوق من Wise، وخط أفضل عرض من أسعار المزوّدين نفسهم. كل نقطة قراءة حقيقية.</p>
+  <div class="chartcard">
+    <div class="head">
+      <div>
+        <div class="t" id="chartTitle">أفضل عرض</div>
+        <div class="legend">
+          <span><i style="background:#E8B65A"></i>أفضل عرض</span>
+          <span><i style="background:#9AA0A6"></i>سعر السوق</span>
+        </div>
+      </div>
+      <div class="v" id="chartVal">—</div>
+    </div>
+    <div id="chartBox"></div>
+    <div class="range" id="rangeBtns">
+      <button type="button" class="on" data-range="24">٢٤ ساعة</button>
+      <button type="button" data-range="168">أسبوع</button>
+      <button type="button" data-range="all">الكل</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ التنبيهات ============ -->
+<section class="panel" id="p-alert" role="tabpanel">
+  <h2>نبّهني لما السعر يوصل</h2>
+  <p class="lead">اكتب السعر اللي مستنيه. أول ما أي مزوّد يوصله، هيجيلك تنبيه على الجهاز.</p>
+  <div class="alertcard">
+    <label for="alertVal">السعر المستهدف (جنيه لكل درهم)</label>
+    <input id="alertVal" inputmode="decimal" placeholder="14.60">
+    <div class="hint">مثال: لو الهدف 14.60، هنبّهك أول ما أفضل عرض يوصل 14.60 أو أكتر.</div>
+    <div class="rowbtns">
+      <button class="cta" id="alertSave" type="button">فعّل التنبيه</button>
+      <button class="cta ghost" id="alertOff" type="button" style="max-width:120px">إلغاء</button>
+    </div>
+    <div class="state" id="alertState">مفيش تنبيه مفعّل دلوقتي.</div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="links">
+    <a href="./sources.html">مصادر الأسعار</a>
+    <a href="./link.html">التطبيق</a>
+    <a href="mailto:Ratenile@outlook.com">كلّمنا</a>
+  </div>
+  <div id="footLine">الأسعار استرشادية وبتتغير خلال اليوم · أكّد السعر مع المزوّد قبل ما تبعت.</div>
+</footer>
+
+<script src="./app.js"></script>
 </body>
 </html>
