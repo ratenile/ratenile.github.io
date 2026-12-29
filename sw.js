@@ -1,8 +1,8 @@
 /* RateNile — offline shell.
    v3: navigations are network-first, so a new deploy shows up on the next open
    instead of being served from an old cache. Old caches are dropped on activate. */
-const CACHE = 'ratenile-v3';
-const ASSETS = ['./', './index.html', './provider.html', './sources.html', './styles.css', './app.js', './provider.js', './icon.svg', './manifest.webmanifest', './fonts/plex-local.css', './link.html'];
+const CACHE = 'ratenile-v4';
+const ASSETS = ['./', './index.html', './provider.html', './sources.html', './business.html', './link.html', './widget.html', './styles.css', './app.js', './i18n.js', './provider.js', './currencies.js', './icon.svg', './manifest.webmanifest', './fonts/plex-local.css'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -46,6 +46,15 @@ self.addEventListener('fetch', (e) => {
   // Rates data: network first, cache as the offline fallback.
   if (url.pathname.includes('/data/')) {
     e.respondWith(fetch(req).then((r) => putCopy(req, r)).catch(() => caches.match(req)));
+    return;
+  }
+
+  // Scripts and styles: network first too, so a new build never gets stuck
+  // behind an old cached copy. Fonts and images can stay cache-first.
+  if (/\.(js|css)$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req).then((r) => putCopy(req, r)).catch(() => caches.match(req))
+    );
     return;
   }
 

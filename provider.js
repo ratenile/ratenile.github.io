@@ -1,6 +1,7 @@
 /* RateNile — per-provider page. Reads ?id= and the same rates.json. */
 
-const NAMES = {
+const EN = () => !!(window.rnI18n && window.rnI18n.lang() !== 'ar');
+const NAMES_AR = {
   alansari: 'الأنصاري للصرافة',
   alfardan: 'الفردان للصرافة',
   emiratesislamic: 'بنك الإمارات الإسلامي',
@@ -8,7 +9,17 @@ const NAMES = {
   botim: 'بوتيم',
   lulu: 'لولو للصرافة',
 };
+const NAMES_EN = {
+  alansari: 'Al Ansari Exchange',
+  alfardan: 'Al Fardan Exchange',
+  emiratesislamic: 'Emirates Islamic',
+  remitly: 'Remitly',
+  botim: 'BOTIM',
+  lulu: 'LuLu Exchange',
+};
+const NAMES = new Proxy({}, { get: (_, k) => (EN() ? NAMES_EN[k] : NAMES_AR[k]) });
 const PAYOUT_AR = { bank: 'تحويل بنكي', cash: 'كاش', wallet: 'محفظة', app: 'تطبيق' };
+const PAYOUT_EN = { bank: 'Bank transfer', cash: 'Cash', wallet: 'Wallet', app: 'App' };
 const $ = (s) => document.querySelector(s);
 const nfMoney = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nfRate = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
@@ -50,7 +61,7 @@ async function boot() {
     const res = await fetch(`./data/rates.json?t=${Date.now()}`, { cache: 'no-store' });
     data = await res.json();
   } catch {
-    $('#pMeta').textContent = 'مش قادرين نجيب الأسعار دلوقتي.';
+    $('#pMeta').textContent = EN() ? "We can't read the rates right now." : 'مش قادرين نجيب الأسعار دلوقتي.';
     return;
   }
   const p = (data.providers || []).find((x) => x.id === id);
@@ -65,16 +76,20 @@ async function boot() {
 
   $('#pName').textContent = NAMES[p.id] || p.id;
   $('#pMeta').textContent = p.rate
-    ? `${p.status === 'stale' ? 'آخر سعر معروف' : 'محدّث'} ${clock(p.source_ts)} · المصدر صفحتهم الرسمية`
-    : 'مش لاقيين سعره دلوقتي';
+    ? (EN()
+        ? `${p.status === 'stale' ? 'Last known rate' : 'Updated'} ${clock(p.source_ts)} · source: their official page`
+        : `${p.status === 'stale' ? 'آخر سعر معروف' : 'محدّث'} ${clock(p.source_ts)} · المصدر صفحتهم الرسمية`)
+    : (EN() ? "We can't read their rate right now" : 'مش لاقيين سعره دلوقتي');
   $('#pRate').textContent = p.rate ? nfRate.format(p.rate) : '—';
-  $('#pPayout').innerHTML = (p.payout || []).map((k) => `<span>${PAYOUT_AR[k] || k}</span>`).join('');
+  $('#pPayout').innerHTML = (p.payout || []).map((k) => `<span>${(EN() ? PAYOUT_EN[k] : PAYOUT_AR[k]) || k}</span>`).join('');
 
   $('#kRate').textContent = p.rate ? nfRate.format(p.rate) : '—';
-  $('#kFee').textContent = fee > 0 ? `${nf0.format(fee)} درهم` : 'بدون رسوم';
-  $('#kPayout').textContent = payout ? `${nfMoney.format(payout)} جنيه` : '—';
+  $('#kFee').textContent = fee > 0 ? `${nf0.format(fee)} ${EN() ? 'AED' : 'درهم'}` : (EN() ? 'None' : 'بدون رسوم');
+  $('#kPayout').textContent = payout ? `${nfMoney.format(payout)} ${EN() ? 'EGP' : 'جنيه'}` : '—';
   $('#kTs').textContent = clock(p.source_ts);
-  $('#kStatus').textContent = p.status === 'live' ? 'سعر حقيقي دلوقتي' : p.status === 'stale' ? 'سعر قديم محتفظين بيه' : 'مش متاح';
+  $('#kStatus').textContent = EN()
+    ? (p.status === 'live' ? 'Live rate now' : p.status === 'stale' ? 'Old rate, kept' : 'Unavailable')
+    : (p.status === 'live' ? 'سعر حقيقي دلوقتي' : p.status === 'stale' ? 'سعر قديم محتفظين بيه' : 'مش متاح');
   $('#feeNote').textContent = p.fee_note
     ? `ملاحظة على الرسوم: ${p.fee_note}. بنحسب بالأسوأ عشان مانوعدكش بحاجة ممكن متوصلكش.`
     : (fee > 0 ? '' : 'المزوّد مش بينشر رسوم على التحويل من الفرع، فبنحسبها صفر.');

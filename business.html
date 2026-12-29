@@ -136,12 +136,18 @@
   <p class="note" style="text-align:center;margin-top:6px"><a href="./index.html" style="color:var(--gold-deep);font-weight:700;text-decoration:none">رجوع لمقارنة الأفراد</a> · <a href="./sources.html" style="color:var(--gold-deep);font-weight:700;text-decoration:none">مصادرنا</a></p>
 </div>
 
+<script src="./i18n.js?v=7"></script>
 <script>
 const MAIL = 'Ratenile@outlook.com';
 const WA = '971561260125';
 const NF = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
-const NAMES = { botim: 'بوتيم', remitly: 'Remitly', alansari: 'الأنصاري للصرافة', emiratesislamic: 'بنك الإمارات الإسلامي', alfardan: 'الفردان للصرافة', lulu: 'لولو' };
-const CURNAME = { EGP: 'جنيه مصري', INR: 'روبية هندية', PKR: 'روبية باكستانية', PHP: 'بيسو فلبيني', BDT: 'تاكا بنغلاديشية', LKR: 'روبية سريلانكية', NPR: 'روبية نيبالية', IDR: 'روبية إندونيسية', SAR: 'ريال سعودي' };
+const EN = !!(window.rnI18n && window.rnI18n.lang() !== 'ar');
+const NAMES = EN
+  ? { botim: 'BOTIM', remitly: 'Remitly', alansari: 'Al Ansari Exchange', emiratesislamic: 'Emirates Islamic', alfardan: 'Al Fardan Exchange', lulu: 'LuLu Exchange' }
+  : { botim: 'بوتيم', remitly: 'Remitly', alansari: 'الأنصاري للصرافة', emiratesislamic: 'بنك الإمارات الإسلامي', alfardan: 'الفردان للصرافة', lulu: 'لولو' };
+const CURNAME = EN
+  ? { EGP: 'EGP', INR: 'INR', PKR: 'PKR', PHP: 'PHP', BDT: 'BDT', LKR: 'LKR', NPR: 'NPR', IDR: 'IDR', SAR: 'SAR' }
+  : { EGP: 'جنيه مصري', INR: 'روبية هندية', PKR: 'روبية باكستانية', PHP: 'بيسو فلبيني', BDT: 'تاكا بنغلاديشية', LKR: 'روبية سريلانكية', NPR: 'روبية نيبالية', IDR: 'روبية إندونيسية', SAR: 'ريال سعودي' };
 
 let data = null;
 const amtEl = document.getElementById('amt');
@@ -171,7 +177,7 @@ function renderRows() {
   const amount = num(amtEl);
   box.innerHTML = rows.map((p, i) => `
     <div class="tr" style="grid-template-columns:1.7fr .9fr">
-      <div class="who"><div class="nm">${NAMES[p.id] || p.id}${i === 0 && !p.stale ? '<span class="badge">الأعلى</span>' : ''}</div></div>
+      <div class="who"><div class="nm">${NAMES[p.id] || p.id}${i === 0 && !p.stale ? `<span class="badge">${EN ? 'Top' : 'الأعلى'}</span>` : ''}</div></div>
       <div class="num">${NF.format(p.rate)}${amount ? `<div style="font-size:10.5px;color:#8A9086;font-weight:600">${NF.format(Math.round(amount * p.rate))} ${CURNAME[curEl.value] || curEl.value}</div>` : ''}</div>
     </div>`).join('');
 }
