@@ -52,6 +52,7 @@ line is mid-market only and never appears in the ranking.
 |---|---|---|
 | Al Ansari Exchange | headless render, reads "1 AED = … EGP" | live |
 | Al Fardan Exchange | on-site calculator (Transfer Rate) | live |
+| Emirates Islamic | published FX board, SELL column inverted | live |
 | LuLu Exchange | converter widget → private gateway | blocked from many IPs; retries hourly |
 | Wise | public mid-market JSON + 7-day history | reference line only |
 

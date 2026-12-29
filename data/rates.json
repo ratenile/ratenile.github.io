@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "corridor": "AED-EGP",
-  "generated_at": "2026-12-29T10:22:50.707Z",
-  "build_ms": 39837,
+  "generated_at": "2026-12-29T10:41:23.411Z",
+  "build_ms": 46524,
   "market": {
-    "rate": 14.661,
+    "rate": 14.6651,
     "source": "Wise mid-market",
     "source_url": "https://wise.com/gb/currency-converter/aed-to-egp-rate",
-    "at": "2026-12-29T10:22:05.032Z",
+    "at": "2026-12-29T10:40:05.011Z",
     "stale": false,
     "history": [
       {
@@ -235,14 +235,20 @@
         "v": 14.661
       },
       {
-        "t": 1798539725032,
-        "v": 14.661
+        "t": 1798540805011,
+        "v": 14.6651
       }
     ]
   },
   "providers": [
     {
       "id": "alansari",
+      "history": [
+        {
+          "t": 1798540845043,
+          "r": 14.4718
+        }
+      ],
       "rate": 14.4718,
       "cash_rate": null,
       "payout": [
@@ -250,8 +256,8 @@
         "cash"
       ],
       "source_url": "https://alansariexchange.com/send-money-to-egypt-from-the-uae/",
-      "source_ts": "2026-12-29T10:22:18.260Z",
-      "fetched_at": "2026-12-29T10:22:18.260Z",
+      "source_ts": "2026-12-29T10:40:45.043Z",
+      "fetched_at": "2026-12-29T10:40:45.043Z",
       "status": "live",
       "strikes": 0
     },
@@ -265,9 +271,28 @@
       ],
       "source_url": "https://www.alfardanexchange.com/en/",
       "source_ts": "2026-12-29T10:04:30.309Z",
-      "fetched_at": "2026-12-29T10:22:24.725Z",
+      "fetched_at": "2026-12-29T10:40:51.815Z",
       "status": "stale",
-      "strikes": 1
+      "strikes": 2
+    },
+    {
+      "id": "emiratesislamic",
+      "history": [
+        {
+          "t": 1798540857599,
+          "r": 14.5497
+        }
+      ],
+      "rate": 14.5497,
+      "cash_rate": null,
+      "payout": [
+        "bank"
+      ],
+      "source_url": "https://www.emiratesislamic.ae/en/foreign-currency/fx",
+      "source_ts": "2026-12-29T10:40:57.599Z",
+      "fetched_at": "2026-12-29T10:40:57.599Z",
+      "status": "live",
+      "strikes": 0
     },
     {
       "id": "lulu",
@@ -279,9 +304,9 @@
       ],
       "source_url": "https://luluexchange.com/currency-converter/aed-to-egp/",
       "source_ts": null,
-      "fetched_at": "2026-12-29T10:22:50.038Z",
+      "fetched_at": "2026-12-29T10:41:22.768Z",
       "status": "unavailable",
-      "strikes": 3
+      "strikes": 4
     }
   ]
 }

@@ -1,0 +1,14 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const ctx = await b.newContext({ userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', locale:'en-AE', viewport:{width:1280,height:900} });
+const p = await ctx.newPage();
+const json=[];
+p.on('response', async r=>{ const ct=(r.headers()['content-type']||'').toLowerCase(); if(ct.includes('json')){ try{const t=await r.text(); if(/EGP|rate/i.test(t)&&t.length<4000) json.push({u:r.url().slice(0,120), b:t.slice(0,300)});}catch{} } });
+await p.goto('https://www.emiratesislamic.ae/en/foreign-currency/fx', { waitUntil:'domcontentloaded', timeout:45000 });
+await p.waitForTimeout(9000);
+const txt = await p.evaluate(()=>document.body.innerText).catch(()=>'');
+console.log('--- EGP lines ---');
+console.log(txt.split('\n').filter(l=>/EGP|Egypt/i.test(l)).slice(0,8).join('\n').slice(0,600));
+console.log('--- json ---');
+json.slice(0,6).forEach(j=>console.log(j.u,'=>',j.b.replace(/\s+/g,' ').slice(0,160)));
+await b.close();

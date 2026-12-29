@@ -19,6 +19,7 @@ const { chromium } = await import(pwPkg);
 import * as alansari from './providers/alansari.mjs';
 import * as alfardan from './providers/alfardan.mjs';
 import * as lulu from './providers/lulu.mjs';
+import * as emiratesislamic from './providers/emiratesislamic.mjs';
 import * as wise from './providers/wise.mjs';
 import * as fx from './providers/fx.mjs';
 
@@ -27,7 +28,7 @@ const OUT = (() => {
   return i > -1 ? process.argv[i + 1] : path.resolve('../data/rates.json');
 })();
 const HEADED = process.argv.includes('--headed');
-const PROVIDERS = [alansari, alfardan, lulu];
+const PROVIDERS = [alansari, alfardan, emiratesislamic, lulu];
 const MAX_STRIKES = 3;
 
 const nowIso = () => new Date().toISOString();

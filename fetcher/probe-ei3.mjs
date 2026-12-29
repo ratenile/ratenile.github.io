@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const ctx = await b.newContext({ userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', locale:'en-AE', viewport:{width:1280,height:900} });
+const p = await ctx.newPage();
+await p.goto('https://www.emiratesislamic.ae/en/foreign-currency/fx', { waitUntil:'domcontentloaded', timeout:45000 });
+await p.waitForTimeout(8000);
+const txt = await p.evaluate(()=>document.body.innerText).catch(()=>'');
+const lines = txt.split('\n').map(l=>l.trim()).filter(Boolean);
+const idx = lines.findIndex(l=>/EGP/.test(l));
+console.log('AROUND EGP:'); console.log(lines.slice(Math.max(0,idx-4), idx+4).join(' | ').slice(0,600));
+console.log('\nQUALIFIERS:'); console.log(lines.filter(l=>/indicative|subject to change|TT|cash|transfer|updated|terms/i.test(l)).slice(0,8).join('\n').slice(0,700));
+await b.close();
