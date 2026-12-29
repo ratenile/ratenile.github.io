@@ -1099,6 +1099,11 @@ const RN_LIVE = {
 };
 
 function rnLang() {
+  // An embedded widget can be pinned with ?lang=xx by whoever pastes it.
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q && RN_READY.includes(q)) return q;
+  } catch (e) {}
   const saved = localStorage.getItem('rn_lang');
   return RN_READY.includes(saved) ? saved : 'ar';
 }
@@ -1142,6 +1147,8 @@ function rnApply() {
 
 function rnSwitcher() {
   let sel = document.getElementById('langSel');
+  // The embeddable widget never shows a switcher: it follows the page it sits in.
+  if (!sel && /widget\.html$/.test(location.pathname)) return;
   if (!sel) {
     // Pages without a header slot get a small floating switcher in the corner.
     sel = document.createElement('select');
