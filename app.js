@@ -455,7 +455,14 @@ try {
   const dn = new Intl.DisplayNames(['en'], { type: 'currency' });
   CUR_EN = (c) => { try { return dn.of(c) || c; } catch (e) { return c; } };
 } catch (e) { CUR_EN = (c) => c; }
-const curName = (c) => (isEn() ? CUR_EN(c) : curNameAr(c));
+const curName = (c) => {
+  const lang = window.rnI18n ? window.rnI18n.lang() : 'ar';
+  if (lang === 'ar') return curNameAr(c);
+  try {
+    const dn = new Intl.DisplayNames([lang === 'en' ? 'en' : lang], { type: 'currency' });
+    return dn.of(c) || CUR_EN(c);
+  } catch (e) { return CUR_EN(c); }
+};
 const countryName = (c) => (typeof CUR_COUNTRY_AR !== 'undefined' && CUR_COUNTRY_AR[c])
   || (COUNTRIES[c] || [c, '🌍'])[0];
 const countryFlag = (c) => (COUNTRIES[c] || [c, '🌍'])[1];
@@ -665,6 +672,7 @@ function setTab(name) {
   try { localStorage.setItem(LS_TAB, name); } catch {}
   if (name === 'chart') drawChart();
   if (name === 'cmp') { paintCorridorNote(); renderTable(); }
+  if (name === 'cur') renderFx();
 }
 
 function bind() {
@@ -763,11 +771,12 @@ function bind() {
   try {
     const hash = (location.hash || '').replace('#', '');
     const savedTab = localStorage.getItem(LS_TAB);
-    if (['conv', 'cmp', 'chart', 'alert'].includes(hash)) setTab(hash);
+    if (['conv', 'cur', 'cmp', 'chart', 'alert'].includes(hash)) setTab(hash);
     else if (savedTab) setTab(savedTab);
   } catch {}
   bind();
   loadData().then((ok) => {
+    if (typeof renderFx === 'function') renderFx();
     if (!ok) {
       $('#feeText').textContent = 'مش قادرين نجيب الأسعار دلوقتي — بنحاول تاني.';
     }
@@ -777,3 +786,108 @@ function bind() {
     if (document.visibilityState === 'visible') loadData();
   });
 })();
+
+/* ---------------- any-to-any converter ----------------
+   The market rate comes from fxratesapi.com, which refreshes every few
+   minutes and allows browser calls. When that call fails we fall back to the
+   daily reference table the pipeline already ships, and say so. */
+const FX_API = 'https://api.fxratesapi.com/latest?base=USD';
+const FX_TTL = 60000;
+const fx = { live: null, at: 0, from: 'USD', to: 'AED', amount: 1000, busy: false };
+
+const fxPopular = ['USD','AED','EGP','EUR','GBP','SAR','INR','PKR','PHP','BDT','LKR','NPR','IDR','KWD','QAR','OMR','BHD','JOD','TRY','CNY','JPY','CAD','AUD','CHF','SEK','NOK','DKK','PLN','RUB','ZAR','NGN','KES','MAD','TND','DZD','SGD','HKD','MYR','THB','BRL','MXN'];
+
+function fxList() {
+  const all = Object.keys(state.fx?.rates || {});
+  const rest = all.filter((c) => !fxPopular.includes(c) && /^[A-Z]{3}$/.test(c)).sort();
+  return [...fxPopular.filter((c) => c === 'AED' || all.includes(c) || fxPopular.includes(c)), ...rest];
+}
+
+function fxFillSelect(el, value) {
+  if (!el) return;
+  const list = fxList();
+  el.innerHTML = list.map((c) => `<option value="${c}">${curName(c)} · ${c}</option>`).join('');
+  el.value = value;
+}
+
+async function fxRefresh() {
+  if (fx.busy) return;
+  fx.busy = true;
+  try {
+    const res = await fetch(FX_API, { headers: { accept: 'application/json' } });
+    if (!res.ok) throw new Error('http ' + res.status);
+    const j = await res.json();
+    if (!j || !j.rates || !j.rates.USD) throw new Error('payload');
+    fx.live = j.rates;
+    fx.at = j.timestamp ? j.timestamp * 1000 : Date.now();
+  } catch (e) {
+    fx.live = null;
+  } finally {
+    fx.busy = false;
+  }
+  renderFx();
+}
+
+function fxRateFor(from, to) {
+  if (fx.live) {
+    const a = fx.live[from], b = fx.live[to];
+    if (a > 0 && b > 0) return { rate: b / a, live: true };
+  }
+  const base = state.fx?.rates || {};
+  const a = base[from], b = base[to];
+  if (a > 0 && b > 0) return { rate: b / a, live: false };
+  return null;
+}
+
+function renderFx() {
+  const out = $('#fxOut');
+  if (!out) return;
+  const t = (k) => (window.rnI18n && window.rnI18n.t ? window.rnI18n.t(k) : k);
+  const selFrom = $('#fxFrom'), selTo = $('#fxTo');
+  if (selFrom && !selFrom.options.length) { fxFillSelect(selFrom, fx.from); fxFillSelect(selTo, fx.to); }
+  const got = fxRateFor(fx.from, fx.to);
+  if (!got) {
+    out.textContent = '—';
+    $('#fxRate').textContent = '—';
+    $('#fxWhen').textContent = t('مش قادرين نجيب السعر دلوقتي.');
+    return;
+  }
+  out.innerHTML = `${nfMoney.format(fx.amount * got.rate)} <small>${fx.to}</small>`;
+  $('#fxRate').textContent = `1 ${fx.from} = ${nfRate.format(got.rate)} ${fx.to}`;
+  const when = got.live ? new Date(fx.at) : new Date(state.fx?.updated_at || Date.now());
+  const mins = Math.max(0, Math.round((Date.now() - when.getTime()) / 60000));
+  const AGO = {
+    ar: (m) => (m < 1 ? 'دلوقتي' : `${m} دقيقة`),
+    en: (m) => (m < 1 ? 'just now' : `${m} min ago`),
+    hi: (m) => (m < 1 ? 'अभी' : `${m} मिनट पहले`),
+    ur: (m) => (m < 1 ? 'ابھی' : `${m} منٹ پہلے`),
+    tl: (m) => (m < 1 ? 'ngayon lang' : `${m} minuto ang nakalipas`),
+    bn: (m) => (m < 1 ? 'এইমাত্র' : `${m} মিনিট আগে`),
+  };
+  const lang = window.rnI18n ? window.rnI18n.lang() : 'ar';
+  const ago = (AGO[lang] || AGO.ar)(mins);
+  $('#fxWhen').textContent = `${got.live ? t('سعر السوق دلوقتي') : t('سعر مرجعي يومي')} · ${t('آخر تحديث من المصدر')} ${clockOf(when.toISOString())} (${ago})`;
+  $('#fxSrc').textContent = got.live
+    ? t('سعر السوق بين البنوك، مش عرض مزوّد.') + ' · fxratesapi.com'
+    : t('سعر السوق بين البنوك، مش عرض مزوّد.') + ' · ExchangeRate-API';
+}
+
+function bindFx() {
+  const selFrom = $('#fxFrom'), selTo = $('#fxTo'), amt = $('#fxAmount'), swap = $('#fxSwap');
+  if (!selFrom) return;
+  fxFillSelect(selFrom, fx.from); fxFillSelect(selTo, fx.to);
+  selFrom.addEventListener('change', () => { fx.from = selFrom.value; renderFx(); });
+  selTo.addEventListener('change', () => { fx.to = selTo.value; renderFx(); });
+  amt.addEventListener('input', () => { fx.amount = parseAmount(amt.value); renderFx(); });
+  swap.addEventListener('click', () => {
+    const a = fx.from; fx.from = fx.to; fx.to = a;
+    selFrom.value = fx.from; selTo.value = fx.to; renderFx();
+  });
+  renderFx();
+  fxRefresh();
+  setInterval(() => { if (!document.hidden) fxRefresh(); }, FX_TTL);
+}
+
+window.renderFx = renderFx;
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindFx);
+else bindFx();
