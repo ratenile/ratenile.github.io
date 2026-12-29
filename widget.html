@@ -22,7 +22,7 @@
 </head>
 <body>
 <div class="w">
-  <div class="top"><span><span class="dot"></span>RateNile · أعلى سعر دلوقتي</span><span id="ago">—</span></div>
+  <div class="top"><span><span class="dot"></span><span id="topLbl">RateNile · أعلى سعر دلوقتي</span></span><span id="ago">—</span></div>
   <div class="mid">
     <div>
       <div class="who" id="who">—</div>
@@ -31,17 +31,27 @@
     <div class="rate" id="rate">—</div>
   </div>
   <div class="foot">
-    <span>سعر استرشادي · أكّد مع المزوّد</span>
-    <a id="link" href="https://ratenile.github.io/" target="_blank" rel="noopener">قارن كل العروض ←</a>
+    <span id="discLbl">سعر استرشادي · أكّد مع المزوّد</span>
+    <a id="link" href="https://ratenile.github.io/" target="_blank" rel="noopener"><span id="cmpLbl">قارن كل العروض ←</span></a>
   </div>
 </div>
+<script src="./i18n.js?v=10"></script>
 <script>
+const L = (k, ...a) => { const v = window.rnI18n && window.rnI18n.L(k, ...a); return v || null; };
 const p = new URLSearchParams(location.search);
 const cur = (p.get('cur') || 'EGP').toUpperCase();
-const NAMES = { botim: 'بوتيم', remitly: 'Remitly', alansari: 'الأنصاري', emiratesislamic: 'بنك الإمارات الإسلامي', alfardan: 'الفردان', lulu: 'لولو' };
+const LANG = (window.rnI18n && window.rnI18n.lang()) || 'ar';
+const NAMES = LANG === 'ar'
+  ? { botim: 'بوتيم', remitly: 'Remitly', alansari: 'الأنصاري', emiratesislamic: 'بنك الإمارات الإسلامي', alfardan: 'الفردان', lulu: 'لولو' }
+  : { botim: 'BOTIM', remitly: 'Remitly', alansari: 'Al Ansari', emiratesislamic: 'Emirates Islamic', alfardan: 'Al Fardan', lulu: 'LuLu' };
+let CUR_LOCAL = null;
+try { const dn = new Intl.DisplayNames([LANG === 'ar' ? 'ar' : LANG], { type: 'currency' }); CUR_LOCAL = (c) => { try { return dn.of(c) || c; } catch (e) { return c; } }; } catch (e) { CUR_LOCAL = null; }
 const CURNAME = { EGP: 'جنيه مصري', INR: 'روبية هندية', PKR: 'روبية باكستانية', PHP: 'بيسو', BDT: 'تاكا', LKR: 'روبية سريلانكية', NPR: 'روبية نيبالية', IDR: 'روبية إندونيسية', SAR: 'ريال سعودي' };
 const NF = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
-document.getElementById('cur').textContent = 'الدرهم = ' + (CURNAME[cur] || cur);
+document.getElementById('cur').textContent = L('wPair', (LANG === 'ar' ? CURNAME[cur] : (CUR_LOCAL && CUR_LOCAL(cur))) || cur) || ('الدرهم = ' + (CURNAME[cur] || cur));
+document.getElementById('topLbl').textContent = L('wTop') || 'RateNile · أعلى سعر دلوقتي';
+document.getElementById('discLbl').textContent = L('wDisc') || 'سعر استرشادي · أكّد مع المزوّد';
+document.getElementById('cmpLbl').textContent = L('wCompare') || 'قارن كل العروض ←';
 
 async function tick() {
   try {
@@ -55,10 +65,10 @@ async function tick() {
     document.getElementById('rate').textContent = NF.format(top.rate);
     const ts = Date.parse(top.source_ts || d.generated_at);
     const mins = Math.max(0, Math.round((Date.now() - ts) / 60000));
-    document.getElementById('ago').textContent = mins < 1 ? 'دلوقتي' : `من ${mins} دقيقة`;
+    document.getElementById('ago').textContent = L('wAgo', mins) || (mins < 1 ? 'دلوقتي' : `من ${mins} دقيقة`);
     document.getElementById('link').href = `https://ratenile.github.io/?cur=${cur}`;
   } catch (e) {
-    document.getElementById('who').textContent = 'مش لاقيين السعر دلوقتي';
+    document.getElementById('who').textContent = L('wNoRate') || 'مش لاقيين السعر دلوقتي';
   }
 }
 tick();

@@ -964,6 +964,9 @@ const RN_LIVE = {
     feeUnknown: 'প্রোভাইডার এই ফি প্রকাশ করে না; এটি পেমেন্ট পদ্ধতি অনুযায়ী বদলায়।',
     feeZero: 'এই প্রোভাইডার কোনো ট্রান্সফার ফি প্রকাশ করে না, তাই আমরা শূন্য ধরি।',
     payBank: 'ব্যাংক ট্রান্সফার', payCash: 'ক্যাশ', payWallet: 'ওয়ালেট', payApp: 'অ্যাপ',
+    wTop: 'RateNile · এখন সবচেয়ে বেশি রেট', wAgo: (m) => (m < 1 ? 'এখন' : `${m} মিনিট আগে`), wNow: 'এখন',
+    wPair: (c) => `দিরহাম = ${c}`, wDisc: 'সূচক রেট · প্রোভাইডারের সঙ্গে নিশ্চিত করুন', wCompare: 'সব অফার দেখুন ←',
+    wNoRate: 'এখন রেট পড়া যাচ্ছে না',
   },
   tl: {
     highestToday: 'Pinakamataas na rate ngayon',
@@ -993,6 +996,9 @@ const RN_LIVE = {
     feeUnknown: 'Hindi inilalathala ng provider ang bayad na ito; nagbabago ito ayon sa paraan ng pagbabayad.',
     feeZero: 'Walang inilalathalang bayad sa padala ang provider na ito, kaya zero ang binibilang namin.',
     payBank: 'Bank transfer', payCash: 'Cash', payWallet: 'Wallet', payApp: 'App',
+    wTop: 'RateNile · pinakamataas na rate ngayon', wAgo: (m) => (m < 1 ? 'ngayon' : `${m} minuto ang nakalipas`), wNow: 'ngayon',
+    wPair: (c) => `AED = ${c}`, wDisc: 'Indicative na rate · kumpirmahin sa provider', wCompare: 'Tingnan lahat ng alok ←',
+    wNoRate: 'Hindi mabasa ang rate ngayon',
   },
   ur: {
     highestToday: 'آج سب سے اونچا ریٹ',
@@ -1022,6 +1028,9 @@ const RN_LIVE = {
     feeUnknown: 'پرووائیڈر یہ فیس شائع نہیں کرتا؛ یہ ادائیگی کے طریقے سے بدلتی ہے۔',
     feeZero: 'یہ پرووائیڈر کوئی ٹرانسفر فیس شائع نہیں کرتا، اس لیے ہم اسے صفر مانتے ہیں۔',
     payBank: 'بینک ٹرانسفر', payCash: 'کیش', payWallet: 'والٹ', payApp: 'ایپ',
+    wTop: 'RateNile · ابھی سب سے اونچا ریٹ', wAgo: (m) => (m < 1 ? 'ابھی' : `${m} منٹ پہلے`), wNow: 'ابھی',
+    wPair: (c) => `درہم = ${c}`, wDisc: 'اشارتی ریٹ · پرووائیڈر سے تصدیق کریں', wCompare: 'ساری پیشکشیں دیکھیں ←',
+    wNoRate: 'ابھی ریٹ نہیں پڑھا جا سکا',
   },
   hi: {
     highestToday: 'आज सबसे ऊँचा रेट',
@@ -1051,6 +1060,9 @@ const RN_LIVE = {
     feeUnknown: 'प्रोवाइडर यह शुल्क प्रकाशित नहीं करता; यह भुगतान के तरीके से बदलता है।',
     feeZero: 'यह प्रोवाइडर कोई ट्रांसफ़र शुल्क प्रकाशित नहीं करता, इसलिए हम इसे शून्य मानते हैं।',
     payBank: 'बैंक ट्रांसफ़र', payCash: 'कैश', payWallet: 'वॉलेट', payApp: 'ऐप',
+    wTop: 'RateNile · अभी सबसे ऊँचा रेट', wAgo: (m) => (m < 1 ? 'अभी' : `${m} मिनट पहले`), wNow: 'अभी',
+    wPair: (c) => `दिरहम = ${c}`, wDisc: 'सांकेतिक रेट · प्रोवाइडर से पक्का करें', wCompare: 'सारे ऑफर देखें ←',
+    wNoRate: 'अभी रेट नहीं पढ़ा जा सका',
   },
   en: {
     highestToday: 'Highest rate today',
@@ -1080,6 +1092,9 @@ const RN_LIVE = {
     feeUnknown: 'The provider does not publish this fee; it can change with the payment method.',
     feeZero: 'This provider publishes no transfer fee, so we count it as zero.',
     payBank: 'Bank transfer', payCash: 'Cash', payWallet: 'Wallet', payApp: 'App',
+    wTop: 'RateNile · top rate now', wAgo: (m) => (m < 1 ? 'now' : `${m} min ago`), wNow: 'now',
+    wPair: (c) => `AED = ${c}`, wDisc: 'Indicative rate · confirm with the provider', wCompare: 'Compare all offers ←',
+    wNoRate: "We can't read the rate right now",
   },
 };
 
