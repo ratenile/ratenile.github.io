@@ -245,3 +245,10 @@ svg.chart{width:100%;height:190px;display:block;overflow:visible}
 .flag .em.code{font-size:11.5px;font-weight:700;letter-spacing:.3px;color:#0B0C0E;background:#F1EEE4;border-radius:50%}
 .corrnote{background:#FAF8F2;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:12.5px;
   line-height:1.85;color:#3C403A;margin-bottom:12px}
+
+/* ---------- ranking states ---------- */
+.badge.grey{background:#EDEAE0;color:#6C7269}
+.tr.ind{opacity:.92}
+.tr.ind .num{color:#4A4F48}
+.fx{font-size:10.5px;font-weight:600;color:#8A6A2A;background:#F6EBD3;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.tr.down{opacity:.72}

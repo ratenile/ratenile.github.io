@@ -21,6 +21,13 @@ export const CORRIDORS = {
   EGP: ['EG', 'EGP'], INR: ['IN', 'INR'], PKR: ['PK', 'PKR'], PHP: ['PH', 'PHP'],
   BDT: ['BD', 'BDT'], SAR: ['SA', 'SAR'], LKR: ['LK', 'LKR'], NPR: ['NP', 'NPR'], IDR: ['ID', 'IDR'],
 };
+/* Rough sanity window per corridor, in units of the destination currency per AED.
+   Wide on purpose: it only catches a parse error or the wrong corridor, never a
+   real market move. */
+const SANE = {
+  EGP: [5, 60], INR: [5, 60], PKR: [20, 200], PHP: [5, 40], BDT: [10, 80],
+  SAR: [0.5, 2], LKR: [20, 200], NPR: [10, 80], IDR: [1000, 20000],
+};
 
 export async function fetchRate(page, corridor = 'EGP') {
   const [country, currency] = CORRIDORS[corridor] || CORRIDORS.EGP;
@@ -48,7 +55,8 @@ export async function fetchRate(page, corridor = 'EGP') {
   if (x.fromCurrencyCode && x.fromCurrencyCode !== 'AED') throw new Error(`botim: wrong source ${x.fromCurrencyCode}`);
 
   const rate = parseFloat(x.exchangeRate);
-  if (!isFinite(rate) || rate < 5 || rate > 60) throw new Error(`implausible AED→EGP rate ${x.exchangeRate}`);
+  const [lo, hi] = SANE[corridor] || [0.0001, 1000000];
+  if (!isFinite(rate) || rate < lo || rate > hi) throw new Error(`implausible AED→${corridor} rate ${x.exchangeRate}`);
 
   const fee = j?.body?.feeItemInfo || {};
   const service = parseFloat(fee?.serviceFee?.amount ?? '0');

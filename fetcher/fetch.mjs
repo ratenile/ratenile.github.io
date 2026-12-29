@@ -37,12 +37,12 @@ const PROVIDERS = [alansari, alfardan, emiratesislamic, remitly, botim, lulu];
    (0 and 6 AED, one per payment method) without saying which is which, so we
    carry the higher one: never promise a payout the customer may not get. */
 const FEES = {
-  alansari: { fee_aed: 0, fee_note: null },
-  alfardan: { fee_aed: 0, fee_note: null },
-  emiratesislamic: { fee_aed: 0, fee_note: null },
-  remitly: { fee_aed: 6, fee_note: 'ممكن تكون صفر حسب طريقة الدفع' },
-  botim: { fee_aed: 6, fee_note: 'حسب طريقة الاستلام' },
-  lulu: { fee_aed: 0, fee_note: null },
+  alansari: { fee_aed: 0, fee_note: null, fee_status: 'unknown' },
+  alfardan: { fee_aed: 0, fee_note: null, fee_status: 'unknown' },
+  emiratesislamic: { fee_aed: 0, fee_note: null, fee_status: 'unknown' },
+  remitly: { fee_aed: 6, fee_note: 'ممكن تكون صفر حسب طريقة الدفع', fee_status: 'variable' },
+  botim: { fee_aed: 6, fee_note: 'رسوم مقروءة من نفس المصدر', fee_status: 'confirmed' },
+  lulu: { fee_aed: 0, fee_note: null, fee_status: 'unknown' },
 };
 const MAX_STRIKES = 3;
 // 15-minute cadence → 4 points/hour; keep ~a week of history per provider.
@@ -132,6 +132,7 @@ async function main() {
         cash_rate: r.cash_rate ?? null,
         fee_aed: typeof r._fee === 'number' ? r._fee : ((FEES[prov.id] && FEES[prov.id].fee_aed) ?? 0),
         fee_note: (FEES[prov.id] && FEES[prov.id].fee_note) ?? null,
+        fee_status: typeof r._fee === 'number' ? 'confirmed' : ((FEES[prov.id] && FEES[prov.id].fee_status) ?? 'unknown'),
         promo_rate: r.promo_rate ?? null,
         note_ar: r.note_ar ?? null,
         payout: r.payout || prov.payout,
@@ -184,9 +185,45 @@ async function main() {
     console.error('fx failed:', e.message);
   }
 
+  // ---- other corridors ----
+  // BOTIM publishes a rate for each of these from the same public endpoint, so
+  // each corridor gets its own block and its own history. A corridor with one
+  // readable provider shows one row; nothing is invented to fill the table.
+  const EXTRA = ['INR', 'PKR', 'PHP', 'BDT', 'SAR', 'LKR', 'NPR', 'IDR'];
+  const corridors = (prev && prev.corridors) || {};
+  for (const cur of EXTRA) {
+    const last = corridors[cur];
+    try {
+      const r = await withTimeout(botim.fetchRate(null, cur), 30000, `botim-${cur}`);
+      const hist = ((last && last.providers && last.providers[0] && last.providers[0].history) || []).slice(-(HISTORY_CAP - 1));
+      hist.push({ t: Date.now(), r: r.rate });
+      corridors[cur] = {
+        currency: cur,
+        generated_at: nowIso(),
+        providers: [{
+          id: 'botim',
+          rate: r.rate,
+          fee_aed: typeof r._fee === 'number' ? r._fee : null,
+          payout: r.payout,
+          source_url: r.source_url,
+          source_ts: r.source_ts,
+          note_ar: r.note_ar,
+          status: 'live',
+          history: hist,
+        }],
+      };
+      console.log(`ok   corridor ${cur} ${r.rate}`);
+    } catch (e) {
+      console.error(`fail corridor ${cur}: ${e.message}`);
+      if (last) corridors[cur] = { ...last, stale: true };
+    }
+    await sleep(900 + Math.random() * 800);
+  }
+
   const data = {
     schema: 1,
     corridor: 'AED-EGP',
+    corridors,
     generated_at: nowIso(),
     build_ms: Date.now() - started,
     market,
