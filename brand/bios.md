@@ -3,10 +3,12 @@
 ## البايو (عربي) — للفيسبوك والإنستجرام
 أسعار تحويل الدرهم للجنيه المصري عند مكاتب الصرافة في الإمارات، كل سعر بوقت تحديثه، والأعلى مبلغ الأول.
 مقارنة ميكانيكية، من غير تسجيل، ومن غير ما نبيع عملة.
+✉️ Ratenile@outlook.com
 🔗 ratenile.github.io
 
 ## البايو (إنجليزي)
 Real AED → EGP remittance rates from UAE exchange houses, each with its own source timestamp. Ranked by what your family actually receives. No sign-up, no advice, no custody of funds.
+✉️ Ratenile@outlook.com
 🔗 ratenile.github.io
 
 ## وصف مختصر (سطر واحد)
