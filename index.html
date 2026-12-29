@@ -9,6 +9,10 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./brand/ratenile-icon-1024.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RateNile">
 <link rel="stylesheet" href="./fonts/plex-local.css">
 <link rel="stylesheet" href="./styles.css?v=8">
 </head>
@@ -20,7 +24,7 @@
       <a class="brand" id="brandHome" href="./index.html"><i></i>RateNile</a>
       <div class="right">
         <select id="langSel" class="pill" aria-label="اللغة" style="border:0;font:inherit;font-size:12px;padding:8px 10px;background:#1A1C20;color:#fff;flex:0 0 auto;max-width:150px"></select>
-        <a class="pill" href="./link.html">نزّل التطبيق</a>
+        <button class="pill" id="installOpen" type="button">نزّل التطبيق</button>
         <a class="pill" href="./sources.html" style="background:transparent;color:#fff;border:1px solid #2A2C30">مصادر</a>
       </div>
     </nav>
@@ -95,6 +99,31 @@
     <div class="cta-note">إحنا مقارنة، مش بنحوّل فلوس. بنوديك على صفحة المزوّد نفسه.</div>
   </div>
 </div>
+
+<section class="install" id="installCard" hidden>
+  <div class="install-top">
+    <div class="install-ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+    </div>
+    <div class="install-tx">
+      <b>خلّي RateNile على شاشتك الرئيسية</b>
+      <span>بتفتح زي التطبيق، من غير شريط المتصفح.</span>
+    </div>
+    <button class="install-x" id="installX" type="button" aria-label="إخفاء">✕</button>
+  </div>
+  <p class="install-inapp" id="installInApp" hidden>انت فاتح اللينك من جوه تطبيق تاني. اضغط الأزرار التلاتة فوق واختار «افتح في المتصفح» الأول.</p>
+  <button class="install-btn" id="installGo" type="button">أضف للشاشة الرئيسية</button>
+  <ol class="install-steps" id="stepsIOS" hidden>
+    <li>اضغط زر المشاركة اللي تحت في النص.</li>
+    <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
+    <li>اضغط «إضافة».</li>
+  </ol>
+  <ol class="install-steps" id="stepsOther" hidden>
+    <li>افتح قائمة المتصفح من فوق.</li>
+    <li>اختار «أضف إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li>
+    <li>أكّد.</li>
+  </ol>
+</section>
 
 <div class="tabs" role="tablist" aria-label="أقسام التطبيق">
   <button class="on" type="button" data-tab="conv">المحول</button>
@@ -292,6 +321,7 @@
 
 <script src="./currencies.js?v=3"></script>
 <script src="./i18n.js?v=7"></script>
+<script src="./install.js?v=1"></script>
 <script src="./app.js?v=8"></script>
 <script>
 /* Keep the app fresh: check for a new service worker on every open, and reload
