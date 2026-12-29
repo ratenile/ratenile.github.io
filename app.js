@@ -205,7 +205,9 @@ function renderConverter() {
   if (rnNote) {
     const Tn = window.rnI18n;
     const tn = (k) => (Tn && Tn.t ? Tn.t(k) : k);
-    const pay = (best.payout || []).map(payoutLabel)[0];
+    const payKeyOf = { bank: 'payBank', cash: 'payCash', wallet: 'payWallet', app: 'payApp' };
+    const pay0 = (best.payout || [])[0];
+    const pay = pay0 ? ((Tn && Tn.L && Tn.L(payKeyOf[pay0])) || payoutLabel(pay0)) : '';
     rnNote.style.display = '';
     rnNote.textContent = tn('استرشادي · قبل رسوم المزوّد') + (pay ? ' · ' + pay : '');
   }
