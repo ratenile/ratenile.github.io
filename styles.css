@@ -95,10 +95,10 @@ h1.title em{font-style:normal;color:var(--gold)}
 .cta-note{text-align:center;font-size:11.5px;color:#6C7269;padding:10px 4px 2px;line-height:1.7}
 
 /* ---------- tabs ---------- */
-.tabs{position:sticky;top:0;z-index:20;background:var(--paper);max-width:600px;margin:18px auto 0;
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);max-width:600px;margin:18px auto 0;gap:5px;
   padding:10px 16px;display:flex;gap:8px;overflow:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{font-size:12.5px;font-weight:600;white-space:nowrap;padding:9px 14px;border-radius:99px;
+.tabs button{font-size:12.5px;font-weight:600;white-space:nowrap;padding:9px 12px;border-radius:99px;
   border:1px solid var(--line);background:#fff;color:#6C7269;cursor:pointer}
 .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
@@ -201,3 +201,31 @@ svg.chart{width:100%;height:190px;display:block;overflow:visible}
   .panel{padding-top:26px}
   .chart{height:230px}
 }
+
+/* ---------- support ---------- */
+.helpcard{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.hc-ic{width:38px;height:38px;border-radius:12px;background:var(--gold);color:#0B0C0E;display:grid;
+  place-items:center;font-size:17px;font-weight:700;flex:0 0 auto}
+.hc-t{font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.hc-mail{font-size:15px;font-weight:700;direction:ltr;display:inline-block;text-decoration:none;
+  border-bottom:1.5px solid var(--gold);padding-bottom:1px}
+.hc-s{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:7px}
+.linkgrid{display:grid;gap:8px;margin-bottom:20px}
+.linkgrid a{display:flex;flex-direction:column;gap:2px;background:#FAF8F2;border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;text-decoration:none;font-size:13.5px;font-weight:600}
+.linkgrid a i{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:500}
+.sub3{font-size:14px;font-weight:700;margin:0 0 10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;margin-bottom:8px;
+  overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:14px 15px;font-size:13.5px;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:17px;color:var(--gold-deep);font-weight:700;flex:0 0 auto}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 15px 14px;font-size:12.5px;line-height:1.85;color:#3C403A}
+.reportcard{background:#0B0C0E;color:#fff;border-radius:var(--radius);padding:18px;margin-top:18px}
+.rc-t{font-size:15px;font-weight:700;margin-bottom:5px}
+.rc-s{font-size:12px;line-height:1.8;color:#A7ADB3;margin-bottom:12px}
+.reportcard .cta{background:var(--gold);color:#0B0C0E}
+@media (min-width:900px){.linkgrid{grid-template-columns:1fr 1fr 1fr}}

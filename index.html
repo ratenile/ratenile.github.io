@@ -90,9 +90,10 @@
 
 <div class="tabs" role="tablist" aria-label="أقسام التطبيق">
   <button class="on" type="button" data-tab="conv">المحول</button>
-  <button type="button" data-tab="cmp">مقارنة التحويلات</button>
-  <button type="button" data-tab="chart">الرسم البياني</button>
+  <button type="button" data-tab="cmp">المقارنة</button>
+  <button type="button" data-tab="chart">الرسم</button>
   <button type="button" data-tab="alert">التنبيهات</button>
+  <button type="button" data-tab="help">الدعم</button>
 </div>
 
 <!-- ============ المحول ============ -->
@@ -161,10 +162,72 @@
   </div>
 </section>
 
+
+<!-- ============ الدعم ============ -->
+<section class="panel" id="p-help" role="tabpanel">
+  <h2>محتاج مساعدة؟</h2>
+  <p class="lead">لو حاجة مش واضحة، أو سعر شكلك غلط، أو صرّافة ناقصة — كلّمنا وإحنا بنقرا كل رسالة.</p>
+
+  <div class="helpcard">
+    <div class="hc-ic">@</div>
+    <div class="hc-txt">
+      <div class="hc-t">إيميل الدعم</div>
+      <a class="hc-mail" href="mailto:Ratenile@outlook.com?subject=RateNile%20—%20مساعدة">Ratenile@outlook.com</a>
+      <div class="hc-s">اكتب لنا المشكلة والسعر اللي شوفته، وابعتلنا لينك الصفحة لو ينفع.</div>
+    </div>
+  </div>
+
+  <div class="linkgrid">
+    <a href="./sources.html">مصادر الأسعار<i>كل مزوّد وبنقرا منه إيه</i></a>
+    <a href="#cmp" data-jump="cmp">مين بيدّي أكتر النهارده<i>الترتيب بعد الرسوم</i></a>
+    <a href="#alert" data-jump="alert">نبّهني لما السعر يوصل<i>تنبيه على الجهاز</i></a>
+  </div>
+
+  <h3 class="sub3">أسئلة بتتكرر</h3>
+
+  <div class="faq">
+    <details>
+      <summary>الأسعار دي منين وبتتحدّث إمتى؟</summary>
+      <p>بنفتح صفحة كل مزوّد بنفسه كل ربع ساعة، ونقرا السعر اللي هو منشوره. جانب كل صف مكتوب وقت آخر قراءة. لو الصفحة ما فتحتش أو السعر شكله مش منطقي، بنسيب آخر سعر صحيح ونعلّمه إنه قديم بدل ما نخترع رقم.</p>
+    </details>
+    <details>
+      <summary>إزاي بترتّبوا العروض؟</summary>
+      <p>باللي هيوصلك فعلاً بعد الرسوم: (المبلغ − الرسوم) × السعر. عشان كده ممكن مزوّد سعره المعلن أعلى يطلع في المكان التاني، لو رسومه بتاكل الفرق.</p>
+    </details>
+    <details>
+      <summary>الرسوم دي مضمونة؟</summary>
+      <p>الرسوم بنقراها من صفحة المزوّد لو منشورة. لو مش منشورة، بنكتب صفر ونقول إنها غير معلنة. وممكن تتغير حسب طريقة الدفع — كاش أرخص من التحويل البنكي عند بعض المزوّدين — وبنحسب بالأسوأ عشان ما نوعدكش بحاجة مش مضمونة.</p>
+    </details>
+    <details>
+      <summary>ليه صرّافة معروفة مش موجودة في الجدول؟</summary>
+      <p>لأننا ما لقيناش سعر منشور نقدر نقراه. لو صفحتهم مش بتفتح من عندنا أو بيحسبوا بس في الفرع، بنسيبهم بره لحد ما نلاقي مصدر حقيقي. ابعتلنا اسم الصرّافة وهنحاول نضيفها.</p>
+    </details>
+    <details>
+      <summary>السعر عندهم مختلف عن اللي في الموقع</summary>
+      <p>الأسعار استرشادية وبتتغير خلال اليوم، والسعر النهائي هو اللي المزوّد بيوريه لك وقت التحويل. أكّده في تطبيقهم أو الفرع قبل ما تبعت. لو الفرق كبير، ابعتلنا وقت القراءة والسعر اللي شوفته وهنراجع المصدر.</p>
+    </details>
+    <details>
+      <summary>الموقع بيحوّل فلوس؟</summary>
+      <p>لا. إحنا مقارنة بس — مش بنمسك فلوسك ولا بنطلب منك بيانات حساب أو بطاقة. زرار «افتح صفحة المزوّد» بيوديك على موقعهم الرسمي وانت اللي بتكمل التحويل عندهم.</p>
+    </details>
+    <details>
+      <summary>وعملات تانية غير الجنيه؟</summary>
+      <p>تاب «حوّل أي عملة» بيعرض سعر مرجعي بين البنوك، بيتحدّث مرة في اليوم. ده سعر استرشادي للتحويل بين عملتين، مش عرض بيع من صرّافة، ومش بنحسبه في المقارنة.</p>
+    </details>
+  </div>
+
+  <div class="reportcard">
+    <div class="rc-t">شوفت سعر غلط؟</div>
+    <div class="rc-s">ابعتلنا اسم المزوّد والسعر اللي في الموقع والسعر اللي شوفته، وهنراجع المصدر في نفس اليوم.</div>
+    <a class="cta" href="mailto:Ratenile@outlook.com?subject=RateNile%20—%20سعر%20غلط&body=المزوّد:%0Aالسعر%20اللي%20في%20الموقع:%0Aالسعر%20اللي%20شوفته:%0Aالوقت:">بلّغ عن سعر غلط</a>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="links">
     <a href="./sources.html">مصادر الأسعار</a>
     <a href="./link.html">التطبيق</a>
+    <a href="#help" data-jump="help">الدعم</a>
     <a href="mailto:Ratenile@outlook.com">كلّمنا</a>
   </div>
   <div id="footLine">الأسعار استرشادية وبتتغير خلال اليوم · أكّد السعر مع المزوّد قبل ما تبعت.</div>

@@ -18,5 +18,7 @@ await shot('index.html',1440,900,1,'app-home-desktop');
 await shot('index.html',390,844,2,'app-compare-mobile', async(p)=>{ await p.click('[data-tab="cmp"]'); await p.waitForTimeout(400); });
 await shot('index.html',390,844,2,'app-chart-mobile', async(p)=>{ await p.click('[data-tab="chart"]'); await p.waitForTimeout(600); });
 await shot('index.html',390,844,2,'app-alert-mobile', async(p)=>{ await p.click('[data-tab="alert"]'); await p.waitForTimeout(400); });
+await shot('index.html',390,844,2,'app-help-mobile', async(p)=>{ await p.click('[data-tab="help"]'); await p.waitForTimeout(400); });
+await shot('index.html',390,844,2,'app-help-open-mobile', async(p)=>{ await p.click('[data-tab="help"]'); await p.waitForTimeout(300); await p.click('.faq details:nth-of-type(2) summary'); await p.waitForTimeout(300); });
 await shot('provider.html?id=remitly',390,844,2,'app-provider-mobile');
 await b.close();
