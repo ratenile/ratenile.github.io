@@ -53,8 +53,23 @@ jobs:
           git config user.name  "rates-bot"
           git config user.email "rates-bot@users.noreply.github.com"
           git add data/rates.json data/fx.json
-          git diff --staged --quiet || git commit -m "rates: $(date -u +%FT%TZ)"
-          git push
+          if git diff --staged --quiet; then echo "no rate change"; exit 0; fi
+          git commit -m "rates: $(date -u +%FT%TZ)"
+          # Another push (a deploy commit, a docs edit) can land between checkout
+          # and here, which made the plain `git push` fail and took the whole run
+          # down even though the fetch succeeded. Rebase onto whatever main is now,
+          # keeping our freshly fetched data on any conflict, and retry.
+          for i in 1 2 3 4; do
+            git fetch --quiet origin main
+            if git rebase -X theirs origin/main; then
+              if git push; then echo "pushed on attempt $i"; exit 0; fi
+            else
+              git rebase --abort || true
+            fi
+            echo "push attempt $i failed, retrying"
+            sleep 5
+          done
+          echo "could not push rates.json after 4 attempts"; exit 1
 
       # Optional: mirror to Cloudflare R2 when the secrets are set (spec §3).
       - name: Mirror to R2
