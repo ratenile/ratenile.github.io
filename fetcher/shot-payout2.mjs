@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:2, locale:'ar-AE' });
+const p = await ctx.newPage();
+const errs=[]; p.on('pageerror',e=>errs.push('ERR '+e.message));
+await p.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
+await p.waitForTimeout(800);
+await p.selectOption('#target','PHP'); await p.waitForTimeout(500);
+console.log('PHP seg visible:', await p.isVisible('#paySeg'), await p.evaluate(()=>[...document.querySelectorAll('#paySeg button')].map(b=>b.textContent)));
+await p.screenshot({path:'/workspace/rmt/shots/payout-php.png',fullPage:true});
+await p.click('#paySeg button[data-pay="USD"]'); await p.waitForTimeout(700);
+await p.screenshot({path:'/workspace/rmt/shots/payout-php-usd.png',fullPage:true});
+console.log('usd text:', (await p.evaluate(()=>document.querySelector('#receive').innerText)));
+await p.selectOption('#target','SAR'); await p.waitForTimeout(400);
+console.log('SAR seg hidden:', !(await p.isVisible('#paySeg')));
+console.log(errs.length?errs[0]:'clean');
+await b.close();

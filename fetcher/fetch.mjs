@@ -192,7 +192,7 @@ async function main() {
   // BOTIM publishes a rate for each of these from the same public endpoint, so
   // each corridor gets its own block and its own history. A corridor with one
   // readable provider shows one row; nothing is invented to fill the table.
-  const EXTRA = ['INR', 'PKR', 'PHP', 'BDT', 'SAR', 'LKR', 'NPR', 'IDR', 'EGPUSD'];
+  const EXTRA = ['INR', 'PKR', 'PHP', 'BDT', 'SAR', 'LKR', 'NPR', 'IDR', 'EGPUSD', 'PHPUSD'];
   const corridors = (prev && prev.corridors) || {};
   for (const cur of EXTRA) {
     const last = corridors[cur];
@@ -233,8 +233,8 @@ async function main() {
         console.error(`fail corridor ${cur} remitly: ${e.message}`);
       }
       corridors[cur] = {
-        currency: cur === 'EGPUSD' ? 'USD' : cur,
-        destination: cur === 'EGPUSD' ? 'EGP' : null,
+        currency: cur.endsWith('USD') ? 'USD' : cur,
+        destination: cur.endsWith('USD') ? cur.slice(0, 3) : null,
         generated_at: nowIso(),
         providers: provs,
       };

@@ -86,6 +86,7 @@ h1.title em{font-style:normal;color:var(--gold)}
 .ratepill svg{width:12px;height:12px;opacity:.5;flex:0 0 auto}
 
 .payseg{display:flex;gap:6px;margin:8px 4px 0;justify-content:center}
+.payseg[hidden]{display:none}
 .payseg button{border:1px solid var(--line);background:#fff;color:#4A4F46;font:inherit;font-size:12px;font-weight:700;padding:7px 14px;border-radius:99px;cursor:pointer}
 .payseg button.on{background:#0B0C0E;color:#fff;border-color:#0B0C0E}
 .total{display:flex;align-items:center;gap:10px;padding:13px 8px 4px}

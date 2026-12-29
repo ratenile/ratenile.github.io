@@ -75,9 +75,10 @@ const isStale = (p) => p.status === 'stale';
 
 /* A destination can be paid in more than one currency (Egypt: EGP or USD).
    The corridor key is "EGP" for the local currency and "EGPUSD" for the second. */
-const corridorKey = () => (state.payout && state.payout !== 'EGP' ? 'EGP' + state.payout : state.target);
-const shownCur = () => (state.payout && state.payout !== 'EGP' ? state.payout : state.target);
-const usesCorridor = () => corridorKey() !== 'EGP';
+const SECOND_PAYOUT = { EGP: 'USD', PHP: 'USD' };   // destinations a provider also pays in dollars
+const corridorKey = () => (state.payout && state.payout !== state.target ? state.target + state.payout : state.target);
+const shownCur = () => (state.payout && state.payout !== state.target ? state.payout : state.target);
+const usesCorridor = () => corridorKey() !== 'EGP' && corridorKey() !== state.target;
 
 /* ---------------- ranking ---------------- */
 function feeKnown(p) {
@@ -572,9 +573,11 @@ function openPicker() {
       closePicker();
       if (cur === state.target) return;
       state.target = cur;
+      state.payout = cur;
       const sel = $('#target');
       if (sel) sel.value = cur;
       paintDest();
+      paintPaySeg();
       renderConverter();
       paintCorridorNote();
       renderTable();
@@ -608,12 +611,19 @@ function paintCorridorNote() {
 function paintPaySeg() {
   const seg = $('#paySeg');
   if (!seg) return;
-  const show = state.target === 'EGP';
+  const second = SECOND_PAYOUT[state.target];
+  const show = !!second;
   seg.hidden = !show;
+  if (show) {
+    const btns = seg.querySelectorAll('button');
+    if (btns[0]) { btns[0].dataset.pay = state.target; btns[0].textContent = curName(state.target); }
+    if (btns[1]) { btns[1].dataset.pay = second; btns[1].textContent = curName(second); }
+  }
   const dc = $('#destCur');
   if (dc) dc.textContent = shownCur();
   if (!show) return;
-  seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.pay === (state.payout || 'EGP')));
+  const cur = state.payout === second ? second : state.target;
+  seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.pay === cur));
 }
 
 function renderAll() {
@@ -683,7 +693,9 @@ function bind() {
 
   $('#target').addEventListener('change', (e) => {
     state.target = e.target.value;
+    state.payout = e.target.value;   // reset the payout currency to the destination's own
     paintDest();
+    paintPaySeg();
     renderConverter();
     paintCorridorNote();
     renderTable();

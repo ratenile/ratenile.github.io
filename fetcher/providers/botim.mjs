@@ -22,6 +22,7 @@ export const CORRIDORS = {
   BDT: ['BD', 'BDT'], SAR: ['SA', 'SAR'], LKR: ['LK', 'LKR'], NPR: ['NP', 'NPR'], IDR: ['ID', 'IDR'],
   // Egypt paid in US dollars: a second payout currency for the same destination.
   EGPUSD: ['EG', 'USD'],
+  PHPUSD: ['PH', 'USD'],
 };
 /* Rough sanity window per corridor, in units of the destination currency per AED.
    Wide on purpose: it only catches a parse error or the wrong corridor, never a
@@ -30,6 +31,7 @@ const SANE = {
   EGP: [5, 60], INR: [5, 60], PKR: [20, 200], PHP: [5, 40], BDT: [10, 80],
   SAR: [0.5, 2], LKR: [20, 200], NPR: [10, 80], IDR: [1000, 20000],
   EGPUSD: [0.1, 1.2],
+  PHPUSD: [0.1, 1.2],
 };
 
 export async function fetchRate(page, corridor = 'EGP') {
