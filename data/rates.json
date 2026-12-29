@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "corridor": "AED-EGP",
-  "generated_at": "2026-12-29T11:25:53.293Z",
-  "build_ms": 62976,
+  "generated_at": "2026-12-29T11:30:22.944Z",
+  "build_ms": 57301,
   "market": {
-    "rate": 14.6651,
+    "rate": 14.6583,
     "source": "Wise mid-market",
     "source_url": "https://wise.com/gb/currency-converter/aed-to-egp-rate",
-    "at": "2026-12-29T11:24:05.016Z",
+    "at": "2026-12-29T11:29:05.023Z",
     "stale": false,
     "history": [
       {
@@ -235,8 +235,8 @@
         "v": 14.6692
       },
       {
-        "t": 1798543445016,
-        "v": 14.6651
+        "t": 1798543745023,
+        "v": 14.6583
       }
     ]
   },
@@ -259,6 +259,10 @@
         {
           "t": 1798543506603,
           "r": 14.4718
+        },
+        {
+          "t": 1798543776168,
+          "r": 14.4718
         }
       ],
       "rate": 14.4718,
@@ -272,9 +276,9 @@
         "cash"
       ],
       "source_url": "https://alansariexchange.com/send-money-to-egypt-from-the-uae/",
-      "source_ts": "2026-12-29T11:25:06.603Z",
-      "fetched_at": "2026-12-29T11:25:06.603Z",
-      "last_attempt_at": "2026-12-29T11:25:06.603Z",
+      "source_ts": "2026-12-29T11:29:36.168Z",
+      "fetched_at": "2026-12-29T11:29:36.168Z",
+      "last_attempt_at": "2026-12-29T11:29:36.168Z",
       "status": "live",
       "strikes": 0
     },
@@ -288,10 +292,14 @@
         {
           "t": 1798543515663,
           "r": 14.38
+        },
+        {
+          "t": 1798543785873,
+          "r": 14.38
         }
       ],
       "rate": 14.38,
-      "cash_rate": 14.38,
+      "cash_rate": null,
       "fee_aed": 0,
       "fee_note": null,
       "promo_rate": null,
@@ -301,9 +309,9 @@
         "cash"
       ],
       "source_url": "https://www.alfardanexchange.com/en/",
-      "source_ts": "2026-12-29T11:25:15.663Z",
-      "fetched_at": "2026-12-29T11:25:15.663Z",
-      "last_attempt_at": "2026-12-29T11:25:15.663Z",
+      "source_ts": "2026-12-29T11:29:45.873Z",
+      "fetched_at": "2026-12-29T11:29:45.873Z",
+      "last_attempt_at": "2026-12-29T11:29:45.873Z",
       "status": "live",
       "strikes": 0
     },
@@ -325,9 +333,13 @@
         {
           "t": 1798543522560,
           "r": 14.5582
+        },
+        {
+          "t": 1798543792889,
+          "r": 14.5497
         }
       ],
-      "rate": 14.5582,
+      "rate": 14.5497,
       "cash_rate": null,
       "fee_aed": 0,
       "fee_note": null,
@@ -337,9 +349,9 @@
         "bank"
       ],
       "source_url": "https://www.emiratesislamic.ae/en/foreign-currency/fx",
-      "source_ts": "2026-12-29T11:25:22.560Z",
-      "fetched_at": "2026-12-29T11:25:22.560Z",
-      "last_attempt_at": "2026-12-29T11:25:22.560Z",
+      "source_ts": "2026-12-29T11:29:52.889Z",
+      "fetched_at": "2026-12-29T11:29:52.889Z",
+      "last_attempt_at": "2026-12-29T11:29:52.889Z",
       "status": "live",
       "strikes": 0
     },
@@ -357,22 +369,26 @@
         {
           "t": 1798543525625,
           "r": 14.6
+        },
+        {
+          "t": 1798543796309,
+          "r": 14.61
         }
       ],
-      "rate": 14.6,
+      "rate": 14.61,
       "cash_rate": null,
       "fee_aed": 6,
       "fee_note": "ممكن تكون صفر حسب طريقة الدفع",
-      "promo_rate": 14.75,
+      "promo_rate": 14.76,
       "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
       "payout": [
         "bank",
         "cash"
       ],
       "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-egp-rate",
-      "source_ts": "2026-12-29T11:25:25.625Z",
-      "fetched_at": "2026-12-29T11:25:25.625Z",
-      "last_attempt_at": "2026-12-29T11:25:25.625Z",
+      "source_ts": "2026-12-29T11:29:56.309Z",
+      "fetched_at": "2026-12-29T11:29:56.309Z",
+      "last_attempt_at": "2026-12-29T11:29:56.309Z",
       "status": "live",
       "strikes": 0
     },
@@ -386,10 +402,10 @@
       ],
       "source_url": "https://luluexchange.com/currency-converter/aed-to-egp/",
       "source_ts": null,
-      "fetched_at": "2026-12-29T11:25:52.884Z",
-      "last_attempt_at": "2026-12-29T11:25:52.884Z",
+      "fetched_at": "2026-12-29T11:30:22.449Z",
+      "last_attempt_at": "2026-12-29T11:30:22.449Z",
       "status": "unavailable",
-      "strikes": 7
+      "strikes": 8
     }
   ]
 }
