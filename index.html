@@ -10,7 +10,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./brand/ratenile-icon-1024.png">
 <link rel="stylesheet" href="./fonts/plex-local.css">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
 
@@ -247,6 +247,23 @@
   <div id="footLine">الأسعار استرشادية وبتتغير خلال اليوم · أكّد السعر مع المزوّد قبل ما تبعت.</div>
 </footer>
 
-<script src="./app.js"></script>
+<script src="./app.js?v=3"></script>
+<script>
+/* Keep the app fresh: check for a new service worker on every open, and reload
+   once when a new one takes over so nobody keeps seeing an old build. */
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+    .then((r) => r.update())
+    .catch(() => {});
+}
+</script>
+
 </body>
 </html>

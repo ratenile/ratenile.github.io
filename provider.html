@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0C0E">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./fonts/plex-local.css">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
 
@@ -70,6 +70,23 @@
   <div>الأسعار استرشادية · أكّد السعر مع المزوّد قبل ما تبعت.</div>
 </footer>
 
-<script src="./provider.js"></script>
+<script src="./provider.js?v=3"></script>
+<script>
+/* Keep the app fresh: check for a new service worker on every open, and reload
+   once when a new one takes over so nobody keeps seeing an old build. */
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+    .then((r) => r.update())
+    .catch(() => {});
+}
+</script>
+
 </body>
 </html>
