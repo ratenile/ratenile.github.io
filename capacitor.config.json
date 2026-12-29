@@ -1,6 +1,6 @@
 {
-  "appId": "app.tahweel.rates",
-  "appName": "تحويل",
+  "appId": "app.ratenile.rates",
+  "appName": "RateNile",
   "webDir": "app",
   "bundledWebRuntime": false,
   "android": { "allowMixedContent": false },

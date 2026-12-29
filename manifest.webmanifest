@@ -1,6 +1,6 @@
 {
-  "name": "تحويل — أسعار التحويل لمصر",
-  "short_name": "تحويل",
+  "name": "RateNile — أسعار التحويل لمصر",
+  "short_name": "RateNile",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",

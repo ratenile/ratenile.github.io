@@ -1,6 +1,6 @@
 /* تحويل — offline shell */
-const CACHE = 'thw-v3';
-const ASSETS = ['./', './index.html', './sources.html', './styles.css', './app.js', './icon.svg', './manifest.webmanifest', './fonts/plex-local.css'];
+const CACHE = 'ratenile-v1';
+const ASSETS = ['./', './index.html', './sources.html', './styles.css', './app.js', './icon.svg', './manifest.webmanifest', './fonts/plex-local.css', './link.html'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

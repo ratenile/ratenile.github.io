@@ -10,7 +10,7 @@ const POLL_MS = 10 * 60 * 1000;
 
 const I18N = {
   ar: {
-    'app.name': 'تحويل',
+    'app.name': 'RateNile',
     'ask.label': 'كم عايز تبعت لمصر؟',
     'ask.ccy': 'درهم',
     'market.label': 'سعر السوق',
@@ -32,7 +32,7 @@ const I18N = {
     'trend.title': 'سعر السوق — آخر ٧ أيام',
     'trend.low': 'أقل {v}',
     'trend.high': 'أعلى {v}',
-    'foot.rights': 'تحويل · مقارنة أسعار تحويل الأموال',
+    'foot.rights': 'RateNile · مقارنة أسعار تحويل الأموال',
     'foot.how': 'إزاي بنجيب الأسعار',
     'alert.title': 'نبّهني لما السعر يعلى',
     'alert.sub': 'هنبعتلك إشعار أول ما ١ درهم يوصل للسعر اللي تختاره.',
@@ -55,7 +55,7 @@ const I18N = {
     'conv.loading': 'بنجيب أسعار العملات…',
     'conv.fail': 'مش قادرين نجيب أسعار العملات دلوقتي.',
     'share.cta': 'شارك النتيجة',
-    'share.title': 'أسعار التحويل لمصر',
+    'share.title': 'RateNile — أسعار التحويل لمصر',
     'share.copied': 'تم النسخ',
     'install.title': 'خلّيه على شاشتك',
     'install.sub': 'يفتح زي التطبيق، من غير متجر.',
@@ -66,7 +66,7 @@ const I18N = {
     'ago.day': 'قبل {n} يوم',
   },
   en: {
-    'app.name': 'Tahweel',
+    'app.name': 'RateNile',
     'ask.label': 'How much are you sending to Egypt?',
     'ask.ccy': 'AED',
     'market.label': 'Mid-market',
@@ -88,7 +88,7 @@ const I18N = {
     'trend.title': 'Mid-market — last 7 days',
     'trend.low': 'Low {v}',
     'trend.high': 'High {v}',
-    'foot.rights': 'Tahweel · remittance rate comparison',
+    'foot.rights': 'RateNile · remittance rate comparison',
     'foot.how': 'How rates are sourced',
     'alert.title': 'Tell me when the rate rises',
     'alert.sub': "We'll notify you the moment 1 AED reaches your rate.",
@@ -111,7 +111,7 @@ const I18N = {
     'conv.loading': 'Fetching currency rates…',
     'conv.fail': 'Could not load currency rates right now.',
     'share.cta': 'Share the result',
-    'share.title': 'Remittance rates to Egypt',
+    'share.title': 'RateNile — rates to Egypt',
     'share.copied': 'Copied',
     'install.title': 'Keep it on your home screen',
     'install.sub': 'Opens like an app, no store needed.',
@@ -506,7 +506,7 @@ function checkAlert() {
   const msg = t('alert.hit', { r: nf4.format(b) });
   try {
     if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification(state.lang === 'ar' ? 'تحويل' : 'Tahweel', { body: msg, tag: 'thw-rate' });
+      new Notification('RateNile', { body: msg, tag: 'thw-rate' });
     }
   } catch {}
   toast(msg);
@@ -703,7 +703,7 @@ async function shareResult() {
     }
     lines.push(t('res.disclaimer'));
   }
-  lines.push('https://nilefx.github.io/egp-rates/');
+  lines.push(location.origin + location.pathname);
   const text = lines.join('\n');
 
   if (navigator.share) {
