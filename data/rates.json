@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "corridor": "AED-EGP",
-  "generated_at": "2026-12-29T11:40:37.428Z",
-  "build_ms": 60511,
+  "generated_at": "2026-12-29T11:56:50.001Z",
+  "build_ms": 61320,
   "market": {
-    "rate": 14.661,
+    "rate": 14.6529,
     "source": "Wise mid-market",
     "source_url": "https://wise.com/gb/currency-converter/aed-to-egp-rate",
-    "at": "2026-12-29T11:39:05.018Z",
+    "at": "2026-12-29T11:55:05.015Z",
     "stale": false,
     "history": [
       {
@@ -235,8 +235,8 @@
         "v": 14.6692
       },
       {
-        "t": 1798544345018,
-        "v": 14.661
+        "t": 1798545305015,
+        "v": 14.6529
       }
     ]
   },
@@ -271,6 +271,10 @@
         {
           "t": 1798544387807,
           "r": 14.4718
+        },
+        {
+          "t": 1798545361137,
+          "r": 14.4718
         }
       ],
       "rate": 14.4718,
@@ -284,9 +288,9 @@
         "cash"
       ],
       "source_url": "https://alansariexchange.com/send-money-to-egypt-from-the-uae/",
-      "source_ts": "2026-12-29T11:39:47.807Z",
-      "fetched_at": "2026-12-29T11:39:47.807Z",
-      "last_attempt_at": "2026-12-29T11:39:47.807Z",
+      "source_ts": "2026-12-29T11:56:01.137Z",
+      "fetched_at": "2026-12-29T11:56:01.137Z",
+      "last_attempt_at": "2026-12-29T11:56:01.137Z",
       "status": "live",
       "strikes": 0
     },
@@ -308,6 +312,10 @@
         {
           "t": 1798544397661,
           "r": 14.38
+        },
+        {
+          "t": 1798545369492,
+          "r": 14.38
         }
       ],
       "rate": 14.38,
@@ -321,9 +329,9 @@
         "cash"
       ],
       "source_url": "https://www.alfardanexchange.com/en/",
-      "source_ts": "2026-12-29T11:39:57.661Z",
-      "fetched_at": "2026-12-29T11:39:57.661Z",
-      "last_attempt_at": "2026-12-29T11:39:57.661Z",
+      "source_ts": "2026-12-29T11:56:09.492Z",
+      "fetched_at": "2026-12-29T11:56:09.492Z",
+      "last_attempt_at": "2026-12-29T11:56:09.492Z",
       "status": "live",
       "strikes": 0
     },
@@ -357,9 +365,13 @@
         {
           "t": 1798544405902,
           "r": 14.5624
+        },
+        {
+          "t": 1798545377157,
+          "r": 14.5412
         }
       ],
-      "rate": 14.5624,
+      "rate": 14.5412,
       "cash_rate": null,
       "fee_aed": 0,
       "fee_note": null,
@@ -369,9 +381,9 @@
         "bank"
       ],
       "source_url": "https://www.emiratesislamic.ae/en/foreign-currency/fx",
-      "source_ts": "2026-12-29T11:40:05.902Z",
-      "fetched_at": "2026-12-29T11:40:05.902Z",
-      "last_attempt_at": "2026-12-29T11:40:05.902Z",
+      "source_ts": "2026-12-29T11:56:17.157Z",
+      "fetched_at": "2026-12-29T11:56:17.157Z",
+      "last_attempt_at": "2026-12-29T11:56:17.157Z",
       "status": "live",
       "strikes": 0
     },
@@ -401,22 +413,26 @@
         {
           "t": 1798544408468,
           "r": 14.6
+        },
+        {
+          "t": 1798545380380,
+          "r": 14.59
         }
       ],
-      "rate": 14.6,
+      "rate": 14.59,
       "cash_rate": null,
       "fee_aed": 6,
       "fee_note": "ممكن تكون صفر حسب طريقة الدفع",
-      "promo_rate": 14.75,
+      "promo_rate": 14.74,
       "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
       "payout": [
         "bank",
         "cash"
       ],
       "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-egp-rate",
-      "source_ts": "2026-12-29T11:40:08.468Z",
-      "fetched_at": "2026-12-29T11:40:08.468Z",
-      "last_attempt_at": "2026-12-29T11:40:08.468Z",
+      "source_ts": "2026-12-29T11:56:20.380Z",
+      "fetched_at": "2026-12-29T11:56:20.380Z",
+      "last_attempt_at": "2026-12-29T11:56:20.380Z",
       "status": "live",
       "strikes": 0
     },
@@ -434,6 +450,10 @@
         {
           "t": 1798544410781,
           "r": 14.64383
+        },
+        {
+          "t": 1798545382791,
+          "r": 14.64383
         }
       ],
       "rate": 14.64383,
@@ -447,9 +467,9 @@
         "bank"
       ],
       "source_url": "https://botim.me/international-transfer/",
-      "source_ts": "2026-12-29T11:40:10.781Z",
-      "fetched_at": "2026-12-29T11:40:10.781Z",
-      "last_attempt_at": "2026-12-29T11:40:10.781Z",
+      "source_ts": "2026-12-29T11:56:22.791Z",
+      "fetched_at": "2026-12-29T11:56:22.791Z",
+      "last_attempt_at": "2026-12-29T11:56:22.791Z",
       "status": "live",
       "strikes": 0
     },
@@ -463,10 +483,10 @@
       ],
       "source_url": "https://luluexchange.com/currency-converter/aed-to-egp/",
       "source_ts": null,
-      "fetched_at": "2026-12-29T11:40:37.014Z",
-      "last_attempt_at": "2026-12-29T11:40:37.014Z",
+      "fetched_at": "2026-12-29T11:56:49.611Z",
+      "last_attempt_at": "2026-12-29T11:56:49.611Z",
       "status": "unavailable",
-      "strikes": 10
+      "strikes": 11
     }
   ]
 }
