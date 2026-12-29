@@ -39,7 +39,7 @@ const FEES = {
   alansari: { fee_aed: 0, fee_note: null },
   alfardan: { fee_aed: 0, fee_note: null },
   emiratesislamic: { fee_aed: 0, fee_note: null },
-  remitly: { fee_aed: 6, fee_note: 'أو 0 حسب طريقة الدفع' },
+  remitly: { fee_aed: 6, fee_note: 'ممكن تكون صفر حسب طريقة الدفع' },
   lulu: { fee_aed: 0, fee_note: null },
 };
 const MAX_STRIKES = 3;

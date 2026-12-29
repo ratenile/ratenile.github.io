@@ -75,7 +75,7 @@ async function boot() {
   $('#kTs').textContent = clock(p.source_ts);
   $('#kStatus').textContent = p.status === 'live' ? 'سعر حقيقي دلوقتي' : p.status === 'stale' ? 'سعر قديم محتفظين بيه' : 'مش متاح';
   $('#feeNote').textContent = p.fee_note
-    ? `ملاحظة الرسوم: ${p.fee_note}. بنحسب بالأسوأ عشان مانوعدكش بحاجة ممكن متوصلكش.`
+    ? `ملاحظة على الرسوم: ${p.fee_note}. بنحسب بالأسوأ عشان مانوعدكش بحاجة ممكن متوصلكش.`
     : (fee > 0 ? '' : 'المزوّد مش بينشر رسوم على التحويل من الفرع، فبنحسبها صفر.');
 
   if (p.source_url) {

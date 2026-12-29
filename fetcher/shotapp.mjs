@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core';
 const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
-const base='http://127.0.0.1:8765/';
+const base=process.env.SHOT_BASE||'http://127.0.0.1:8765/';
 const shot = async (url,w,h,dpr,name,actions) => {
   const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor:dpr, locale:'ar-AE' });
   const p = await ctx.newPage();
