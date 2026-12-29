@@ -44,6 +44,7 @@ const state = {
   fx: null,
   amount: 1000,
   target: 'EGP',
+  payout: 'EGP',        // payout currency for the destination (Egypt: EGP or USD)
   tab: 'conv',
   range: '24',
 };
@@ -71,6 +72,12 @@ function agoOf(iso) {
 }
 
 const isStale = (p) => p.status === 'stale';
+
+/* A destination can be paid in more than one currency (Egypt: EGP or USD).
+   The corridor key is "EGP" for the local currency and "EGPUSD" for the second. */
+const corridorKey = () => (state.payout && state.payout !== 'EGP' ? 'EGP' + state.payout : state.target);
+const shownCur = () => (state.payout && state.payout !== 'EGP' ? state.payout : state.target);
+const usesCorridor = () => corridorKey() !== 'EGP';
 
 /* ---------------- ranking ---------------- */
 function feeKnown(p) {
@@ -103,7 +110,25 @@ function renderConverter() {
 
   $('#totalOut').textContent = nfMoney.format(amount);
 
-  if (state.target !== 'EGP') {
+  if (usesCorridor()) {
+    const key = corridorKey();
+    const c = corridorOf(key);
+    const cur = shownCur();
+    const bestP = c && c.providers ? c.providers.filter((p) => p.rate && !isStale(p)).sort((a, b) => b.rate - a.rate)[0] : null;
+    if (bestP) {
+      $('#receive').innerHTML = `${nfMoney.format(amount * bestP.rate)} <small>${cur}</small>`;
+      $('#ratePill').innerHTML = `<span>أفضل سعر: 1 درهم = <b>${nfRate.format(bestP.rate)}</b> ${cur}</span>`;
+      $('#feeText').innerHTML = `${(window.rnI18n && window.rnI18n.L('highestToday')) || 'أعلى سعر النهارده'} <span>· ${nameOf(bestP.id)}</span>`;
+      const chipEl3 = $('#feeChip'); if (chipEl3) { chipEl3.textContent = ''; chipEl3.style.display = 'none'; }
+      const f = $('#bestFacts');
+      if (f) f.innerHTML = [
+        ['السعر', `${nfRate.format(bestP.rate)} ${cur} للدرهم`],
+        ['المصدر', nameOf(bestP.id)],
+        ['آخر تحديث', clockOf(bestP.source_ts)],
+        ['بيتحدّث', 'كل ربع ساعة'],
+      ].map(([k, v]) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+      return;
+    }
     const r = state.fx?.rates?.[state.target];
     if (r) {
       $('#receive').innerHTML = `${nfMoney.format(amount * r)} <small>${state.target}</small>`;
@@ -213,7 +238,7 @@ function renderCorridorTable(cur) {
 function renderTable() {
   const body = $('#tableBody');
   if (!body) return;
-  if (state.target !== 'EGP') { renderCorridorTable(state.target); return; }
+  if (usesCorridor()) { renderCorridorTable(corridorKey()); return; }
   const list = ranked();
   if (!list.length) {
     body.innerHTML = '<div class="tr"><div style="grid-column:1/-1;font-size:12px;color:#7C8079">الأسعار بتتحدّث دلوقتي — ارجع بعد دقيقة.</div></div>';
@@ -247,7 +272,7 @@ function renderTable() {
 function renderTable() {
   const body = $('#tableBody');
   if (!body) return;
-  if (state.target !== 'EGP') { renderCorridorTable(state.target); return; }
+  if (usesCorridor()) { renderCorridorTable(corridorKey()); return; }
   const list = ranked();
   if (!list.length) {
     body.innerHTML = '<div class="tr"><div style="grid-column:1/-1;font-size:12px;color:#7C8079">الأسعار بتتحدّث دلوقتي — ارجع بعد دقيقة.</div></div>';
@@ -569,8 +594,8 @@ function closePicker() {
 function paintCorridorNote() {
   const note = $('#corrNote'), table = $('#cmpTable');
   if (!note || !table) return;
-  const c = state.target === 'EGP' ? null : corridorOf(state.target);
-  if (state.target === 'EGP') {
+  const c = usesCorridor() ? corridorOf(corridorKey()) : null;
+  if (!usesCorridor()) {
     note.hidden = true; table.hidden = false;
   } else if (c && c.providers && c.providers.length) {
     note.hidden = true; table.hidden = false;
@@ -580,8 +605,20 @@ function paintCorridorNote() {
   }
 }
 
+function paintPaySeg() {
+  const seg = $('#paySeg');
+  if (!seg) return;
+  const show = state.target === 'EGP';
+  seg.hidden = !show;
+  const dc = $('#destCur');
+  if (dc) dc.textContent = shownCur();
+  if (!show) return;
+  seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.pay === (state.payout || 'EGP')));
+}
+
 function renderAll() {
   paintCorridorNote();
+  paintPaySeg();
   renderConverter();
   renderTable();
   drawChart();
@@ -600,6 +637,16 @@ function renderAll() {
 }
 
 /* ---------------- interactions ---------------- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('#paySeg button');
+  if (!b) return;
+  state.payout = b.dataset.pay;
+  paintPaySeg();
+  paintCorridorNote();
+  renderConverter();
+  renderTable();
+  if (window.rnI18n) window.rnI18n.apply();
+});
 function setTab(name) {
   state.tab = name;
   $$('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));

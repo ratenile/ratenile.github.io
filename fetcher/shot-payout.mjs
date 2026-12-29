@@ -1,0 +1,18 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:2, locale:'ar-AE' });
+const p = await ctx.newPage();
+const errs=[]; p.on('pageerror',e=>errs.push('ERR '+e.message));
+await p.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
+await p.waitForTimeout(900);
+console.log('seg visible (EGP):', await p.isVisible('#paySeg'));
+await p.screenshot({path:'/workspace/rmt/shots/payout-egp.png',fullPage:true});
+await p.click('#paySeg button[data-pay="USD"]');
+await p.waitForTimeout(700);
+await p.screenshot({path:'/workspace/rmt/shots/payout-usd.png',fullPage:true});
+await p.click('[data-tab="cmp"]'); await p.waitForTimeout(600);
+await p.screenshot({path:'/workspace/rmt/shots/payout-usd-cmp.png',fullPage:true});
+const txt = await p.evaluate(()=>document.body.innerText.slice(0,600));
+console.log(errs.length?errs[0]:'clean');
+console.log(txt.replace(/\n+/g,' | ').slice(0,400));
+await b.close();
