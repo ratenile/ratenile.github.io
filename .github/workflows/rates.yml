@@ -6,10 +6,6 @@ name: rates
 # repeated failures, so a broken page is never polled every run.
 
 on:
-  # GitHub's scheduler is best-effort and can delay a */15 run by 20+ minutes.
-  # We ask it every 5 minutes and skip the run unless the data is 12+ minutes old,
-  # so the effective refresh stays near 15 minutes and provider pages are still
-  # read at the polite rate the sources page promises.
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
@@ -28,33 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Skip if the data is still fresh
-        id: guard
-        run: |
-          python3 - <<'EOF'
-          import json, datetime, os, pathlib
-          p = pathlib.Path('data/rates.json')
-          if not p.exists():
-              print('no data yet — running')
-              open(os.environ['GITHUB_OUTPUT'], 'a').write('run=yes\n')
-              raise SystemExit
-          d = json.loads(p.read_text())
-          g = d.get('generated_at')
-          age = 999
-          if g:
-              t = datetime.datetime.fromisoformat(g.replace('Z', '+00:00'))
-              age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60
-          print(f'data age: {age:.1f} min')
-          open(os.environ['GITHUB_OUTPUT'], 'a').write('run=' + ('no' if age < 12 else 'yes') + '\n')
-          EOF
-
       - uses: actions/setup-node@v4
-        if: steps.guard.outputs.run == 'yes'
         with:
           node-version: '22'
 
       - name: Install fetcher deps
-        if: steps.guard.outputs.run == 'yes'
         working-directory: fetcher
         run: npm ci
 
@@ -62,7 +36,6 @@ jobs:
       # so nothing is downloaded here. Keeps the job to ~30s and avoids the
       # browser-download step that failed on this runner.
       - name: Locate Chrome
-        if: steps.guard.outputs.run == 'yes'
         run: |
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || echo /opt/google/chrome/chrome)"
           test -x "$CHROME" || { echo "no chrome binary found"; exit 1; }
@@ -70,14 +43,12 @@ jobs:
           echo "using $CHROME"
 
       - name: Fetch rates
-        if: steps.guard.outputs.run == 'yes'
         working-directory: fetcher
         env:
           PW_PACKAGE: playwright-core
         run: node fetch.mjs --out ../data/rates.json
 
       - name: Commit rates.json
-        if: steps.guard.outputs.run == 'yes'
         run: |
           git config user.name  "rates-bot"
           git config user.email "rates-bot@users.noreply.github.com"
@@ -87,7 +58,7 @@ jobs:
 
       # Optional: mirror to Cloudflare R2 when the secrets are set (spec §3).
       - name: Mirror to R2
-        if: ${{ steps.guard.outputs.run == 'yes' && secrets.R2_BUCKET != '' }}
+        if: ${{ env.R2_BUCKET != '' }}
         env:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
