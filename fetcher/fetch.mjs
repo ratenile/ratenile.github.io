@@ -81,8 +81,11 @@ async function main() {
     const page = await ctx.newPage();
     try {
       const r = await prov.fetchRate(page);
+      const hist = (p && Array.isArray(p.history) ? p.history.slice(-167) : []);
+      hist.push({ t: Date.now(), r: r.rate });
       results.push({
         id: prov.id,
+        history: hist,
         rate: r.rate,
         cash_rate: r.cash_rate ?? null,
         payout: r.payout || prov.payout,

@@ -32,6 +32,9 @@ const I18N = {
     'trend.title': 'سعر السوق — آخر ٧ أيام',
     'trend.low': 'أقل {v}',
     'trend.high': 'أعلى {v}',
+    'trend.market': 'سعر السوق',
+    'trend.best': 'أفضل عرض',
+    'trend.collecting': 'بيتجمّع',
     'foot.rights': 'RateNile · مقارنة أسعار تحويل الأموال',
     'foot.how': 'إزاي بنجيب الأسعار',
     'alert.title': 'نبّهني لما السعر يعلى',
@@ -88,6 +91,9 @@ const I18N = {
     'trend.title': 'Mid-market — last 7 days',
     'trend.low': 'Low {v}',
     'trend.high': 'High {v}',
+    'trend.market': 'Mid-market',
+    'trend.best': 'Best offer',
+    'trend.collecting': 'building',
     'foot.rights': 'RateNile · remittance rate comparison',
     'foot.how': 'How rates are sourced',
     'alert.title': 'Tell me when the rate rises',
@@ -145,6 +151,7 @@ const state = {
   data: null,
   offline: false,
   alert: null,
+  trendMode: 'market',
 };
 
 /* ---------------- prefs ---------------- */
@@ -381,9 +388,33 @@ function render() {
 
 /* ---------------- trend ---------------- */
 
+function bestOfferHistory() {
+  const provs = ((state.data && state.data.providers) || []).filter(
+    (p) => Array.isArray(p.history) && p.history.length >= 6 && p.rate
+  );
+  if (!provs.length) return null;
+  const best = provs.slice().sort((a, b) => b.rate - a.rate)[0];
+  return { name: best.name || (PROVIDERS[best.id] ? PROVIDERS[best.id][state.lang] : best.id), points: best.history.map((h) => ({ v: h.r })) };
+}
+
 function renderTrend() {
   const box = $('#trend');
-  const hist = state.data && state.data.market && state.data.market.history;
+  const market = state.data && state.data.market && state.data.market.history;
+  const best = bestOfferHistory();
+
+  const bestBtn = $('#trendBest');
+  if (bestBtn) {
+    bestBtn.disabled = !best;
+    bestBtn.title = best ? best.name : t('trend.collecting');
+    if (!best && state.trendMode === 'best') state.trendMode = 'market';
+    bestBtn.classList.toggle('is-on', state.trendMode === 'best');
+    $('#trendMarket').classList.toggle('is-on', state.trendMode !== 'best');
+    bestBtn.setAttribute('aria-selected', String(state.trendMode === 'best'));
+    $('#trendMarket').setAttribute('aria-selected', String(state.trendMode !== 'best'));
+  }
+
+  const useBest = state.trendMode === 'best' && best;
+  const hist = useBest ? best.points : (Array.isArray(market) ? market.map((p) => ({ v: p.v })) : null);
   if (!Array.isArray(hist) || hist.length < 8) { box.hidden = true; return; }
   box.hidden = false;
 
@@ -800,6 +831,8 @@ function init() {
   $('#tabConvert').addEventListener('click', () => switchView('convert'));
   wireConverter();
   $('#shareBtn').addEventListener('click', shareResult);
+  $('#trendMarket').addEventListener('click', () => { state.trendMode = 'market'; renderTrend(); });
+  $('#trendBest').addEventListener('click', () => { if (!$('#trendBest').disabled) { state.trendMode = 'best'; renderTrend(); } });
   wireInstall();
 
   applyLang();

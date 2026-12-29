@@ -92,7 +92,10 @@
 
       <section class="trend" id="trend" hidden aria-labelledby="trendTitle">
         <div class="trend-head">
-          <h3 id="trendTitle" data-i18n="trend.title">سعر السوق — آخر ٧ أيام</h3>
+          <div class="trend-switch" role="tablist" aria-label="الرسم">
+            <button class="trend-tab is-on" id="trendMarket" role="tab" aria-selected="true" data-i18n="trend.market">سعر السوق</button>
+            <button class="trend-tab" id="trendBest" role="tab" aria-selected="false" data-i18n="trend.best">أفضل عرض</button>
+          </div>
           <span class="trend-now num" id="trendNow"></span>
         </div>
         <div class="trend-chart" id="trendChart" role="img" aria-label="سعر السوق آخر 7 أيام"></div>
