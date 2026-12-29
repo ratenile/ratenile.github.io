@@ -9,15 +9,23 @@ const LS_TAB = 'ratenile.tab.v1';
 const POLL_MS = 5 * 60 * 1000;
 
 const NAMES = {
-  alansari: { ar: 'الأنصاري للصرافة', tag: 'صرافة', icon: 'ex' },
-  alfardan: { ar: 'الفردان للصرافة', tag: 'صرافة', icon: 'ex' },
-  emiratesislamic: { ar: 'بنك الإمارات الإسلامي', tag: 'بنك', icon: 'bank' },
-  remitly: { ar: 'Remitly', tag: 'تطبيق تحويل', icon: 'ex' },
-  botim: { ar: 'بوتيم', tag: 'تطبيق تحويل', icon: 'ex' },
-  lulu: { ar: 'لولو للصرافة', tag: 'صرافة', icon: 'ex' },
+  alansari: { ar: 'الأنصاري للصرافة', en: 'Al Ansari Exchange', tag: 'صرافة', icon: 'ex' },
+  alfardan: { ar: 'الفردان للصرافة', en: 'Al Fardan Exchange', tag: 'صرافة', icon: 'ex' },
+  emiratesislamic: { ar: 'بنك الإمارات الإسلامي', en: 'Emirates Islamic', tag: 'بنك', icon: 'bank' },
+  remitly: { ar: 'Remitly', en: 'Remitly', tag: 'تطبيق تحويل', icon: 'ex' },
+  botim: { ar: 'بوتيم', en: 'BOTIM', tag: 'تطبيق تحويل', icon: 'ex' },
+  lulu: { ar: 'لولو للصرافة', en: 'LuLu Exchange', tag: 'صرافة', icon: 'ex' },
+};
+const nameOf = (id) => {
+  const n = NAMES[id];
+  if (!n) return id;
+  const lang = window.rnI18n ? window.rnI18n.lang() : 'ar';
+  return lang === 'ar' ? n.ar : (n.en || n.ar);
 };
 const PAYOUT_AR = { bank: 'تحويل بنكي', cash: 'كاش', wallet: 'محفظة', app: 'تطبيق' };
 const PAYOUT_SHORT = { bank: 'بنكي', cash: 'كاش', wallet: 'محفظة', app: 'تطبيق' };
+const PAYOUT_EN = { bank: 'Bank', cash: 'Cash', wallet: 'Wallet', app: 'App' };
+const payoutLabel = (k) => (window.rnI18n && window.rnI18n.lang() !== 'ar' ? (PAYOUT_EN[k] || k) : (PAYOUT_SHORT[k] || k));
 
 const ICON = {
   bank: '<svg viewBox="0 0 24 24" fill="none" stroke="#0B0C0E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 3.5 8h17L12 3.5Z"/><path d="M6.5 11v5.5M12 11v5.5M17.5 11v5.5"/><path d="M3.5 20h17"/></svg>',
@@ -124,11 +132,15 @@ function renderConverter() {
     return;
   }
 
-  $('#receive').innerHTML = `${nfMoney.format(amount * best.rate)} <small>جنيه</small>`;
+  $('#receive').innerHTML = `${nfMoney.format(amount * best.rate)} <small>${isEn() ? 'EGP' : 'جنيه'}</small>`;
+  const bestWord = (window.rnI18n && window.rnI18n.L('bestRate')) || 'أفضل سعر';
+  const perAed = (window.rnI18n && window.rnI18n.lang() !== 'ar') ? 'AED =' : 'درهم =';
   $('#ratePill').innerHTML =
-    `<span>أفضل سعر: 1 درهم = <b>${nfRate.format(best.rate)}</b> جنيه</span>` +
+    `<span>${bestWord}: 1 ${perAed} <b>${nfRate.format(best.rate)}</b> ${(window.rnI18n && window.rnI18n.lang() !== 'ar') ? 'EGP' : 'جنيه'}</span>` +
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 12.6v-.2"/></svg>`;
-  $('#feeText').innerHTML = `أعلى سعر النهارده <span>· ${NAMES[best.id]?.ar || best.id}</span>`;
+  const T = window.rnI18n;
+  const head = T ? (T.L('highestToday') || 'أعلى سعر النهارده') : 'أعلى سعر النهارده';
+  $('#feeText').innerHTML = `${head} <span>· ${nameOf(best.id)}</span>`;
   const chipEl = $('#feeChip');
   if (chipEl) { chipEl.textContent = ''; chipEl.style.display = 'none'; }
 
@@ -176,14 +188,14 @@ function renderCorridorTable(cur) {
   const top = rows.find((p) => !p.stale) || null;
   body.innerHTML = rows.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
-    const pays = (p.payout || []).map((k) => PAYOUT_SHORT[k] || k).join(' · ');
-    const tag = p === top ? '<span class="badge">الأفضل</span>' : '';
+    const pays = (p.payout || []).map((k) => payoutLabel(k)).join(' · ');
+    const tag = p === top ? `<span class="badge">${isEn() ? 'Best' : 'الأفضل'}</span>` : '';
     return `
       <a class="tr${p === top ? ' best' : (p.stale ? ' down' : '')}" href="${p.source_url || '#'}" target="_blank" rel="noopener">
         <div class="who">
           <div class="av">${ICON[n.icon] || ICON.ex}</div>
           <div>
-            <div class="nm">${n.ar}${tag}</div>
+            <div class="nm">${nameOf(p.id)}${tag}</div>
             <div class="tg">${pays || n.tag} · ${clockOf(p.source_ts)}</div>
           </div>
         </div>
@@ -210,15 +222,15 @@ function renderTable() {
   const top = bestOf(list);
   body.innerHTML = list.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
-    const pays = (p.payout || []).map((k) => PAYOUT_SHORT[k] || k).join(' · ');
-    const tag = p === top ? '<span class="badge">الأفضل</span>' : '';
+    const pays = (p.payout || []).map((k) => payoutLabel(k)).join(' · ');
+    const tag = p === top ? `<span class="badge">${isEn() ? 'Best' : 'الأفضل'}</span>` : '';
     return `
       <a class="tr${p === top ? ' best' : (p.stale ? ' down' : '')}" href="./provider.html?id=${encodeURIComponent(p.id)}">
         <div class="who">
           <div class="av">${ICON[n.icon] || ICON.ex}</div>
           <div>
-            <div class="nm">${n.ar}${tag}</div>
-            <div class="tg">${clockOf(p.source_ts)}${p.stale ? ' · قديم' : ''}${pays ? ' · ' + pays : ''}</div>
+            <div class="nm">${nameOf(p.id)}${tag}</div>
+            <div class="tg">${clockOf(p.source_ts)}${p.stale ? (isEn() ? ' · stale' : ' · قديم') : ''}${pays ? ' · ' + pays : ''}</div>
           </div>
         </div>
         <div class="num">${nfRate.format(p.rate)}</div>
@@ -244,16 +256,16 @@ function renderTable() {
   const top = bestOf(list);
   body.innerHTML = list.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
-    const pays = (p.payout || []).map((k) => PAYOUT_SHORT[k] || k).join(' · ');
+    const pays = (p.payout || []).map((k) => payoutLabel(k)).join(' · ');
     const cls = p === top ? ' best' : '';
-    const tag = (p === top && !p.stale) ? '<span class="badge">الأفضل</span>' : '';
+    const tag = (p === top && !p.stale) ? `<span class="badge">${isEn() ? 'Best' : 'الأفضل'}</span>` : '';
     return `
       <a class="tr${cls}${p.stale ? ' down' : ''}" href="./provider.html?id=${encodeURIComponent(p.id)}">
         <div class="who">
           <div class="av">${ICON[n.icon] || ICON.ex}</div>
           <div>
-            <div class="nm">${n.ar}${tag}</div>
-            <div class="tg">${clockOf(p.source_ts)}${p.stale ? ' · قديم' : ''}${pays ? ' · ' + pays : ''}</div>
+            <div class="nm">${nameOf(p.id)}${tag}</div>
+            <div class="tg">${clockOf(p.source_ts)}${p.stale ? (isEn() ? ' · stale' : ' · قديم') : ''}${pays ? ' · ' + pays : ''}</div>
           </div>
         </div>
         <div class="num">${nfRate.format(p.rate)}</div>
@@ -262,8 +274,13 @@ function renderTable() {
   const note = $('#cmpNote');
   if (note) {
     const missing = (state.data?.providers || []).filter((p) => !p.rate);
-    const bits = ['الترتيب بالسعر الأعلى. الرسوم بتختلف من مزوّد للتاني وبتلاقيها في صفحة كل مزوّد.'];
-    if (missing.length) bits.push(`${missing.map((p) => NAMES[p.id]?.ar || p.id).join(' و ')} مش لاقيين سعرهم دلوقتي، فمش بنحطهم.`);
+    const T = window.rnI18n;
+    const bits = [T ? (T.L('noteRank') || 'الترتيب بالسعر الأعلى. الرسوم بتختلف من مزوّد للتاني وبتلاقيها في صفحة كل مزوّد.') : 'الترتيب بالسعر الأعلى. الرسوم بتختلف من مزوّد للتاني وبتلاقيها في صفحة كل مزوّد.'];
+    if (missing.length) {
+      const names = missing.map((p) => nameOf(p.id)).join((window.rnI18n && window.rnI18n.lang() !== 'ar') ? ', ' : ' و ');
+      const live = T && T.L('noteMissing', names);
+      bits.push(live || `${names} مش لاقيين سعرهم دلوقتي، فمش بنحطهم.`);
+    }
     note.textContent = bits.join(' ');
   }
 }
@@ -405,6 +422,13 @@ const COUNTRIES = {
   THB: ['تايلاند', '🇹🇭', 'TH'], MYR: ['ماليزيا', '🇲🇾', 'MY'], SGD: ['سنغافورة', '🇸🇬', 'SG'], HKD: ['هونج كونج', '🇭🇰', 'HK'],
 };
 const curNameAr = (c) => (typeof CUR_AR !== 'undefined' && CUR_AR[c]) || c;
+const isEn = () => !!(window.rnI18n && window.rnI18n.lang() !== 'ar');
+let CUR_EN = null;
+try {
+  const dn = new Intl.DisplayNames(['en'], { type: 'currency' });
+  CUR_EN = (c) => { try { return dn.of(c) || c; } catch (e) { return c; } };
+} catch (e) { CUR_EN = (c) => c; }
+const curName = (c) => (isEn() ? CUR_EN(c) : curNameAr(c));
 const countryName = (c) => (typeof CUR_COUNTRY_AR !== 'undefined' && CUR_COUNTRY_AR[c])
   || (COUNTRIES[c] || [c, '🌍'])[0];
 const countryFlag = (c) => (COUNTRIES[c] || [c, '🌍'])[1];
@@ -412,7 +436,7 @@ const countryFlag = (c) => (COUNTRIES[c] || [c, '🌍'])[1];
 function paintDest() {
   const t = state.target;
   const lbl = $('#destLabel'), flag = $('#destFlag'), cur = $('#destCur'), pay = $('#payFlag');
-  if (lbl) lbl.textContent = countryName(t);
+  if (lbl) lbl.textContent = isEn() ? t : countryName(t);
   if (cur) cur.textContent = t;
   if (flag) {
     flag.className = t === 'EGP' ? 'flag eg' : 'flag';
@@ -505,14 +529,14 @@ function openPicker() {
   const codes = pickerCodes().sort((a, b) => {
     if (a === 'EGP') return -1;
     if (b === 'EGP') return 1;
-    return coll.compare(norm(countryName(a)), norm(countryName(b)));
+    return coll.compare(norm(isEn() ? curName(a) : countryName(a)), norm(isEn() ? curName(b) : countryName(b)));
   });
   list.innerHTML = codes.map((c) => `
     <button class="crow${c === state.target ? ' on' : ''}" type="button" data-cur="${c}">
       ${flagHtml(c)}
       <span class="nm">
-        <span class="cur-name">${curNameAr(c)}</span>
-        <span class="cur-country">${countryName(c)}</span>
+        <span class="cur-name">${curName(c)}</span>
+        <span class="cur-country">${isEn() ? c : countryName(c)}</span>
       </span>
       <span class="cur">${c}</span>
       <span class="tick">${c === state.target ? '✓' : ''}</span>
@@ -565,9 +589,15 @@ function renderAll() {
   const gen = state.data?.generated_at;
   const foot = $('#footLine');
   if (foot && gen) {
-    foot.textContent = `الأسعار استرشادية وبتتغير خلال اليوم · آخر قراءة ${clockOf(gen)} (${agoOf(gen)}) · أكّد السعر مع المزوّد قبل ما تبعت.`;
+    const T = window.rnI18n;
+    const agoTxt = isEn()
+      ? (() => { const m = Math.round((Date.now() - Date.parse(gen)) / 60000); return m < 1 ? 'just now' : `${m} min ago`; })()
+      : agoOf(gen);
+    const live = T && T.L('foot', clockOf(gen), agoTxt);
+    foot.textContent = live || `الأسعار استرشادية وبتتغير خلال اليوم · آخر قراءة ${clockOf(gen)} (${agoOf(gen)}) · أكّد السعر مع المزوّد قبل ما تبعت.`;
   }
   checkAlert();
+  if (window.rnI18n) window.rnI18n.apply();
 }
 
 /* ---------------- interactions ---------------- */
