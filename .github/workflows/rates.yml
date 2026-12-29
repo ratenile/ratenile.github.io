@@ -47,7 +47,7 @@ jobs:
       - name: Fetch rates
         working-directory: fetcher
         env:
-          PW_PACKAGE: playwright
+          PW_PACKAGE: playwright-core
         run: node fetch.mjs --out ../data/rates.json
 
       - name: Commit rates.json
