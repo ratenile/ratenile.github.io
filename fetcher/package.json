@@ -6,6 +6,6 @@
     "fetch": "node fetch.mjs"
   },
   "dependencies": {
-    "playwright-core": "1.55.0"
+    "playwright": "1.55.0"
   }
 }

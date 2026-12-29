@@ -32,10 +32,11 @@ jobs:
 
       - name: Install fetcher deps
         working-directory: fetcher
-        run: |
-          npm ci
-          npm i playwright@1.55.0 --no-save
-          npx playwright install --with-deps chromium
+        run: npm ci
+
+      - name: Install chromium
+        working-directory: fetcher
+        run: npx playwright install --with-deps chromium
 
       - name: Fetch rates
         working-directory: fetcher
