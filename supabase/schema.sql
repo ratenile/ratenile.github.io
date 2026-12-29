@@ -1,6 +1,3 @@
--- RateNile: profiles with row-level security.
--- One row per signed-in person, readable and writable only by its owner.
-
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   display_name text check (char_length(display_name) <= 60),
@@ -29,7 +26,6 @@ drop policy if exists "delete own profile" on public.profiles;
 create policy "delete own profile" on public.profiles
   for delete to authenticated using (auth.uid() = id);
 
--- Every new sign-in gets a profile row, filled from the email only.
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -49,7 +45,6 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- Deleting your own account: removes the sign-in record and, by cascade, the profile.
 create or replace function public.delete_my_account()
 returns void
 language plpgsql
@@ -64,5 +59,5 @@ begin
 end;
 $$;
 
-revoke all on function public.delete_my_account() from public, anon;
+revoke all on function public.delete_my_account() from public;
 grant execute on function public.delete_my_account() to authenticated;
