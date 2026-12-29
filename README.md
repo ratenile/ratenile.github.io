@@ -1,4 +1,4 @@
-# تحويل — AED→EGP rate comparison
+# RateNile — AED→EGP rate comparison
 
 Arabic-first remittance rate comparison for Egyptians in the Gulf. Static web app,
 hourly rate pipeline, Android wrapper later.
