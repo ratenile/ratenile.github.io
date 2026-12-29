@@ -76,25 +76,27 @@ async function boot() {
 
   $('#pName').textContent = NAMES[p.id] || p.id;
   $('#pMeta').textContent = p.rate
-    ? (EN()
-        ? `${p.status === 'stale' ? 'Last known rate' : 'Updated'} ${clock(p.source_ts)} · source: their official page`
-        : `${p.status === 'stale' ? 'آخر سعر معروف' : 'محدّث'} ${clock(p.source_ts)} · المصدر صفحتهم الرسمية`)
+    ? ((window.rnI18n && window.rnI18n.L(p.status === 'stale' ? 'staleUpd' : 'upd', clock(p.source_ts)))
+        || `${p.status === 'stale' ? 'آخر سعر معروف' : 'محدّث'} ${clock(p.source_ts)} · المصدر صفحتهم الرسمية`)
     : (EN() ? "We can't read their rate right now" : 'مش لاقيين سعره دلوقتي');
   $('#pRate').textContent = p.rate ? nfRate.format(p.rate) : '—';
-  $('#pPayout').innerHTML = (p.payout || []).map((k) => `<span>${(EN() ? PAYOUT_EN[k] : PAYOUT_AR[k]) || k}</span>`).join('');
+  const payKey = { bank: 'payBank', cash: 'payCash', wallet: 'payWallet', app: 'payApp' };
+  $('#pPayout').innerHTML = (p.payout || []).map((k) => {
+    const loc = window.rnI18n && window.rnI18n.L(payKey[k]);
+    return `<span>${loc || PAYOUT_AR[k] || k}</span>`;
+  }).join('');
 
   $('#kRate').textContent = p.rate ? nfRate.format(p.rate) : '—';
   $('#kFee').textContent = fee > 0 ? `${nf0.format(fee)} ${EN() ? 'AED' : 'درهم'}` : (EN() ? 'None' : 'بدون رسوم');
   $('#kPayout').textContent = payout ? `${nfMoney.format(payout)} ${EN() ? 'EGP' : 'جنيه'}` : '—';
   $('#kTs').textContent = clock(p.source_ts);
-  $('#kStatus').textContent = EN()
-    ? (p.status === 'live' ? 'Live rate now' : p.status === 'stale' ? 'Old rate, kept' : 'Unavailable')
-    : (p.status === 'live' ? 'سعر حقيقي دلوقتي' : p.status === 'stale' ? 'سعر قديم محتفظين بيه' : 'مش متاح');
-  $('#feeNote').textContent = EN()
-    ? (p.fee_status === 'confirmed'
-        ? "Fee read from the provider's own page. We assume the worst so we don't promise an amount you may not get."
-        : (p.fee_note ? 'The provider does not publish this fee; it can change with the payment method.' : 'This provider publishes no transfer fee, so we count it as zero.'))
-    : (p.fee_note
+  const stKey = p.status === 'live' ? 'stLive' : p.status === 'stale' ? 'stStale' : 'stUnavail';
+  $('#kStatus').textContent = (window.rnI18n && window.rnI18n.L(stKey))
+    || (p.status === 'live' ? 'سعر حقيقي دلوقتي' : p.status === 'stale' ? 'سعر قديم محتفظين بيه' : 'مش متاح');
+  const L = (k) => (window.rnI18n && window.rnI18n.L(k)) || null;
+  const feeLocalised = p.fee_status === 'confirmed' ? L('feeConfirmed') : (p.fee_note ? L('feeUnknown') : L('feeZero'));
+  $('#feeNote').textContent = feeLocalised
+    || (p.fee_note
         ? `ملاحظة على الرسوم: ${p.fee_note}. بنحسب بالأسوأ عشان مانوعدكش بحاجة ممكن متوصلكش.`
         : (fee > 0 ? '' : 'المزوّد مش بينشر رسوم على التحويل من الفرع، فبنحسبها صفر.'));
 
