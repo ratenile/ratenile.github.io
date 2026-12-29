@@ -173,16 +173,17 @@ function renderConverter() {
   const facts = $('#bestFacts');
   if (facts) {
     const r = state.fx?.rates?.[state.target];
+    const tr = (k) => (window.rnI18n && window.rnI18n.t ? window.rnI18n.t(k) : k);
     const bits = state.target === 'EGP' ? [
-      ['السعر', `${nfRate.format(best.rate)} جنيه للدرهم`],
-      ['المصدر', NAMES[best.id]?.ar || best.id],
-      ['آخر تحديث', clockOf(best.source_ts)],
-      ['بيتحدّث', 'تلقائيًا خلال اليوم'],
+      [tr('السعر'), `${nfRate.format(best.rate)} ${tr('جنيه للدرهم')}`],
+      [tr('المصدر'), nameOf(best.id)],
+      [tr('آخر تحديث'), clockOf(best.source_ts)],
+      [tr('بيتحدّث'), tr('تلقائيًا خلال اليوم')],
     ] : [
-      ['اللي هيوصلك', r ? `${nfMoney.format(amount * r)} ${state.target}` : '—'],
-      ['سعر السوق', r ? `${nfRate.format(r)} ${state.target} للدرهم` : '—'],
-      ['المصدر', 'سعر مرجعي بين البنوك'],
-      ['بيتحدّث', 'مرة في اليوم'],
+      [tr('اللي هيوصلك'), r ? `${nfMoney.format(amount * r)} ${state.target}` : '—'],
+      [tr('سعر السوق'), r ? `${nfRate.format(r)} ${state.target} ${tr('للدرهم')}` : '—'],
+      [tr('المصدر'), tr('سعر مرجعي بين البنوك')],
+      [tr('بيتحدّث'), tr('مرة في اليوم')],
     ];
     facts.innerHTML = bits.map(([k, v]) =>
       `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
