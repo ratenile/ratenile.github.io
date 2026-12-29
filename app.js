@@ -51,7 +51,14 @@ const state = {
 
 /* ---------------- helpers ---------------- */
 const parseAmount = (v) => {
-  const n = parseFloat(String(v).replace(/[^\d.]/g, ''));
+  // Arabic and Persian keyboards send their own digits, and Arabic uses U+066B
+  // as the decimal separator. Normalise before reading the number.
+  let t = String(v)
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/[\u066B]/g, '.')
+    .replace(/[\u066C,\s\u00A0\u202F]/g, '');
+  const n = parseFloat(t.replace(/[^\d.]/g, ''));
   return isFinite(n) && n > 0 ? n : 0;
 };
 
@@ -793,7 +800,7 @@ function bind() {
    daily reference table the pipeline already ships, and say so. */
 const FX_API = 'https://api.fxratesapi.com/latest?base=USD';
 const FX_TTL = 60000;
-const fx = { live: null, at: 0, from: 'USD', to: 'AED', amount: 1000, busy: false };
+const fx = { live: null, at: 0, from: 'AED', to: 'EGP', amount: 1000, busy: false };
 
 const fxPopular = ['USD','AED','EGP','EUR','GBP','SAR','INR','PKR','PHP','BDT','LKR','NPR','IDR','KWD','QAR','OMR','BHD','JOD','TRY','CNY','JPY','CAD','AUD','CHF','SEK','NOK','DKK','PLN','RUB','ZAR','NGN','KES','MAD','TND','DZD','SGD','HKD','MYR','THB','BRL','MXN'];
 

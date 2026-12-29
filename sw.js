@@ -1,7 +1,7 @@
 /* RateNile — offline shell.
    v3: navigations are network-first, so a new deploy shows up on the next open
    instead of being served from an old cache. Old caches are dropped on activate. */
-const CACHE = 'ratenile-v5';
+const CACHE = 'ratenile-v6';
 const ASSETS = ['./', './index.html', './provider.html', './sources.html', './business.html', './link.html', './widget.html', './styles.css', './app.js', './i18n.js', './provider.js', './currencies.js', './install.js', './icon.svg', './brand/icon-192.png', './brand/icon-512.png', './manifest.webmanifest', './fonts/plex-local.css'];
 
 self.addEventListener('install', (e) => {
