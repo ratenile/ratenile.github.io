@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const ctx = await b.newContext({ viewport:{width:390,height:844}, locale:'ar-AE' });
+const p = await ctx.newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
+await p.waitForTimeout(700);
+await p.click('[data-tab="help"]');
+await p.click('#suggType button[data-t="شكوى"]');
+await p.fill('#suggText','سعر الأنصاري عندكم مش زي فرعهم في ديرة.');
+await p.fill('#suggContact','+971500000000');
+await p.waitForTimeout(300);
+console.log('MAIL:', (await p.getAttribute('#suggMail','href')).slice(0,160));
+const wa = await p.getAttribute('#suggWa','href');
+console.log('WA:', wa.slice(0,200));
+console.log('note:', (await p.textContent('#suggNote')).slice(0,60), '| errors:', errs.slice(0,2));
+await b.close();

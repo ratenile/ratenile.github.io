@@ -419,14 +419,106 @@ function fillTargets() {
   paintDest();
 }
 
+function flagHtml(cur) {
+  return cur === 'EGP'
+    ? '<div class="flag eg"></div>'
+    : `<div class="flag"><span class="em code">${(COUNTRIES[cur] || ['', '', cur.slice(0, 2)])[2]}</span></div>`;
+}
+
+function pickerCodes() {
+  const rates = Object.keys(state.fx?.rates || {});
+  const set = new Set(['EGP', ...rates]);
+  return [...set];
+}
+
+/* suggestions / complaints: compose once, send by email or WhatsApp */
+function bindSuggestions() {
+  const type = $('#suggType');
+  const text = $('#suggText');
+  const contact = $('#suggContact');
+  const mail = $('#suggMail');
+  const wa = $('#suggWa');
+  const note = $('#suggNote');
+  if (!type || !text || !mail || !wa) return;
+
+  let kind = 'اقتراح';
+  type.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-t]');
+    if (!b) return;
+    kind = b.dataset.t;
+    type.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+  });
+
+  const compose = () => {
+    const msg = (text.value || '').trim();
+    const who = (contact.value || '').trim();
+    return [
+      `${kind} من RateNile`,
+      '',
+      msg,
+      who ? `\nمن: ${who}` : '',
+      `\nالصفحة: ${location.href}`,
+      `الوقت: ${new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dubai' })}`,
+    ].filter(Boolean).join('\n');
+  };
+
+  const refresh = () => {
+    const msg = compose();
+    mail.href = `mailto:Ratenile@outlook.com?subject=${encodeURIComponent(`RateNile — ${kind}`)}&body=${encodeURIComponent(msg)}`;
+    wa.href = `https://wa.me/971561260125?text=${encodeURIComponent(msg).replace(/%20/g, '+')}`;
+    const empty = !(text.value || '').trim();
+    note.classList.toggle('warn', empty);
+    note.textContent = empty
+      ? 'اكتب رسالتك الأول، وبعدين اختار تبعت على الإيميل ولا واتساب.'
+      : 'الزرار بيفتح تطبيق الإيميل أو واتساب عندك والرسالة جاهزة — إنت اللي بتدوس إرسال.';
+  };
+
+  [text, contact].forEach((el) => el.addEventListener('input', refresh));
+  [mail, wa].forEach((a) => a.addEventListener('click', (e) => {
+    if (!(text.value || '').trim()) { e.preventDefault(); refresh(); text.focus(); }
+  }));
+  refresh();
+}
+
 function openPicker() {
-  const s = $('#target');
-  if (!s) return;
-  try {
-    if (typeof s.showPicker === 'function') { s.showPicker(); return; }
-  } catch {}
-  s.focus();
-  s.click();
+  const sheet = $('#countrySheet');
+  const list = $('#countryList');
+  if (!sheet || !list) return;
+  const codes = pickerCodes().sort((a, b) => {
+    if (a === 'EGP') return -1;
+    if (b === 'EGP') return 1;
+    return countryName(a).localeCompare(countryName(b), 'ar');
+  });
+  list.innerHTML = codes.map((c) => `
+    <button class="crow${c === state.target ? ' on' : ''}" type="button" data-cur="${c}">
+      ${flagHtml(c)}
+      <span class="nm">${countryName(c)}</span>
+      <span class="cur">${c}</span>
+      <span class="tick">${c === state.target ? '✓' : ''}</span>
+    </button>`).join('');
+  list.querySelectorAll('.crow').forEach((b) => {
+    b.addEventListener('click', () => {
+      const cur = b.dataset.cur;
+      closePicker();
+      if (cur === state.target) return;
+      state.target = cur;
+      const sel = $('#target');
+      if (sel) sel.value = cur;
+      paintDest();
+      renderConverter();
+      paintCorridorNote();
+      renderTable();
+    });
+  });
+  sheet.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closePicker() {
+  const sheet = $('#countrySheet');
+  if (!sheet) return;
+  sheet.hidden = true;
+  document.body.style.overflow = '';
 }
 
 function paintCorridorNote() {
@@ -464,6 +556,7 @@ function setTab(name) {
   $$('.panel').forEach((p) => p.classList.toggle('on', p.id === `p-${name}`));
   try { localStorage.setItem(LS_TAB, name); } catch {}
   if (name === 'chart') drawChart();
+  if (name === 'cmp') { paintCorridorNote(); renderTable(); }
 }
 
 function bind() {
@@ -479,12 +572,24 @@ function bind() {
   });
 
   $('#payFlag')?.addEventListener('click', openPicker);
+  bindSuggestions();
+  $('#brandHome')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    setTab('conv');
+    closePicker();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  $('#destRow')?.addEventListener('click', openPicker);
+  $('#destRow')?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
+  $('#countrySheet')?.addEventListener('click', (e) => { if (e.target.dataset.close) closePicker(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePicker(); });
 
   $('#target').addEventListener('change', (e) => {
     state.target = e.target.value;
     paintDest();
     renderConverter();
     paintCorridorNote();
+    renderTable();
   });
 
   $$('.tabs button').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
@@ -505,6 +610,7 @@ function bind() {
       paintDest();
       renderConverter();
       paintCorridorNote();
+      renderTable();
     }
   }));
 

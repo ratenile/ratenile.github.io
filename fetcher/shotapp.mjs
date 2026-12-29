@@ -23,5 +23,7 @@ await shot('index.html',390,844,2,'app-help-open-mobile', async(p)=>{ await p.cl
 await shot('index.html',390,844,2,'app-dest-mobile', async(p)=>{ await p.selectOption('#target','SAR'); await p.waitForTimeout(500); });
 await shot('index.html',390,844,2,'app-dest-cmp-mobile', async(p)=>{ await p.selectOption('#target','SAR'); await p.waitForTimeout(300); await p.click('[data-tab="cmp"]'); await p.waitForTimeout(400); });
 await shot('index.html',390,844,2,'app-corr-in-mobile', async(p)=>{ await p.selectOption('#target','INR'); await p.waitForTimeout(300); await p.click('[data-tab="cmp"]'); await p.waitForTimeout(500); });
+await shot('index.html',390,844,2,'app-picker-mobile', async(p)=>{ await p.click('#destRow'); await p.waitForTimeout(500); });
+await shot('index.html',390,844,2,'app-sugg-mobile', async(p)=>{ await p.click('[data-tab="help"]'); await p.waitForTimeout(300); await p.fill('#suggText','سعر الأنصاري عندكم مش زي فرعهم في ديرة، النهاردة الصبح.'); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#suggCard').scrollIntoView({block:'center'})); await p.waitForTimeout(300); });
 await shot('provider.html?id=remitly',390,844,2,'app-provider-mobile');
 await b.close();

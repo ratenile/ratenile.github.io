@@ -252,3 +252,43 @@ svg.chart{width:100%;height:190px;display:block;overflow:visible}
 .tr.ind .num{color:#4A4F48}
 .fx{font-size:10.5px;font-weight:600;color:#8A6A2A;background:#F6EBD3;border-radius:6px;padding:2px 6px;white-space:nowrap}
 .tr.down{opacity:.72}
+
+/* ---------- country sheet ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.csheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.csheet[hidden]{display:none}
+.csheet-bg{position:absolute;inset:0;background:rgba(11,12,14,.55);backdrop-filter:blur(2px)}
+.csheet-panel{position:relative;width:100%;max-width:560px;background:var(--paper);border-radius:22px 22px 0 0;
+  max-height:78vh;display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(0,0,0,.28);
+  animation:csheet-in .18s ease-out}
+@keyframes csheet-in{from{transform:translateY(18px);opacity:.7}to{transform:none;opacity:1}}
+.csheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;
+  border-bottom:1px solid var(--line)}
+.csheet-head .t{font-size:15px;font-weight:700}
+.csheet-x{border:0;background:#EDEAE0;width:30px;height:30px;border-radius:50%;font-size:13px;cursor:pointer;color:#3C403A}
+.csheet-list{overflow:auto;padding:8px 10px 18px}
+.crow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;text-align:start;
+  padding:11px 10px;border-radius:14px;cursor:pointer;font-family:inherit}
+.crow:hover{background:#EFECE2}
+.crow.on{background:#EFECE2}
+.crow .nm{flex:1;font-size:14px;font-weight:600;color:var(--ink)}
+.crow .cur{font-size:12px;font-weight:700;color:#6C7269;direction:ltr;background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:3px 8px}
+.crow .tick{width:16px;color:var(--gold-deep);font-weight:700;font-size:14px}
+
+/* ---------- suggestions ---------- */
+.suggcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px}
+.sc-t{font-size:15px;font-weight:700;margin-bottom:5px}
+.sc-s{font-size:12px;line-height:1.8;color:var(--muted);margin-bottom:14px}
+.chips{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+.chips button{font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);
+  background:#FAF8F2;color:#4A4F48;cursor:pointer;font-family:inherit}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sc-l{display:block;font-size:12.5px;font-weight:600;color:#3C403A;margin:12px 0 6px}
+.suggcard textarea,.suggcard input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;
+  font-size:14px;font-family:inherit;background:#FAF8F2;resize:vertical}
+.suggcard textarea:focus,.suggcard input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.suggcard .rowbtns{display:flex;gap:8px;margin-top:14px}
+.suggcard .rowbtns .cta{margin-top:0;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.sc-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:10px}
+.sc-note.warn{color:#8A3A2A}

@@ -17,7 +17,7 @@
 <header class="hero">
   <div class="wrap">
     <nav class="nav">
-      <a class="brand" href="./index.html"><i></i>RateNile</a>
+      <a class="brand" id="brandHome" href="./index.html"><i></i>RateNile</a>
       <div class="right">
         <a class="pill" href="./link.html">نزّل التطبيق</a>
         <a class="pill" href="./sources.html" style="background:transparent;color:#fff;border:1px solid #2A2C30">مصادر</a>
@@ -46,16 +46,16 @@
       <span id="feeText">بنقرا الأسعار…</span>
     </div>
 
-    <label class="row destrow">
+    <div class="row destrow" id="destRow" role="button" tabindex="0" aria-haspopup="dialog">
       <div class="top">
         <div class="flag eg" id="destFlag"></div>
         <div class="dest" id="destLabel">مصر</div>
       </div>
       <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <select id="target" aria-label="الدولة اللي بتبعت لها">
+      <select id="target" class="sr-only" aria-label="الدولة اللي بتبعت لها" tabindex="-1">
         <option value="EGP" selected>مصر</option>
       </select>
-    </label>
+    </div>
 
     <div class="row">
       <div class="flag ae"></div>
@@ -232,12 +232,48 @@
     </details>
   </div>
 
+
+  <div class="suggcard" id="suggCard">
+    <div class="sc-t">اقتراحات وشكاوى</div>
+    <div class="sc-s">اكتب اللي عندك واختار يوصلك إزاي — الرسالة بتوصلنا على الإيميل وعلى واتساب، وانت اللي بتدوس إرسال.</div>
+
+    <div class="chips" id="suggType" role="group" aria-label="نوع الرسالة">
+      <button type="button" class="on" data-t="اقتراح">اقتراح</button>
+      <button type="button" data-t="شكوى">شكوى</button>
+      <button type="button" data-t="سعر غلط">سعر غلط</button>
+    </div>
+
+    <label class="sc-l" for="suggText">رسالتك</label>
+    <textarea id="suggText" rows="4" placeholder="مثال: سعر الأنصاري عندكم مش زي اللي في فرعهم في ديرة"></textarea>
+
+    <label class="sc-l" for="suggContact">اسمك أو رقمك (اختياري)</label>
+    <input id="suggContact" type="text" inputmode="text" placeholder="نرد عليك إزاي؟">
+
+    <div class="rowbtns">
+      <a class="cta" id="suggMail" href="mailto:Ratenile@outlook.com">ابعت على الإيميل</a>
+      <a class="cta ghost" id="suggWa" href="https://wa.me/971561260125" target="_blank" rel="noopener">ابعت على واتساب</a>
+    </div>
+    <div class="sc-note" id="suggNote">الزرار بيفتح تطبيق الإيميل أو واتساب عندك والرسالة جاهزة — إنت اللي بتدوس إرسال.</div>
+  </div>
+
   <div class="reportcard">
     <div class="rc-t">شوفت سعر غلط؟</div>
     <div class="rc-s">ابعتلنا اسم المزوّد والسعر اللي في الموقع والسعر اللي شوفته، وهنراجع المصدر في نفس اليوم.</div>
     <a class="cta" href="mailto:Ratenile@outlook.com?subject=RateNile%20—%20سعر%20غلط&body=المزوّد:%0Aالسعر%20اللي%20في%20الموقع:%0Aالسعر%20اللي%20شوفته:%0Aالوقت:">بلّغ عن سعر غلط</a>
   </div>
 </section>
+
+
+<div class="csheet" id="countrySheet" hidden>
+  <div class="csheet-bg" data-close="1"></div>
+  <div class="csheet-panel" role="dialog" aria-modal="true" aria-label="اختار الدولة">
+    <div class="csheet-head">
+      <div class="t">بتبعت لمين؟</div>
+      <button class="csheet-x" type="button" data-close="1" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="csheet-list" id="countryList"></div>
+  </div>
+</div>
 
 <footer class="foot">
   <div class="links">
