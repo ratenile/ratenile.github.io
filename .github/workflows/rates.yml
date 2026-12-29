@@ -87,8 +87,7 @@ jobs:
 
       # Optional: mirror to Cloudflare R2 when the secrets are set (spec §3).
       - name: Mirror to R2
-        if: steps.guard.outputs.run == 'yes'
-        if: ${{ env.R2_BUCKET != '' }}
+        if: ${{ steps.guard.outputs.run == 'yes' && secrets.R2_BUCKET != '' }}
         env:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
