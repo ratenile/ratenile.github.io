@@ -1,0 +1,11 @@
+{
+  "name": "tahweel-rates",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node fetch.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.55.0"
+  }
+}

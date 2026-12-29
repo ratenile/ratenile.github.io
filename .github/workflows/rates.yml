@@ -1,0 +1,58 @@
+name: rates
+
+# Hourly AED→EGP refresh. Exchange houses move 2–4 times a day, apps continuously,
+# so hourly is more than enough and keeps the request volume on provider pages low.
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rates
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install fetcher deps
+        working-directory: fetcher
+        run: |
+          npm ci
+          npm i playwright@1.55.0 --no-save
+          npx playwright install --with-deps chromium
+
+      - name: Fetch rates
+        working-directory: fetcher
+        env:
+          PW_PACKAGE: playwright
+        run: node fetch.mjs --out ../app/data/rates.json
+
+      - name: Commit rates.json
+        run: |
+          git config user.name  "rates-bot"
+          git config user.email "rates-bot@users.noreply.github.com"
+          git add app/data/rates.json
+          git diff --staged --quiet || git commit -m "rates: $(date -u +%FT%TZ)"
+          git push
+
+      # Optional: mirror to Cloudflare R2 when the secrets are set (spec §3).
+      - name: Mirror to R2
+        if: ${{ env.R2_BUCKET != '' }}
+        env:
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
+        run: aws s3 cp app/data/rates.json "s3://$R2_BUCKET/rates.json" --content-type application/json --cache-control "public, max-age=900"
