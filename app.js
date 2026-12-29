@@ -1,6 +1,6 @@
 /* تحويل — app logic
    static, no build step, no framework.
-   data: ./data/rates.json (written hourly by the pipeline) */
+   data: ./data/rates.json (written every 15 min by the pipeline) */
 
 const DATA_URL = './data/rates.json';
 const LS_RATES = 'thw.rates.v1';

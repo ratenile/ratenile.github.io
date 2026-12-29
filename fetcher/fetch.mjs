@@ -30,6 +30,23 @@ const OUT = (() => {
 const HEADED = process.argv.includes('--headed');
 const PROVIDERS = [alansari, alfardan, emiratesislamic, lulu];
 const MAX_STRIKES = 3;
+// 15-minute cadence → 4 points/hour; keep ~a week of history per provider.
+const HISTORY_CAP = 672;
+// One provider page must not hang the whole run.
+const PROVIDER_TIMEOUT_MS = 45_000;
+// After two failures in a row, wait this long before trying that provider again,
+// so a page that broke is polled a couple of times an hour, not every run.
+const COOLDOWN_MS = 45 * 60 * 1000;
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function withTimeout(promise, ms, label) {
+  let t;
+  const guard = new Promise((_, rej) => {
+    t = setTimeout(() => rej(new Error(`${label} timed out after ${ms / 1000}s`)), ms);
+  });
+  return Promise.race([promise, guard]).finally(() => clearTimeout(t));
+}
 
 const nowIso = () => new Date().toISOString();
 
@@ -73,6 +90,15 @@ async function main() {
   for (const prov of PROVIDERS) {
     const p = prevFor(prev, prov.id);
     const strikes = (p && p.strikes) || 0;
+    const lastTry = p && p.last_attempt_at ? Date.parse(p.last_attempt_at) : 0;
+    // Cooldown: a provider that already failed twice is not retried on every run.
+    if (p && p.rate && strikes >= 2 && Date.now() - lastTry < COOLDOWN_MS) {
+      console.log(`skip ${prov.id} (cooldown after ${strikes} strikes)`);
+      results.push({ ...p, status: 'stale' });
+      continue;
+    }
+    // Space out page loads so four provider pages never hit the network in one burst.
+    await sleep(1200 + Math.random() * 1500);
     const ctx = await browser.newContext({
       userAgent:
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
@@ -81,8 +107,8 @@ async function main() {
     });
     const page = await ctx.newPage();
     try {
-      const r = await prov.fetchRate(page);
-      const hist = (p && Array.isArray(p.history) ? p.history.slice(-167) : []);
+      const r = await withTimeout(prov.fetchRate(page), PROVIDER_TIMEOUT_MS, prov.id);
+      const hist = (p && Array.isArray(p.history) ? p.history.slice(-(HISTORY_CAP - 1)) : []);
       hist.push({ t: Date.now(), r: r.rate });
       results.push({
         id: prov.id,
@@ -93,6 +119,7 @@ async function main() {
         source_url: r.source_url || prov.url,
         source_ts: r.source_ts || nowIso(),
         fetched_at: nowIso(),
+        last_attempt_at: nowIso(),
         status: 'live',
         strikes: 0,
       });
@@ -104,7 +131,7 @@ async function main() {
         results.push({
           ...p,
           status: 'stale',
-          fetched_at: nowIso(),
+          last_attempt_at: nowIso(),
           strikes: fails,
         });
         console.log(`     kept last good ${p.rate} from ${p.source_ts}`);
@@ -116,6 +143,7 @@ async function main() {
           source_url: (p && p.source_url) || prov.url,
           source_ts: (p && p.source_ts) || null,
           fetched_at: nowIso(),
+          last_attempt_at: nowIso(),
           status: 'unavailable',
           strikes: fails,
         });

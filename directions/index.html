@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateNile — ثلاث اتجاهات تصميم</title>
+<link rel="stylesheet" href="../fonts/plex-local.css">
+<style>
+  :root { --font: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  input { min-width: 0; width: 100%; }
+  html, body { overflow-x: hidden; }
+  body { font-family: var(--font); background:#0b0b0c; color:#eee; -webkit-font-smoothing: antialiased; }
+
+  /* switcher */
+  .bar { position: sticky; top:0; z-index: 50; display:flex; gap:6px; align-items:center; justify-content:center;
+         padding: 12px; background:#0b0b0c; border-bottom:1px solid #1c1c1f; }
+  .bar b { font-size:12px; color:#777; margin-inline-end:8px; font-weight:500; }
+  .bar button { font-family: var(--font); font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:99px;
+                border:1px solid #2a2a2e; background:#151517; color:#bbb; cursor:pointer; }
+  .bar button.on { background:#eee; color:#111; border-color:#eee; }
+  .frame { display:none; }
+  .frame.on { display:block; }
+
+  /* ============ A — quiet ledger ============ */
+  .A { background:#FAFAF8; color:#0F1115; min-height:100vh; }
+  .A .wrap { max-width: 560px; margin:0 auto; padding: 26px 24px 60px; }
+  .A .top { display:flex; align-items:center; justify-content:space-between; margin-bottom: 46px; }
+  .A .logo { font-size:17px; font-weight:700; letter-spacing:-.4px; direction:ltr; }
+  .A .logo i { display:inline-block; width:9px; height:9px; border-radius:50%; background:#0E7A5F; margin-inline-end:7px; }
+  .A .acts { display:flex; gap:14px; font-size:13px; color:#7A8078; }
+  .A h1 { font-size:15px; font-weight:500; color:#6C7269; margin-bottom:10px; }
+  .A .amt { display:flex; align-items:baseline; gap:10px; border-bottom:1.5px solid #0F1115; padding-bottom:8px; margin-bottom:14px; }
+  .A .amt input { flex:0 1 auto; width:auto; min-width:3ch; field-sizing: content; border:0; background:transparent;
+                  font-family:var(--font); font-size:52px; font-weight:600; letter-spacing:-1.5px; color:#0F1115;
+                  outline:none; text-align:start; font-variant-numeric: tabular-nums; }
+.A .amt { justify-content:flex-start; }
+  .A .amt span { font-size:15px; color:#6C7269; }
+  .A .quick { display:flex; gap:18px; margin-bottom:44px; }
+  .A .quick button { border:0; background:none; font-family:var(--font); font-size:13.5px; color:#6C7269; cursor:pointer;
+                     border-bottom:1px solid #D6D6D0; padding-bottom:2px; }
+  .A .quick button.on { color:#0E7A5F; border-color:#0E7A5F; font-weight:600; }
+  .A .mkt { display:flex; justify-content:space-between; font-size:12.5px; color:#8A8F86; margin-bottom:26px; }
+  .A .mkt b { color:#0F1115; font-weight:600; font-variant-numeric: tabular-nums; }
+  .A .row { display:grid; grid-template-columns: 1fr auto; gap:4px 16px; padding:18px 0; border-top:1px solid #E7E7E1; position:relative; }
+  .A .row:last-child { border-bottom:1px solid #E7E7E1; }
+  .A .row.best .p::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:#0E7A5F; margin-inline-end:8px; vertical-align:2px; }
+  .A .p { font-size:14px; font-weight:600; }
+  .A .pill { display:inline-block; font-size:10.5px; font-weight:600; color:#0E7A5F; background:#E8F3EF; border-radius:4px; padding:2px 6px; margin-inline-start:7px; vertical-align:1px; }
+  .A .v { font-size:29px; font-weight:600; letter-spacing:-.8px; font-variant-numeric: tabular-nums; text-align:end; }
+  .A .v small { font-size:12px; font-weight:500; color:#8A8F86; margin-inline-start:5px; letter-spacing:0; }
+  .A .meta { grid-column:1 / -1; display:flex; gap:14px; font-size:11.5px; color:#9AA096; font-variant-numeric: tabular-nums; }
+  .A .note { margin-top:26px; font-size:11.5px; color:#9AA096; line-height:1.8; }
+
+  /* ============ B — corner shop ============ */
+  .B { background:#F6EFE4; color:#241C14; min-height:100vh; }
+  .B .wrap { max-width: 520px; margin:0 auto; padding: 22px 18px 70px; }
+  .B .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+  .B .logo { font-size:17px; font-weight:700; direction:ltr; color:#241C14; }
+  .B .ava { width:38px; height:38px; border-radius:14px; background:#241C14; color:#F6EFE4; display:grid; place-items:center; font-size:14px; font-weight:700; direction:ltr; }
+  .B h1 { font-size:26px; font-weight:700; letter-spacing:-.5px; margin-bottom:16px; line-height:1.3; }
+  .B .amtcard { background:#fff; border-radius:26px; padding:20px; box-shadow: 0 10px 30px -18px rgba(60,40,20,.45); margin-bottom:14px; }
+  .B .amtrow { display:flex; align-items:baseline; gap:8px; }
+  .B .amtrow input { flex:1; border:0; background:transparent; font-family:var(--font); font-size:44px; font-weight:700;
+                     letter-spacing:-1px; outline:none; color:#241C14; text-align:start; font-variant-numeric: tabular-nums; }
+  .B .amtrow span { font-size:14px; color:#9C8A75; font-weight:600; }
+  .B .steppers { display:flex; gap:8px; margin-top:14px; }
+  .B .steppers button { flex:1; border:0; border-radius:14px; background:#F6EFE4; color:#6B5A46; font-family:var(--font);
+                        font-size:13.5px; font-weight:600; padding:10px; cursor:pointer; }
+  .B .steppers button.on { background:#C75B39; color:#fff; }
+  .B .mkt { display:flex; justify-content:space-between; font-size:12.5px; color:#8A7761; margin: 4px 6px 18px; }
+  .B .card { display:flex; align-items:center; gap:14px; background:#fff; border-radius:24px; padding:16px 16px 16px 18px;
+             margin-bottom:12px; box-shadow: 0 8px 24px -20px rgba(60,40,20,.5); }
+  .B .card.best { box-shadow: 0 0 0 2px #C75B39, 0 14px 30px -22px rgba(199,91,57,.8); }
+  .B .tile { width:46px; height:46px; border-radius:16px; display:grid; place-items:center; font-weight:700; font-size:15px; color:#fff; flex:none; }
+  .B .card .body { flex:1; min-width:0; }
+  .B .card .nm { font-size:14px; font-weight:700; display:flex; align-items:center; gap:7px; }
+  .B .card .nm em { font-style:normal; font-size:10px; font-weight:700; color:#C75B39; background:#FBE9E2; padding:2px 6px; border-radius:6px; }
+  .B .card .sub { font-size:11.5px; color:#9C8A75; margin-top:3px; font-variant-numeric: tabular-nums; }
+  .B .card .val { text-align:end; }
+  .B .card .val b { font-size:22px; font-weight:700; letter-spacing:-.6px; font-variant-numeric: tabular-nums; }
+  .B .card .val i { display:block; font-style:normal; font-size:11px; color:#9C8A75; }
+  .B .cta { display:flex; gap:10px; margin-top:16px; }
+  .B .cta button { flex:1; border:0; border-radius:18px; padding:15px; font-family:var(--font); font-size:15px; font-weight:700; cursor:pointer; }
+  .B .cta .go { background:#241C14; color:#F6EFE4; }
+  .B .cta .alt { background:#fff; color:#241C14; box-shadow: inset 0 0 0 1px #E6DCCB; }
+  .B .note { font-size:11px; color:#9C8A75; line-height:1.7; margin-top:14px; text-align:center; }
+
+  /* ============ C — dealing desk ============ */
+  .C { background:#0B0D10; color:#DDE3EA; min-height:100vh; }
+  .C .wrap { max-width: 900px; margin:0 auto; padding: 18px 18px 50px; }
+  .C .top { display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:1px solid #1B2027; margin-bottom:16px; }
+  .C .logo { font-size:14px; font-weight:700; letter-spacing:.6px; direction:ltr; color:#E8B65A; text-transform:uppercase; }
+  .C .top .r { font-size:11px; color:#6C7A88; direction:ltr; font-variant-numeric: tabular-nums; }
+  .C .strip { display:grid; grid-template-columns: repeat(4, 1fr); gap:1px; background:#1B2027; border:1px solid #1B2027; margin-bottom:16px; }
+  .C .stat { background:#0E1216; padding:10px 12px; }
+  .C .stat span { display:block; font-size:10px; color:#6C7A88; letter-spacing:.2px; }
+  .C .stat b { font-size:16px; font-weight:600; font-variant-numeric: tabular-nums; letter-spacing:-.2px; }
+  .C .stat b.g { color:#4FC79B; }
+  .C .entry { display:flex; align-items:center; gap:12px; background:#0E1216; border:1px solid #1B2027; padding:12px 14px; margin-bottom:16px; }
+  .C .entry label { font-size:11px; color:#6C7A88; }
+  .C .entry input { flex:1; background:transparent; border:0; color:#DDE3EA; font-family:var(--font); font-size:24px; font-weight:600;
+                    outline:none; font-variant-numeric: tabular-nums; text-align:start; letter-spacing:-.5px; }
+  .C .entry .cur { font-size:12px; color:#6C7A88; border:1px solid #232A33; padding:5px 9px; border-radius:6px; }
+  .C table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; }
+  .C thead th { font-size:10.5px; font-weight:500; color:#6C7A88; text-align:start; padding:8px 10px; border-bottom:1px solid #1B2027; }
+  .C thead th.e { text-align:end; }
+  .C tbody td { padding:11px 10px; font-size:13px; border-bottom:1px solid #141A20; }
+  .C tbody td.e { text-align:end; }
+  .C tbody tr.best { background: linear-gradient(90deg, rgba(232,182,90,.07), transparent 70%); }
+  .C tbody tr.best { box-shadow: inset -3px 0 0 #E8B65A; }
+  .C .nm { font-weight:600; }
+  .C .tag { font-size:9.5px; color:#8B98A5; border:1px solid #232A33; border-radius:4px; padding:1px 5px; margin-inline-start:6px; }
+  .C .big { font-size:15px; font-weight:600; }
+  .C .muted { color:#6C7A88; font-size:11px; }
+  .C .stale { color:#E0A33E; }
+  .C .note { margin-top:14px; font-size:11px; color:#6C7A88; line-height:1.7; }
+  .C .note a { color:#8B98A5; }
+  @media (max-width: 700px) {
+    .C .strip { grid-template-columns: repeat(2,1fr); }
+    .C thead th:nth-child(4), .C tbody td:nth-child(4) { display:none; }
+    .C .big { font-size:14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <b>اتجاه التصميم</b>
+  <button data-d="A" class="on">١ · هادي</button>
+  <button data-d="B">٢ · ودود</button>
+  <button data-d="C">٣ · جدّي</button>
+</div>
+
+<!-- ================= A ================= -->
+<div class="frame on" id="fA">
+  <div class="A">
+    <div class="wrap">
+      <div class="top">
+        <div class="logo"><i></i>RateNile</div>
+        <div class="acts"><span>تحويل عملات</span><span>EN</span></div>
+      </div>
+
+      <h1>المبلغ اللي عايز تبعته</h1>
+      <div class="amt">
+        <input value="1,000" aria-label="المبلغ">
+        <span>درهم</span>
+      </div>
+      <div class="quick">
+        <button>500</button><button class="on">1,000</button><button>2,000</button><button>5,000</button>
+      </div>
+
+      <div class="mkt"><span>سعر السوق</span><b>14.6651</b></div>
+
+      <div class="row best">
+        <div class="p">بنك الإمارات الإسلامي <span class="pill">الأفضل</span></div>
+        <div class="v">14,549.70 <small>جنيه</small></div>
+        <div class="meta"><span>14.5497</span><span>بنك</span><span>محدّث 14:40</span></div>
+      </div>
+      <div class="row">
+        <div class="p">الأنصاري للصرافة</div>
+        <div class="v">14,471.80 <small>جنيه</small></div>
+        <div class="meta"><span>14.4718</span><span>بنك · كاش</span><span>محدّث 14:40</span></div>
+      </div>
+      <div class="row">
+        <div class="p">الفردان للصرافة</div>
+        <div class="v">14,380.00 <small>جنيه</small></div>
+        <div class="meta"><span>14.38</span><span>بنك · كاش</span><span class="stale">محدّث 14:04</span></div>
+      </div>
+
+      <p class="note">الأسعار استرشادية وبتتغير خلال اليوم. أكّد السعر مع المزوّد قبل ما تبعت.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="frame" id="fB">
+  <div class="B">
+    <div class="wrap">
+      <div class="top">
+        <div class="logo">RateNile</div>
+        <div class="ava">RN</div>
+      </div>
+
+      <h1>عايز تبعت كام لمصر النهارده؟</h1>
+
+      <div class="amtcard">
+        <div class="amtrow">
+          <input value="1,000" aria-label="المبلغ">
+          <span>درهم</span>
+        </div>
+        <div class="steppers">
+          <button>500</button><button class="on">1,000</button><button>2,000</button><button>5,000</button>
+        </div>
+      </div>
+
+      <div class="mkt"><span>سعر السوق النهارده</span><span>14.6651</span></div>
+
+      <div class="card best">
+        <div class="tile" style="background:#1F6F6B">إ</div>
+        <div class="body">
+          <div class="nm">الإمارات الإسلامي <em>الأفضل</em></div>
+          <div class="sub">14.5497 · تحويل بنكي · محدّث 14:40</div>
+        </div>
+        <div class="val"><b>14,549.70</b><i>جنيه</i></div>
+      </div>
+
+      <div class="card">
+        <div class="tile" style="background:#C75B39">أ</div>
+        <div class="body">
+          <div class="nm">الأنصاري للصرافة</div>
+          <div class="sub">14.4718 · بنك أو كاش · محدّث 14:40</div>
+        </div>
+        <div class="val"><b>14,471.80</b><i>جنيه</i></div>
+      </div>
+
+      <div class="card">
+        <div class="tile" style="background:#8A6A3B">ف</div>
+        <div class="body">
+          <div class="nm">الفردان للصرافة</div>
+          <div class="sub">14.38 · بنك أو كاش · محدّث 14:04</div>
+        </div>
+        <div class="val"><b>14,380.00</b><i>جنيه</i></div>
+      </div>
+
+      <div class="cta">
+        <button class="go">ابعت مع الأنصاري</button>
+        <button class="alt">شارك</button>
+      </div>
+
+      <p class="note">الأسعار استرشادية · أكّد السعر مع المزوّد قبل التحويل</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="frame" id="fC">
+  <div class="C">
+    <div class="wrap">
+      <div class="top">
+        <div class="logo">RateNile</div>
+        <div class="r">AED/EGP · 29 DEC 14:41 GST</div>
+      </div>
+
+      <div class="strip">
+        <div class="stat"><span>سعر السوق</span><b>14.6651</b></div>
+        <div class="stat"><span>أفضل عرض</span><b class="g">14.5497</b></div>
+        <div class="stat"><span>الفرق عن السوق</span><b><span dir="ltr" style="unicode-bidi:isolate">−0.79%</span></b></div>
+        <div class="stat"><span>مزوّدين متاحين</span><b>3</b></div>
+      </div>
+
+      <div class="entry">
+        <label>المبلغ</label>
+        <input value="1,000" aria-label="المبلغ">
+        <span class="cur">AED</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>المزوّد</th><th>السعر</th><th class="e">هيوصل (جنيه)</th><th>الاستلام</th><th class="e">آخر تحديث</th></tr>
+        </thead>
+        <tbody>
+          <tr class="best">
+            <td><span class="nm">بنك الإمارات الإسلامي</span><span class="tag">بنك</span></td>
+            <td>14.5497</td>
+            <td class="e"><span class="big">14,549.70</span></td>
+            <td class="muted">تحويل بنكي</td>
+            <td class="e muted">14:40</td>
+          </tr>
+          <tr>
+            <td><span class="nm">الأنصاري للصرافة</span><span class="tag">صرافة</span></td>
+            <td>14.4718</td>
+            <td class="e"><span class="big">14,471.80</span></td>
+            <td class="muted">بنك · كاش</td>
+            <td class="e muted">14:40</td>
+          </tr>
+          <tr>
+            <td><span class="nm">الفردان للصرافة</span><span class="tag">صرافة</span></td>
+            <td>14.38</td>
+            <td class="e"><span class="big">14,380.00</span></td>
+            <td class="muted">بنك · كاش</td>
+            <td class="e stale">14:04</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">الأسعار استرشادية وبتتغير خلال اليوم · <a href="#">مصادر الأسعار</a> · لولو للصرافة مش لاقيين سعرها دلوقتي</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const btns = [...document.querySelectorAll('.bar button')];
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('on', x === b));
+    ['A','B','C'].forEach(d => document.getElementById('f'+d).classList.toggle('on', d === b.dataset.d));
+  }));
+</script>
+</body>
+</html>

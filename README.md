@@ -1,7 +1,7 @@
 # RateNile — AED→EGP rate comparison
 
 Arabic-first remittance rate comparison for Egyptians in the Gulf. Static web app,
-hourly rate pipeline, Android wrapper later.
+15-minute rate pipeline, Android wrapper later.
 
 ```
 app/            static site (no build step)
@@ -9,9 +9,9 @@ app/            static site (no build step)
   sources.html  where the rates come from (the legal page)
   app.js        data load, ranking, rate alert, i18n (ar/en)
   styles.css    design system, RTL-native, dark/light
-  data/rates.json   written hourly by the pipeline
+  data/rates.json   written every 15 minutes by the pipeline
 fetcher/        Playwright fetchers + rates.json writer
-.github/workflows/rates.yml   hourly cron
+.github/workflows/rates.yml   15-minute cron
 ```
 
 ## Run locally
@@ -53,7 +53,7 @@ line is mid-market only and never appears in the ranking.
 | Al Ansari Exchange | headless render, reads "1 AED = … EGP" | live |
 | Al Fardan Exchange | on-site calculator (Transfer Rate) | live |
 | Emirates Islamic | published FX board, SELL column inverted | live |
-| LuLu Exchange | converter widget → private gateway | blocked from many IPs; retries hourly |
+| LuLu Exchange | converter widget → private gateway | blocked from many IPs; retried with cooldown |
 | Wise | public mid-market JSON + 7-day history | reference line only |
 
 ## Identity

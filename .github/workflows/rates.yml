@@ -1,11 +1,13 @@
 name: rates
 
-# Hourly AED→EGP refresh. Exchange houses move 2–4 times a day, apps continuously,
-# so hourly is more than enough and keeps the request volume on provider pages low.
+# AED→EGP refresh every 15 minutes. Providers move a few times a day and apps
+# continuously; 15 minutes keeps the page current without hammering provider pages.
+# Each provider is fetched sequentially with a hard timeout and a cooldown after
+# repeated failures, so a broken page is never polled every run.
 
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
