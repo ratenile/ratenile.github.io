@@ -93,6 +93,15 @@ function renderConverter() {
       $('#ratePill').innerHTML = `<span>سعر السوق: 1 درهم = <b>${nfRate.format(r)}</b> ${state.target}</span>`;
       $('#feeText').innerHTML = `عروض المزوّدين بتتقرا للمصري بس — <span>باقي العملات سعر سوق</span>`;
       $('#feeChip').textContent = 'سعر سوق';
+      const f = $('#bestFacts');
+      if (f) {
+        f.innerHTML = [
+          ['اللي هيوصلك', `${nfMoney.format(amount * r)} ${state.target}`],
+          ['سعر السوق', `${nfRate.format(r)} ${state.target} للدرهم`],
+          ['الرسوم', 'مش منطبقة'],
+          ['المصدر', 'سعر مرجعي بين البنوك'],
+        ].map(([k, v]) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+      }
     }
     return;
   }
@@ -116,11 +125,17 @@ function renderConverter() {
 
   const facts = $('#bestFacts');
   if (facts) {
-    const bits = [
+    const r = state.fx?.rates?.[state.target];
+    const bits = state.target === 'EGP' ? [
       ['اللي هيوصلك', `${nfMoney.format(best.receive)} جنيه`],
       ['السعر', `${nfRate.format(best.rate)}`],
       ['الرسوم', best.fee > 0 ? `${nf0.format(best.fee)} درهم` : 'بدون'],
       ['آخر تحديث', clockOf(best.source_ts)],
+    ] : [
+      ['اللي هيوصلك', r ? `${nfMoney.format(amount * r)} ${state.target}` : '—'],
+      ['سعر السوق', r ? `${nfRate.format(r)} ${state.target} للدرهم` : '—'],
+      ['الرسوم', 'مش منطبقة'],
+      ['المصدر', 'سعر مرجعي بين البنوك'],
     ];
     facts.innerHTML = bits.map(([k, v]) =>
       `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
@@ -289,15 +304,57 @@ async function loadData() {
   return true;
 }
 
+const COUNTRIES = {
+  EGP: ['مصر', '🇪🇬', 'EG'], SAR: ['السعودية', '🇸🇦', 'SA'], AED: ['الإمارات', '🇦🇪', 'AE'], USD: ['أمريكا', '🇺🇸', 'US'],
+  EUR: ['أوروبا', '🇪🇺', 'EU'], GBP: ['بريطانيا', '🇬🇧', 'GB'], KWD: ['الكويت', '🇰🇼', 'KW'], QAR: ['قطر', '🇶🇦', 'QA'],
+  OMR: ['عمان', '🇴🇲', 'OM'], BHD: ['البحرين', '🇧🇭', 'BH'], JOD: ['الأردن', '🇯🇴', 'JO'], TRY: ['تركيا', '🇹🇷', 'TR'],
+  INR: ['الهند', '🇮🇳', 'IN'], PKR: ['باكستان', '🇵🇰', 'PK'], PHP: ['الفلبين', '🇵🇭', 'PH'], IDR: ['إندونيسيا', '🇮🇩', 'ID'],
+  BDT: ['بنغلاديش', '🇧🇩', 'BD'], LKR: ['سريلانكا', '🇱🇰', 'LK'], NGN: ['نيجيريا', '🇳🇬', 'NG'], KES: ['كينيا', '🇰🇪', 'KE'],
+  CNY: ['الصين', '🇨🇳', 'CN'], CAD: ['كندا', '🇨🇦', 'CA'], AUD: ['أستراليا', '🇦🇺', 'AU'], JPY: ['اليابان', '🇯🇵', 'JP'],
+  CHF: ['سويسرا', '🇨🇭', 'CH'], SEK: ['السويد', '🇸🇪', 'SE'], NOK: ['النرويج', '🇳🇴', 'NO'], DKK: ['الدنمارك', '🇩🇰', 'DK'],
+  ZAR: ['جنوب أفريقيا', '🇿🇦', 'ZA'], BRL: ['البرازيل', '🇧🇷', 'BR'], MXN: ['المكسيك', '🇲🇽', 'MX'], RUB: ['روسيا', '🇷🇺', 'RU'],
+  THB: ['تايلاند', '🇹🇭', 'TH'], MYR: ['ماليزيا', '🇲🇾', 'MY'], SGD: ['سنغافورة', '🇸🇬', 'SG'], HKD: ['هونج كونج', '🇭🇰', 'HK'],
+};
+const countryName = (c) => (COUNTRIES[c] || [c, '🌍'])[0];
+const countryFlag = (c) => (COUNTRIES[c] || [c, '🌍'])[1];
+
+function paintDest() {
+  const t = state.target;
+  const lbl = $('#destLabel'), flag = $('#destFlag'), cur = $('#destCur'), pay = $('#payFlag');
+  if (lbl) lbl.textContent = countryName(t);
+  if (cur) cur.textContent = t;
+  if (flag) {
+    flag.className = t === 'EGP' ? 'flag eg' : 'flag';
+    flag.innerHTML = t === 'EGP' ? '' : `<span class="em code">${(COUNTRIES[t] || ['', t])[2] || t.slice(0, 2)}</span>`;
+  }
+  if (pay) {
+    pay.className = t === 'EGP' ? 'flag eg' : 'flag';
+    pay.innerHTML = t === 'EGP' ? '' : `<span class="em code">${(COUNTRIES[t] || ['', t])[2] || t.slice(0, 2)}</span>`;
+  }
+}
+
 function fillTargets() {
   const sel = $('#target');
   if (!sel || !state.fx?.rates) return;
-  const codes = Object.keys(state.fx.rates).sort();
+  const codes = ['EGP', ...Object.keys(state.fx.rates).filter((c) => c !== 'EGP').sort()];
   sel.innerHTML = codes.map((c) =>
-    `<option value="${c}"${c === state.target ? ' selected' : ''}>${c}</option>`).join('');
+    `<option value="${c}"${c === state.target ? ' selected' : ''}>${countryName(c)} — ${c}</option>`).join('');
+  paintDest();
+}
+
+function paintCorridorNote() {
+  const note = $('#corrNote'), table = $('#cmpTable');
+  if (!note || !table) return;
+  if (state.target === 'EGP') {
+    note.hidden = true; table.hidden = false;
+  } else {
+    note.hidden = false; table.hidden = true;
+    note.innerHTML = `المقارنة بالرسوم لسه لمصر بس. بنقرا صفحات مزوّدين مصريين واحد واحد، ولسه محدناش مسار ${countryName(state.target)} من مصدر بنثق فيه — عشان كده مش بنعرض أرقام هنا. <br>اللي فوق سعر سوق مرجعي، مش عرض من مزوّد.`;
+  }
 }
 
 function renderAll() {
+  paintCorridorNote();
   renderConverter();
   renderTable();
   drawChart();
@@ -333,8 +390,9 @@ function bind() {
 
   $('#target').addEventListener('change', (e) => {
     state.target = e.target.value;
-    $('#destLabel').textContent = state.target === 'EGP' ? 'بتبعت لمصر' : `بتبعت بـ ${state.target}`;
+    paintDest();
     renderConverter();
+    paintCorridorNote();
   });
 
   $$('.tabs button').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
@@ -352,8 +410,9 @@ function bind() {
     if (b.dataset.mode === 'conv') {
       state.target = state.target === 'EGP' ? 'USD' : 'EGP';
       $('#target').value = state.target;
-      $('#destLabel').textContent = state.target === 'EGP' ? 'بتبعت لمصر' : `بتبعت بـ ${state.target}`;
+      paintDest();
       renderConverter();
+      paintCorridorNote();
     }
   }));
 

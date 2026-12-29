@@ -20,5 +20,7 @@ await shot('index.html',390,844,2,'app-chart-mobile', async(p)=>{ await p.click(
 await shot('index.html',390,844,2,'app-alert-mobile', async(p)=>{ await p.click('[data-tab="alert"]'); await p.waitForTimeout(400); });
 await shot('index.html',390,844,2,'app-help-mobile', async(p)=>{ await p.click('[data-tab="help"]'); await p.waitForTimeout(400); });
 await shot('index.html',390,844,2,'app-help-open-mobile', async(p)=>{ await p.click('[data-tab="help"]'); await p.waitForTimeout(300); await p.click('.faq details:nth-of-type(2) summary'); await p.waitForTimeout(300); });
+await shot('index.html',390,844,2,'app-dest-mobile', async(p)=>{ await p.selectOption('#target','SAR'); await p.waitForTimeout(500); });
+await shot('index.html',390,844,2,'app-dest-cmp-mobile', async(p)=>{ await p.selectOption('#target','SAR'); await p.waitForTimeout(300); await p.click('[data-tab="cmp"]'); await p.waitForTimeout(400); });
 await shot('provider.html?id=remitly',390,844,2,'app-provider-mobile');
 await b.close();

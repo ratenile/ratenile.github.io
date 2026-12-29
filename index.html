@@ -46,12 +46,16 @@
       <span id="feeText">بنقرا الأسعار…</span>
     </div>
 
-    <div class="row">
+    <label class="row destrow">
       <div class="top">
-        <div class="flag eg"></div>
-        <div class="dest" id="destLabel">بتبعت لمصر</div>
+        <div class="flag eg" id="destFlag"></div>
+        <div class="dest" id="destLabel">مصر</div>
       </div>
-    </div>
+      <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <select id="target" aria-label="الدولة اللي بتبعت لها">
+        <option value="EGP" selected>مصر</option>
+      </select>
+    </label>
 
     <div class="row">
       <div class="flag ae"></div>
@@ -67,12 +71,10 @@
     </div>
 
     <div class="row">
-      <div class="flag eg"></div>
+      <div class="flag" id="payFlag"><span class="em">🇪🇬</span></div>
       <div>
         <div class="lbl">هيوصلك</div>
-        <div class="cur"><select id="target" aria-label="العملة">
-            <option value="EGP" selected>EGP</option>
-          </select></div>
+        <div class="cur" id="destCur">EGP</div>
       </div>
       <div class="out" id="receive">—</div>
     </div>
@@ -110,7 +112,8 @@
 <section class="panel" id="p-cmp" role="tabpanel">
   <h2>مين بيدّي أكتر النهارده</h2>
   <p class="lead">الرسوم مخصومة قبل الحساب. اضغط على أي مزوّد تشوف تفاصيله وتاريخه.</p>
-  <div class="tbl">
+  <div class="corrnote" id="corrNote" hidden></div>
+  <div class="tbl" id="cmpTable">
     <div class="thead">
       <div>المزوّد</div>
       <div style="text-align:end">السعر</div>
