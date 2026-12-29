@@ -90,9 +90,13 @@ async function boot() {
   $('#kStatus').textContent = EN()
     ? (p.status === 'live' ? 'Live rate now' : p.status === 'stale' ? 'Old rate, kept' : 'Unavailable')
     : (p.status === 'live' ? 'سعر حقيقي دلوقتي' : p.status === 'stale' ? 'سعر قديم محتفظين بيه' : 'مش متاح');
-  $('#feeNote').textContent = p.fee_note
-    ? `ملاحظة على الرسوم: ${p.fee_note}. بنحسب بالأسوأ عشان مانوعدكش بحاجة ممكن متوصلكش.`
-    : (fee > 0 ? '' : 'المزوّد مش بينشر رسوم على التحويل من الفرع، فبنحسبها صفر.');
+  $('#feeNote').textContent = EN()
+    ? (p.fee_status === 'confirmed'
+        ? "Fee read from the provider's own page. We assume the worst so we don't promise an amount you may not get."
+        : (p.fee_note ? 'The provider does not publish this fee; it can change with the payment method.' : 'This provider publishes no transfer fee, so we count it as zero.'))
+    : (p.fee_note
+        ? `ملاحظة على الرسوم: ${p.fee_note}. بنحسب بالأسوأ عشان مانوعدكش بحاجة ممكن متوصلكش.`
+        : (fee > 0 ? '' : 'المزوّد مش بينشر رسوم على التحويل من الفرع، فبنحسبها صفر.'));
 
   if (p.source_url) {
     $('#pLink').href = p.source_url;

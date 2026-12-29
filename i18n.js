@@ -52,6 +52,8 @@ const RN_DICT = {
     'الأسعار من صفحات المزوّدين نفسهم. اضغط على أي مزوّد تشوف تفاصيله وتاريخه.':
       "Rates come from the providers' own pages. Tap any provider for details and history.",
     'المزوّد': 'Provider',
+    'بنفتح صفحة المزوّد بنفسه كل ربع ساعة، بنقرا السعر اللي هو معلنه، وبنحط وقته جنبه.': "We open the provider's own page every 15 minutes, read the rate they publish, and put the time next to it.",
+    'لو صفحته وقعت، بنحتفظ بآخر سعر حقيقي ونعلّمه إنه قديم، وبعد تلات مرات فشل بنشيله بدل ما نخترع رقم.': 'If their page fails, we keep the last real rate and mark it stale; after three failures we drop them rather than invent a number.',
     'التطبيق': 'App',
     'كلّمنا': 'Contact us',
     'اتساب': 'WhatsApp',
@@ -341,6 +343,8 @@ const RN_DICT = {
     'مين بيدّي أكتر النهارده': 'Sino ang pinakamalaki ngayong araw',
     'الأسعار من صفحات المزوّدين نفسهم. اضغط على أي مزوّد تشوف تفاصيله وتاريخه.': 'Galing ang mga rate sa sariling page ng mga provider. I-tap ang kahit sinong provider para sa detalye at history.',
     'المزوّد': 'Provider',
+    'بنفتح صفحة المزوّد بنفسه كل ربع ساعة، بنقرا السعر اللي هو معلنه، وبنحط وقته جنبه.': "We open the provider's own page every 15 minutes, read the rate they publish, and put the time next to it.",
+    'لو صفحته وقعت، بنحتفظ بآخر سعر حقيقي ونعلّمه إنه قديم، وبعد تلات مرات فشل بنشيله بدل ما نخترع رقم.': 'If their page fails, we keep the last real rate and mark it stale; after three failures we drop them rather than invent a number.',
     'التطبيق': 'App',
     'كلّمنا': 'Makipag-usap sa amin',
     'اتساب': 'WhatsApp',
@@ -741,7 +745,7 @@ function rnSwitcher() {
     sel = document.createElement('select');
     sel.id = 'langSel';
     sel.setAttribute('aria-label', 'اللغة');
-    sel.style.cssText = 'position:fixed;top:10px;inset-inline-start:10px;z-index:99;border:0;border-radius:99px;padding:7px 11px;font:inherit;font-size:12px;font-weight:600;background:#0B0C0E;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:150px';
+    sel.style.cssText = 'position:fixed;bottom:12px;inset-inline-end:12px;z-index:99;border:0;border-radius:99px;padding:7px 11px;font:inherit;font-size:12px;font-weight:600;background:#0B0C0E;color:#fff;opacity:.92;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:130px';
     document.body.appendChild(sel);
   }
   sel.innerHTML = RN_READY.map((k) => `<option value="${k}">${RN_LANGS[k].name}</option>`).join('');

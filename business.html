@@ -86,17 +86,17 @@
     <div class="bcard">
       <p class="bp">اكتب المبلغ والوجهة وبيانات التواصل. الطلب بيوصلنا على <b>Ratenile@outlook.com</b>، وبنحاول نجيب عروض من صرافات، ولو وصلنا عرض نرجّعلك اسم اللي بعته. الخدمة مجانية للشركات.</p>
       <div class="brow">
-        <div class="f"><div class="k">اسم الشركة</div><input id="qCompany" placeholder="مثال: النيل للتجارة" autocomplete="organization"></div>
+        <div class="f"><div class="k">اسم الشركة</div><input id="qCompany" placeholder="مثال: النيل للتجارة" data-ph-ar="مثال: النيل للتجارة" data-ph-en="e.g. Nile Trading" autocomplete="organization"></div>
       </div>
       <div class="brow">
-        <div class="f"><div class="k">إيميل أو موبايل</div><input id="qContact" placeholder="اسمك + إيميل أو رقم" autocomplete="email"></div>
+        <div class="f"><div class="k">إيميل أو موبايل</div><input id="qContact" placeholder="اسمك + إيميل أو رقم" data-ph-en="Your name + email or number" autocomplete="email"></div>
       </div>
       <div class="brow">
         <div class="f"><div class="k">المبلغ بالدرهم</div><input id="qAmount" inputmode="numeric" placeholder="50,000"></div>
-        <div class="f"><div class="k">الوجهة</div><input id="qDest" placeholder="مصر — مرتبات"></div>
+        <div class="f"><div class="k">الوجهة</div><input id="qDest" placeholder="مصر — مرتبات" data-ph-en="Egypt — salaries"></div>
       </div>
       <div class="brow">
-        <div class="f"><div class="k">تفاصيل (اختياري)</div><textarea id="qNote" placeholder="عدد التحويلات في الشهر، طريقة الاستلام (حساب بنكي / كاش)، وأي شرط عندك"></textarea></div>
+        <div class="f"><div class="k">تفاصيل (اختياري)</div><textarea id="qNote" placeholder="عدد التحويلات في الشهر، طريقة الاستلام (حساب بنكي / كاش)، وأي شرط عندك" data-ph-en="Transfers per month, payout method (bank / cash), any conditions"></textarea></div>
       </div>
       <button class="bcta" id="qSend" type="button">ابعت الطلب</button>
       <button class="bcta ghost" id="qWa" type="button">ابعت على واتساب بدل الإيميل</button>
@@ -123,7 +123,7 @@
     <div class="bcard">
       <p class="bp">إيميل واحد في أول كل شهر: مين كان بيدّي أكتر، السعر اتحرك قد إيه، وأي مزوّد جديد دخل. من غير إعلانات.</p>
       <div class="brow">
-        <div class="f"><div class="k">إيميل الشركة</div><input id="rEmail" placeholder="finance@company.ae" inputmode="email" autocomplete="email"></div>
+        <div class="f"><div class="k">إيميل الشركة</div><input id="rEmail" placeholder="finance@company.ae" data-ph-en="finance@company.ae" inputmode="email" autocomplete="email"></div>
       </div>
       <button class="bcta" id="rSend" type="button">اشترك</button>
       <div class="ok" id="rOk"></div>
@@ -142,6 +142,9 @@ const MAIL = 'Ratenile@outlook.com';
 const WA = '971561260125';
 const NF = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
 const EN = !!(window.rnI18n && window.rnI18n.lang() !== 'ar');
+if (EN) {
+  document.querySelectorAll('[data-ph-en]').forEach((el) => { el.setAttribute('placeholder', el.getAttribute('data-ph-en')); });
+}
 const NAMES = EN
   ? { botim: 'BOTIM', remitly: 'Remitly', alansari: 'Al Ansari Exchange', emiratesislamic: 'Emirates Islamic', alfardan: 'Al Fardan Exchange', lulu: 'LuLu Exchange' }
   : { botim: 'بوتيم', remitly: 'Remitly', alansari: 'الأنصاري للصرافة', emiratesislamic: 'بنك الإمارات الإسلامي', alfardan: 'الفردان للصرافة', lulu: 'لولو' };
