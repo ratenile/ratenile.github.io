@@ -189,7 +189,7 @@ function renderCorridorTable(cur) {
   body.innerHTML = rows.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
     const pays = (p.payout || []).map((k) => payoutLabel(k)).join(' · ');
-    const tag = p === top ? `<span class="badge">${isEn() ? 'Best' : 'الأفضل'}</span>` : '';
+    const tag = p === top ? `<span class="badge">${(window.rnI18n && window.rnI18n.L('best')) || 'الأفضل'}</span>` : '';
     return `
       <a class="tr${p === top ? ' best' : (p.stale ? ' down' : '')}" href="${p.source_url || '#'}" target="_blank" rel="noopener">
         <div class="who">
@@ -223,14 +223,14 @@ function renderTable() {
   body.innerHTML = list.map((p) => {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
     const pays = (p.payout || []).map((k) => payoutLabel(k)).join(' · ');
-    const tag = p === top ? `<span class="badge">${isEn() ? 'Best' : 'الأفضل'}</span>` : '';
+    const tag = p === top ? `<span class="badge">${(window.rnI18n && window.rnI18n.L('best')) || 'الأفضل'}</span>` : '';
     return `
       <a class="tr${p === top ? ' best' : (p.stale ? ' down' : '')}" href="./provider.html?id=${encodeURIComponent(p.id)}">
         <div class="who">
           <div class="av">${ICON[n.icon] || ICON.ex}</div>
           <div>
             <div class="nm">${nameOf(p.id)}${tag}</div>
-            <div class="tg">${clockOf(p.source_ts)}${p.stale ? (isEn() ? ' · stale' : ' · قديم') : ''}${pays ? ' · ' + pays : ''}</div>
+            <div class="tg">${clockOf(p.source_ts)}${p.stale ? ' · ' + ((window.rnI18n && window.rnI18n.L('stale')) || 'قديم') : ''}${pays ? ' · ' + pays : ''}</div>
           </div>
         </div>
         <div class="num">${nfRate.format(p.rate)}</div>
@@ -258,14 +258,14 @@ function renderTable() {
     const n = NAMES[p.id] || { ar: p.id, tag: '', icon: 'ex' };
     const pays = (p.payout || []).map((k) => payoutLabel(k)).join(' · ');
     const cls = p === top ? ' best' : '';
-    const tag = (p === top && !p.stale) ? `<span class="badge">${isEn() ? 'Best' : 'الأفضل'}</span>` : '';
+    const tag = (p === top && !p.stale) ? `<span class="badge">${(window.rnI18n && window.rnI18n.L('best')) || 'الأفضل'}</span>` : '';
     return `
       <a class="tr${cls}${p.stale ? ' down' : ''}" href="./provider.html?id=${encodeURIComponent(p.id)}">
         <div class="who">
           <div class="av">${ICON[n.icon] || ICON.ex}</div>
           <div>
             <div class="nm">${nameOf(p.id)}${tag}</div>
-            <div class="tg">${clockOf(p.source_ts)}${p.stale ? (isEn() ? ' · stale' : ' · قديم') : ''}${pays ? ' · ' + pays : ''}</div>
+            <div class="tg">${clockOf(p.source_ts)}${p.stale ? ' · ' + ((window.rnI18n && window.rnI18n.L('stale')) || 'قديم') : ''}${pays ? ' · ' + pays : ''}</div>
           </div>
         </div>
         <div class="num">${nfRate.format(p.rate)}</div>
@@ -590,9 +590,8 @@ function renderAll() {
   const foot = $('#footLine');
   if (foot && gen) {
     const T = window.rnI18n;
-    const agoTxt = isEn()
-      ? (() => { const m = Math.round((Date.now() - Date.parse(gen)) / 60000); return m < 1 ? 'just now' : `${m} min ago`; })()
-      : agoOf(gen);
+    const mins = Math.round((Date.now() - Date.parse(gen)) / 60000);
+    const agoTxt = (T && T.L('agoMin', mins)) || agoOf(gen);
     const live = T && T.L('foot', clockOf(gen), agoTxt);
     foot.textContent = live || `الأسعار استرشادية وبتتغير خلال اليوم · آخر قراءة ${clockOf(gen)} (${agoOf(gen)}) · أكّد السعر مع المزوّد قبل ما تبعت.`;
   }
