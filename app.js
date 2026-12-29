@@ -329,7 +329,7 @@ function paintDest() {
     flag.innerHTML = t === 'EGP' ? '' : `<span class="em code">${(COUNTRIES[t] || ['', t])[2] || t.slice(0, 2)}</span>`;
   }
   if (pay) {
-    pay.className = t === 'EGP' ? 'flag eg' : 'flag';
+    pay.className = t === 'EGP' ? 'flag flagbtn eg' : 'flag flagbtn';
     pay.innerHTML = t === 'EGP' ? '' : `<span class="em code">${(COUNTRIES[t] || ['', t])[2] || t.slice(0, 2)}</span>`;
   }
 }
@@ -341,6 +341,16 @@ function fillTargets() {
   sel.innerHTML = codes.map((c) =>
     `<option value="${c}"${c === state.target ? ' selected' : ''}>${countryName(c)} — ${c}</option>`).join('');
   paintDest();
+}
+
+function openPicker() {
+  const s = $('#target');
+  if (!s) return;
+  try {
+    if (typeof s.showPicker === 'function') { s.showPicker(); return; }
+  } catch {}
+  s.focus();
+  s.click();
 }
 
 function paintCorridorNote() {
@@ -388,6 +398,8 @@ function bind() {
   input.addEventListener('blur', () => {
     input.value = nf0.format(state.amount || 0);
   });
+
+  $('#payFlag')?.addEventListener('click', openPicker);
 
   $('#target').addEventListener('change', (e) => {
     state.target = e.target.value;

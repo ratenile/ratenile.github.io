@@ -1,0 +1,20 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const ctx = await b.newContext({ viewport:{width:390,height:844}, locale:'ar-AE' });
+const p = await ctx.newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
+await p.waitForTimeout(800);
+await p.evaluate(() => { window.__picked = 0; HTMLSelectElement.prototype.showPicker = function(){ window.__picked++; }; });
+await p.click('#payFlag');
+await p.waitForTimeout(200);
+console.log('picked:', await p.evaluate(() => window.__picked), 'errors:', errs.slice(0,2));
+// and after switching destination, the payout flag stays a button and follows
+await p.selectOption('#target','PHP');
+await p.waitForTimeout(400);
+console.log('payFlag class:', await p.getAttribute('#payFlag','class'), '| label:', await p.textContent('#destLabel'), '| cur:', await p.textContent('#destCur'));
+await p.evaluate(() => { window.__picked = 0; });
+await p.click('#payFlag');
+await p.waitForTimeout(200);
+console.log('picked again:', await p.evaluate(() => window.__picked));
+await b.close();
