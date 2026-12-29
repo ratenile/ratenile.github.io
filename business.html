@@ -59,17 +59,7 @@
         </div>
         <div class="f">
           <div class="k">بتبعت لمين</div>
-          <select id="cur" aria-label="الدولة">
-            <option value="EGP" selected>مصر — جنيه مصري</option>
-            <option value="INR">الهند — روبية هندية</option>
-            <option value="PKR">باكستان — روبية باكستانية</option>
-            <option value="PHP">الفلبين — بيسو</option>
-            <option value="BDT">بنغلاديش — تاكا</option>
-            <option value="LKR">سريلانكا — روبية سريلانكية</option>
-            <option value="NPR">نيبال — روبية نيبالية</option>
-            <option value="IDR">إندونيسيا — روبية إندونيسية</option>
-            <option value="SAR">السعودية — ريال سعودي</option>
-          </select>
+          <select id="cur" aria-label="الدولة"></select>
         </div>
       </div>
       <div class="tbl" style="margin-top:12px">
@@ -136,7 +126,8 @@
   <p class="note" style="text-align:center;margin-top:6px"><a href="./index.html" style="color:var(--gold-deep);font-weight:700;text-decoration:none">رجوع لمقارنة الأفراد</a> · <a href="./sources.html" style="color:var(--gold-deep);font-weight:700;text-decoration:none">مصادرنا</a></p>
 </div>
 
-<script src="./i18n.js?v=7"></script>
+<script src="./i18n.js?v=8"></script>
+<script src="./currencies.js?v=3"></script>
 <script>
 const MAIL = 'Ratenile@outlook.com';
 const WA = '971561260125';
@@ -155,6 +146,31 @@ const CURNAME = EN
 let data = null;
 const amtEl = document.getElementById('amt');
 const curEl = document.getElementById('cur');
+const FLAGS = { EGP:'🇪🇬', SAR:'🇸🇦', AED:'🇦🇪', USD:'🇺🇸', EUR:'🇪🇺', GBP:'🇬🇧', KWD:'🇰🇼', QAR:'🇶🇦', OMR:'🇴🇲', BHD:'🇧🇭', JOD:'🇯🇴', TRY:'🇹🇷', INR:'🇮🇳', PKR:'🇵🇰', PHP:'🇵🇭', IDR:'🇮🇩', BDT:'🇧🇩', LKR:'🇱🇰', NPR:'🇳🇵', NGN:'🇳🇬', KES:'🇰🇪', CNY:'🇨🇳', CAD:'🇨🇦', AUD:'🇦🇺', JPY:'🇯🇵' };
+
+/* amounts are typed by people: keep digits, format with thousands as they type */
+function tidyAmount(el) {
+  const digits = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 9);
+  const shown = digits ? Number(digits).toLocaleString('en-US') : '';
+  if (el.value !== shown) {
+    const atEnd = el.selectionStart === el.value.length;
+    el.value = shown;
+    if (atEnd) { try { el.setSelectionRange(shown.length, shown.length); } catch (e) {} }
+  }
+}
+amtEl.addEventListener('input', () => { tidyAmount(amtEl); renderRows(); });
+tidyAmount(amtEl);
+
+function fillCurrencies() {
+  const rates = (data && data.fx && data.fx.rates) || {};
+  const codes = ['EGP', ...Object.keys(rates).filter((c) => c !== 'AED' && c !== 'EGP').sort()];
+  const nameOf = (c) => (typeof CUR_AR !== 'undefined' && CUR_AR[c]) || c;
+  const countryOf = (c) => (typeof CUR_COUNTRY_AR !== 'undefined' && CUR_COUNTRY_AR[c]) || '';
+  curEl.innerHTML = codes.map((c) => {
+    const label = [nameOf(c), countryOf(c)].filter(Boolean).join(' — ');
+    return `<option value="${c}"${c === 'EGP' ? ' selected' : ''}>${FLAGS[c] ? FLAGS[c] + ' ' : ''}${label} (${c})</option>`;
+  }).join('');
+}
 
 const num = (el) => Number(String(el.value || '').replace(/[^0-9.]/g, '')) || 0;
 
@@ -173,10 +189,20 @@ function rowsFor() {
 function renderRows() {
   const rows = rowsFor();
   const box = document.getElementById('rows');
+  const note = document.getElementById('rateNote');
   if (!rows.length) {
-    box.innerHTML = '<div class="tr" style="grid-template-columns:1fr"><div style="font-size:12px;color:#7C8079">مفيش أسعار متاحة للحظة دي.</div></div>';
+    const r = (data && data.fx && data.fx.rates && data.fx.rates[curEl.value]) || null;
+    if (r) {
+      box.innerHTML = `<div class="tr" style="grid-template-columns:1.7fr .9fr">
+        <div class="who"><div class="nm">سعر مرجعي بين البنوك<span class="badge" style="background:#F1EEE6;color:#6C7269">مش عرض</span></div></div>
+        <div class="num">${NF.format(r)}</div></div>`;
+      if (note) note.textContent = 'المسار ده لسه مفيش فيه مزوّد بنقرا سعره، فالرقم اللي فوق سعر مرجعي بين البنوك (بيتحدّث مرة في اليوم)، مش عرض من صرافة. لو عندك صرافة بتستخدمها، قولنا وهنحاول نضيفها.';
+    } else {
+      box.innerHTML = '<div class="tr" style="grid-template-columns:1fr"><div style="font-size:12px;color:#7C8079">مفيش أسعار متاحة للحظة دي.</div></div>';
+    }
     return;
   }
+  if (note) note.textContent = 'اللي فوق أسعار الأفراد المعلنة على صفحات المزوّدين نفسهم، وبتتحدّث كل ربع ساعة. أسعار الشركات مش منشورة علنًا من حد فيهم، وبتتحدد بعرض — اطلبه تحت وإحنا بنحاول نجيبه.';
   const amount = num(amtEl);
   box.innerHTML = rows.map((p, i) => `
     <div class="tr" style="grid-template-columns:1.7fr .9fr">
@@ -187,9 +213,14 @@ function renderRows() {
 
 async function load() {
   try {
-    const r = await fetch('./data/rates.json?t=' + Date.now());
+    const [r, f] = await Promise.all([
+      fetch('./data/rates.json?t=' + Date.now()),
+      fetch('./data/fx.json?t=' + Date.now()).catch(() => null),
+    ]);
     data = await r.json();
+    if (f && f.ok) data.fx = await f.json();
   } catch (e) { data = null; }
+  fillCurrencies();
   renderRows();
 }
 
