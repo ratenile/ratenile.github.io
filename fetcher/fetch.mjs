@@ -23,13 +23,14 @@ import * as emiratesislamic from './providers/emiratesislamic.mjs';
 import * as wise from './providers/wise.mjs';
 import * as fx from './providers/fx.mjs';
 import * as remitly from './providers/remitly.mjs';
+import * as botim from './providers/botim.mjs';
 
 const OUT = (() => {
   const i = process.argv.indexOf('--out');
   return i > -1 ? process.argv[i + 1] : path.resolve('../data/rates.json');
 })();
 const HEADED = process.argv.includes('--headed');
-const PROVIDERS = [alansari, alfardan, emiratesislamic, remitly, lulu];
+const PROVIDERS = [alansari, alfardan, emiratesislamic, remitly, botim, lulu];
 
 /* Fee per transfer in AED. Exchange houses publish no sending fee for a counter
    transfer, so theirs is 0. Remitly's page lists two ARE→EGY express fee entries
@@ -40,6 +41,7 @@ const FEES = {
   alfardan: { fee_aed: 0, fee_note: null },
   emiratesislamic: { fee_aed: 0, fee_note: null },
   remitly: { fee_aed: 6, fee_note: 'ممكن تكون صفر حسب طريقة الدفع' },
+  botim: { fee_aed: 6, fee_note: 'حسب طريقة الاستلام' },
   lulu: { fee_aed: 0, fee_note: null },
 };
 const MAX_STRIKES = 3;
@@ -128,7 +130,7 @@ async function main() {
         history: hist,
         rate: r.rate,
         cash_rate: r.cash_rate ?? null,
-        fee_aed: (FEES[prov.id] && FEES[prov.id].fee_aed) ?? 0,
+        fee_aed: typeof r._fee === 'number' ? r._fee : ((FEES[prov.id] && FEES[prov.id].fee_aed) ?? 0),
         fee_note: (FEES[prov.id] && FEES[prov.id].fee_note) ?? null,
         promo_rate: r.promo_rate ?? null,
         note_ar: r.note_ar ?? null,

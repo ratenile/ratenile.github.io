@@ -13,6 +13,7 @@ const NAMES = {
   alfardan: { ar: 'الفردان للصرافة', tag: 'صرافة', icon: 'ex' },
   emiratesislamic: { ar: 'بنك الإمارات الإسلامي', tag: 'بنك', icon: 'bank' },
   remitly: { ar: 'Remitly', tag: 'تطبيق تحويل', icon: 'ex' },
+  botim: { ar: 'بوتيم', tag: 'تطبيق تحويل', icon: 'ex' },
   lulu: { ar: 'لولو للصرافة', tag: 'صرافة', icon: 'ex' },
 };
 const PAYOUT_AR = { bank: 'تحويل بنكي', cash: 'كاش', wallet: 'محفظة', app: 'تطبيق' };

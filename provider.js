@@ -5,6 +5,7 @@ const NAMES = {
   alfardan: 'الفردان للصرافة',
   emiratesislamic: 'بنك الإمارات الإسلامي',
   remitly: 'Remitly',
+  botim: 'بوتيم',
   lulu: 'لولو للصرافة',
 };
 const PAYOUT_AR = { bank: 'تحويل بنكي', cash: 'كاش', wallet: 'محفظة', app: 'تطبيق' };
