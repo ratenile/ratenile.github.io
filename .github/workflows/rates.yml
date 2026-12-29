@@ -6,6 +6,8 @@ name: rates
 # repeated failures, so a broken page is never polled every run.
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
