@@ -37,13 +37,13 @@ jobs:
         working-directory: fetcher
         env:
           PW_PACKAGE: playwright
-        run: node fetch.mjs --out ../app/data/rates.json
+        run: node fetch.mjs --out ../data/rates.json
 
       - name: Commit rates.json
         run: |
           git config user.name  "rates-bot"
           git config user.email "rates-bot@users.noreply.github.com"
-          git add app/data/rates.json
+          git add data/rates.json data/fx.json
           git diff --staged --quiet || git commit -m "rates: $(date -u +%FT%TZ)"
           git push
 
@@ -55,4 +55,4 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT }}
-        run: aws s3 cp app/data/rates.json "s3://$R2_BUCKET/rates.json" --content-type application/json --cache-control "public, max-age=900"
+        run: aws s3 cp data/rates.json "s3://$R2_BUCKET/rates.json" --content-type application/json --cache-control "public, max-age=900"

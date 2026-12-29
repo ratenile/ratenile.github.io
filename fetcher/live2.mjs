@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--disable-dev-shm-usage'] });
+const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:2, locale:'ar-AE' });
+const p = await ctx.newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('https://ratenile.github.io/', { waitUntil:'networkidle', timeout:40000 });
+await p.waitForTimeout(1200);
+await p.screenshot({ path:'/workspace/rmt/shots/live-ratenile.png', fullPage:true });
+console.log('title:', await p.title(), '| cards:', await p.$$eval('.card',e=>e.length), '| errs:', errs.length?errs:'none');
+await p.click('#tabConvert'); await p.waitForTimeout(1200);
+console.log('conv:', (await p.textContent('#convRate')).trim(), '| result:', (await p.textContent('#convResult')).trim());
+await ctx.close(); await b.close();
