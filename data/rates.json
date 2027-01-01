@@ -5,7 +5,7 @@
     "INR": {
       "currency": "INR",
       "destination": null,
-      "generated_at": "2027-01-01T01:42:08.046Z",
+      "generated_at": "2027-01-01T01:46:22.451Z",
       "providers": [
         {
           "id": "botim",
@@ -17,7 +17,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:05.845Z",
+          "source_ts": "2027-01-01T01:46:20.518Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 8 درهم",
           "status": "live",
           "history": [
@@ -1196,6 +1196,10 @@
             {
               "t": 1798767725845,
               "r": 25.52759
+            },
+            {
+              "t": 1798767980518,
+              "r": 25.52759
             }
           ]
         },
@@ -1210,7 +1214,7 @@
             "cash"
           ],
           "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-inr-rate",
-          "source_ts": "2027-01-01T01:42:08.046Z",
+          "source_ts": "2027-01-01T01:46:22.451Z",
           "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
           "status": "live"
         }
@@ -1219,7 +1223,7 @@
     "PHP": {
       "currency": "PHP",
       "destination": null,
-      "generated_at": "2027-01-01T01:42:15.335Z",
+      "generated_at": "2027-01-01T01:46:29.701Z",
       "providers": [
         {
           "id": "botim",
@@ -1231,7 +1235,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:13.435Z",
+          "source_ts": "2027-01-01T01:46:27.761Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 8 درهم",
           "status": "live",
           "history": [
@@ -2410,6 +2414,10 @@
             {
               "t": 1798767733435,
               "r": 17.48238
+            },
+            {
+              "t": 1798767987761,
+              "r": 17.48238
             }
           ]
         },
@@ -2424,7 +2432,7 @@
             "cash"
           ],
           "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-php-rate",
-          "source_ts": "2027-01-01T01:42:15.335Z",
+          "source_ts": "2027-01-01T01:46:29.701Z",
           "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
           "status": "live"
         }
@@ -2433,7 +2441,7 @@
     "BDT": {
       "currency": "BDT",
       "destination": null,
-      "generated_at": "2027-01-01T01:42:19.661Z",
+      "generated_at": "2027-01-01T01:46:33.749Z",
       "providers": [
         {
           "id": "botim",
@@ -2445,7 +2453,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:17.255Z",
+          "source_ts": "2027-01-01T01:46:31.354Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 6 درهم",
           "status": "live",
           "history": [
@@ -3624,6 +3632,10 @@
             {
               "t": 1798767737255,
               "r": 34.32354
+            },
+            {
+              "t": 1798767991354,
+              "r": 34.32354
             }
           ]
         },
@@ -3638,7 +3650,7 @@
             "cash"
           ],
           "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-bdt-rate",
-          "source_ts": "2027-01-01T01:42:19.660Z",
+          "source_ts": "2027-01-01T01:46:33.749Z",
           "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
           "status": "live"
         }
@@ -3647,7 +3659,7 @@
     "NPR": {
       "currency": "NPR",
       "destination": null,
-      "generated_at": "2027-01-01T01:42:31.060Z",
+      "generated_at": "2027-01-01T01:46:44.506Z",
       "providers": [
         {
           "id": "botim",
@@ -3659,7 +3671,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:28.550Z",
+          "source_ts": "2027-01-01T01:46:42.071Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 6 درهم",
           "status": "live",
           "history": [
@@ -4838,6 +4850,10 @@
             {
               "t": 1798767748550,
               "r": 40.79022
+            },
+            {
+              "t": 1798768002071,
+              "r": 40.79022
             }
           ]
         },
@@ -4852,7 +4868,7 @@
             "cash"
           ],
           "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-npr-rate",
-          "source_ts": "2027-01-01T01:42:31.060Z",
+          "source_ts": "2027-01-01T01:46:44.506Z",
           "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
           "status": "live"
         }
@@ -4861,7 +4877,7 @@
     "PKR": {
       "currency": "PKR",
       "destination": null,
-      "generated_at": "2027-01-01T01:42:12.197Z",
+      "generated_at": "2027-01-01T01:46:25.915Z",
       "providers": [
         {
           "id": "botim",
@@ -4873,7 +4889,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:09.812Z",
+          "source_ts": "2027-01-01T01:46:23.670Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 6.99 درهم",
           "status": "live",
           "history": [
@@ -6048,6 +6064,10 @@
             {
               "t": 1798767729812,
               "r": 76.89303
+            },
+            {
+              "t": 1798767983670,
+              "r": 76.89303
             }
           ]
         },
@@ -6062,7 +6082,7 @@
             "cash"
           ],
           "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-pkr-rate",
-          "source_ts": "2027-01-01T01:42:12.197Z",
+          "source_ts": "2027-01-01T01:46:25.915Z",
           "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
           "status": "live"
         }
@@ -6071,7 +6091,7 @@
     "SAR": {
       "currency": "SAR",
       "destination": null,
-      "generated_at": "2027-01-01T01:42:23.363Z",
+      "generated_at": "2027-01-01T01:46:37.314Z",
       "providers": [
         {
           "id": "botim",
@@ -6083,7 +6103,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:21.243Z",
+          "source_ts": "2027-01-01T01:46:34.983Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 8 درهم",
           "status": "live",
           "history": [
@@ -7258,13 +7278,17 @@
             {
               "t": 1798767741243,
               "r": 1.01809
+            },
+            {
+              "t": 1798767994983,
+              "r": 1.01809
             }
           ]
         },
         {
           "id": "remitly",
-          "rate": 1.0015,
-          "promo_rate": 1.0115,
+          "rate": 1.0016,
+          "promo_rate": 1.0116,
           "fee_aed": 6,
           "fee_status": "variable",
           "payout": [
@@ -7272,7 +7296,7 @@
             "cash"
           ],
           "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-sar-rate",
-          "source_ts": "2027-01-01T01:42:23.363Z",
+          "source_ts": "2027-01-01T01:46:37.314Z",
           "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
           "status": "live"
         }
@@ -7281,7 +7305,7 @@
     "LKR": {
       "currency": "LKR",
       "destination": null,
-      "generated_at": "2027-01-01T01:42:27.250Z",
+      "generated_at": "2027-01-01T01:46:40.935Z",
       "providers": [
         {
           "id": "botim",
@@ -7293,7 +7317,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:24.795Z",
+          "source_ts": "2027-01-01T01:46:39.002Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 8 درهم",
           "status": "live",
           "history": [
@@ -8468,13 +8492,17 @@
             {
               "t": 1798767744795,
               "r": 90.80459
+            },
+            {
+              "t": 1798767999002,
+              "r": 90.80459
             }
           ]
         },
         {
           "id": "remitly",
-          "rate": 90.78,
-          "promo_rate": 91.46,
+          "rate": 90.79,
+          "promo_rate": 91.47,
           "fee_aed": 6,
           "fee_status": "variable",
           "payout": [
@@ -8482,7 +8510,7 @@
             "cash"
           ],
           "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-lkr-rate",
-          "source_ts": "2027-01-01T01:42:27.250Z",
+          "source_ts": "2027-01-01T01:46:40.935Z",
           "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
           "status": "live"
         }
@@ -8491,7 +8519,7 @@
     "IDR": {
       "currency": "IDR",
       "destination": null,
-      "generated_at": "2027-01-01T01:42:36.033Z",
+      "generated_at": "2027-01-01T01:46:48.377Z",
       "providers": [
         {
           "id": "botim",
@@ -8503,7 +8531,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:33.553Z",
+          "source_ts": "2027-01-01T01:46:46.234Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 8 درهم",
           "status": "live",
           "history": [
@@ -9678,13 +9706,17 @@
             {
               "t": 1798767753553,
               "r": 4996.27333
+            },
+            {
+              "t": 1798768006235,
+              "r": 4996.27333
             }
           ]
         },
         {
           "id": "remitly",
-          "rate": 4976.44,
-          "promo_rate": 5075.97,
+          "rate": 4977.44,
+          "promo_rate": 5076.99,
           "fee_aed": 6,
           "fee_status": "variable",
           "payout": [
@@ -9692,7 +9724,7 @@
             "cash"
           ],
           "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-idr-rate",
-          "source_ts": "2027-01-01T01:42:36.033Z",
+          "source_ts": "2027-01-01T01:46:48.377Z",
           "note_ar": "الرسوم بتتغير حسب طريقة الدفع",
           "status": "live"
         }
@@ -9701,7 +9733,7 @@
     "EGPUSD": {
       "currency": "USD",
       "destination": "EGP",
-      "generated_at": "2027-01-01T01:42:38.638Z",
+      "generated_at": "2027-01-01T01:46:52.172Z",
       "providers": [
         {
           "id": "botim",
@@ -9713,7 +9745,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:37.221Z",
+          "source_ts": "2027-01-01T01:46:49.985Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 8 درهم",
           "status": "live",
           "history": [
@@ -10864,6 +10896,10 @@
             {
               "t": 1798767757221,
               "r": 0.27046
+            },
+            {
+              "t": 1798768009985,
+              "r": 0.27046
             }
           ]
         }
@@ -10872,7 +10908,7 @@
     "PHPUSD": {
       "currency": "USD",
       "destination": "PHP",
-      "generated_at": "2027-01-01T01:42:41.945Z",
+      "generated_at": "2027-01-01T01:46:55.575Z",
       "providers": [
         {
           "id": "botim",
@@ -10884,7 +10920,7 @@
             "bank"
           ],
           "source_url": "https://botim.me/international-transfer/",
-          "source_ts": "2027-01-01T01:42:40.282Z",
+          "source_ts": "2027-01-01T01:46:53.650Z",
           "note_ar": "سعر استلام كاش من تطبيق بوتيم · رسوم 8 درهم",
           "status": "live",
           "history": [
@@ -12035,19 +12071,23 @@
             {
               "t": 1798767760282,
               "r": 0.27183
+            },
+            {
+              "t": 1798768013650,
+              "r": 0.27183
             }
           ]
         }
       ]
     }
   },
-  "generated_at": "2027-01-01T01:42:43.028Z",
-  "build_ms": 109325,
+  "generated_at": "2027-01-01T01:46:56.769Z",
+  "build_ms": 94069,
   "market": {
-    "rate": 14.5181,
+    "rate": 14.5179,
     "source": "Wise mid-market",
     "source_url": "https://wise.com/gb/currency-converter/aed-to-egp-rate",
-    "at": "2027-01-01T01:40:05.018Z",
+    "at": "2027-01-01T01:45:05.013Z",
     "stale": false,
     "history": [
       {
@@ -12275,8 +12315,8 @@
         "v": 14.5185
       },
       {
-        "t": 1798767605018,
-        "v": 14.5181
+        "t": 1798767905013,
+        "v": 14.5179
       }
     ]
   },
@@ -13475,6 +13515,10 @@
         {
           "t": 1798767675407,
           "r": 14.4092
+        },
+        {
+          "t": 1798767931997,
+          "r": 14.4092
         }
       ],
       "rate": 14.4092,
@@ -13490,9 +13534,9 @@
         "cash"
       ],
       "source_url": "https://alansariexchange.com/send-money-to-egypt-from-the-uae/",
-      "source_ts": "2027-01-01T01:41:15.407Z",
-      "fetched_at": "2027-01-01T01:41:15.407Z",
-      "last_attempt_at": "2027-01-01T01:41:15.407Z",
+      "source_ts": "2027-01-01T01:45:31.996Z",
+      "fetched_at": "2027-01-01T01:45:31.997Z",
+      "last_attempt_at": "2027-01-01T01:45:31.997Z",
       "status": "live",
       "strikes": 0
     },
@@ -13694,6 +13738,10 @@
         {
           "t": 1798767058089,
           "r": 14.28
+        },
+        {
+          "t": 1798767940736,
+          "r": 14.28
         }
       ],
       "rate": 14.28,
@@ -13709,11 +13757,11 @@
         "cash"
       ],
       "source_url": "https://www.alfardanexchange.com/en/",
-      "source_ts": "2027-01-01T01:30:58.089Z",
-      "fetched_at": "2027-01-01T01:30:58.089Z",
-      "last_attempt_at": "2027-01-01T01:41:23.567Z",
-      "status": "stale",
-      "strikes": 1
+      "source_ts": "2027-01-01T01:45:40.736Z",
+      "fetched_at": "2027-01-01T01:45:40.736Z",
+      "last_attempt_at": "2027-01-01T01:45:40.736Z",
+      "status": "live",
+      "strikes": 0
     },
     {
       "id": "emiratesislamic",
@@ -14897,6 +14945,10 @@
         {
           "t": 1798767691372,
           "r": 14.4071
+        },
+        {
+          "t": 1798767947154,
+          "r": 14.4071
         }
       ],
       "rate": 14.4071,
@@ -14911,9 +14963,9 @@
         "bank"
       ],
       "source_url": "https://www.emiratesislamic.ae/en/foreign-currency/fx",
-      "source_ts": "2027-01-01T01:41:31.371Z",
-      "fetched_at": "2027-01-01T01:41:31.372Z",
-      "last_attempt_at": "2027-01-01T01:41:31.372Z",
+      "source_ts": "2027-01-01T01:45:47.154Z",
+      "fetched_at": "2027-01-01T01:45:47.154Z",
+      "last_attempt_at": "2027-01-01T01:45:47.154Z",
       "status": "live",
       "strikes": 0
     },
@@ -16119,6 +16171,10 @@
         {
           "t": 1798767694000,
           "r": 14.45
+        },
+        {
+          "t": 1798767950037,
+          "r": 14.45
         }
       ],
       "rate": 14.45,
@@ -16134,9 +16190,9 @@
         "cash"
       ],
       "source_url": "https://www.remitly.com/ae/en/currency-converter/aed-to-egp-rate",
-      "source_ts": "2027-01-01T01:41:34.000Z",
-      "fetched_at": "2027-01-01T01:41:34.000Z",
-      "last_attempt_at": "2027-01-01T01:41:34.000Z",
+      "source_ts": "2027-01-01T01:45:50.037Z",
+      "fetched_at": "2027-01-01T01:45:50.037Z",
+      "last_attempt_at": "2027-01-01T01:45:50.037Z",
       "status": "live",
       "strikes": 0
     },
@@ -17330,6 +17386,10 @@
         {
           "t": 1798767696546,
           "r": 14.56619
+        },
+        {
+          "t": 1798767953281,
+          "r": 14.56619
         }
       ],
       "rate": 14.56619,
@@ -17345,9 +17405,9 @@
         "bank"
       ],
       "source_url": "https://botim.me/international-transfer/",
-      "source_ts": "2027-01-01T01:41:36.546Z",
-      "fetched_at": "2027-01-01T01:41:36.546Z",
-      "last_attempt_at": "2027-01-01T01:41:36.546Z",
+      "source_ts": "2027-01-01T01:45:53.281Z",
+      "fetched_at": "2027-01-01T01:45:53.281Z",
+      "last_attempt_at": "2027-01-01T01:45:53.281Z",
       "status": "live",
       "strikes": 0
     },
@@ -17361,10 +17421,10 @@
       ],
       "source_url": "https://luluexchange.com/currency-converter/aed-to-egp/",
       "source_ts": null,
-      "fetched_at": "2027-01-01T01:42:04.429Z",
-      "last_attempt_at": "2027-01-01T01:42:04.429Z",
+      "fetched_at": "2027-01-01T01:46:19.386Z",
+      "last_attempt_at": "2027-01-01T01:46:19.386Z",
       "status": "unavailable",
-      "strikes": 304
+      "strikes": 305
     }
   ]
 }
